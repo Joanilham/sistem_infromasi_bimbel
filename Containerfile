@@ -46,6 +46,7 @@ RUN npm run build \
 
 # Set permissions
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/vendor/pestphp \
+    && ([ ! -f /var/www/html/rr ] || chmod +x /var/www/html/rr) \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
 # Copy entrypoint script (runs Laravel optimize at container startup)

@@ -1,0 +1,22 @@
+project:
+  name: sistem_infromasi_bimbel
+  version: 1.0.0
+  framework: laravel
+scan:
+  max_tokens: 30000
+  use_llm: true
+  model: openai/My-AI
+  api_base: http://localhost:20128/v1
+surface:
+  include: []
+  exclude:
+  - vendor
+  - node_modules
+  - tests
+  - storage
+  max_files: 2000
+watch:
+  interval: 30
+  fail_on: ''
+notify:
+  enabled: false
