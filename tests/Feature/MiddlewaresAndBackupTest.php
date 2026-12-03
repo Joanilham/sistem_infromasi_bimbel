@@ -73,7 +73,7 @@ test('security headers set hsts on https requests', function () {
     $response->assertHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
 });
 
-test('telegram webhook rejects invalid secret token when configured', function () {
+test('telegram webhook rejects invalid or missing secret token', function () {
     config()->set('services.telegram.webhook_secret', 'test-secret-token-123');
 
     $forbiddenResponse = $this->postJson('/api/telegram/webhook', [
@@ -85,6 +85,17 @@ test('telegram webhook rejects invalid secret token when configured', function (
         'X-Telegram-Bot-Api-Secret-Token' => 'test-secret-token-123',
     ])->postJson('/api/telegram/webhook', []);
     $allowedResponse->assertStatus(200);
+
+    // Fail-closed in production when webhook_secret is blank
+    config()->set('services.telegram.webhook_secret', '');
+    $originalEnv = app()['env'];
+    app()['env'] = 'production';
+    try {
+        $prodUnconfigured = $this->postJson('/api/telegram/webhook', []);
+        $prodUnconfigured->assertStatus(403);
+    } finally {
+        app()['env'] = $originalEnv;
+    }
 });
 
 test('restrict api access blocks postman in production without client key and enforces strict mode', function () {
