@@ -59,9 +59,69 @@ test('security headers are added and power headers removed', function () {
     $response->assertHeader('X-XSS-Protection', '1; mode=block');
     $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     $response->assertHeader('Permissions-Policy', 'camera=*, microphone=*, geolocation=()');
+    $response->assertHeader('Content-Security-Policy-Report-Only');
     
     // Ensure standard info headers are removed
     expect($response->headers->has('X-Powered-By'))->toBeFalse();
+    expect($response->headers->has('Content-Security-Policy-Report-Only'))->toBeTrue();
+});
+
+test('security headers set hsts on https requests', function () {
+    $response = $this->get('https://localhost/_test/security-headers');
+
+    $response->assertStatus(200);
+    $response->assertHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+});
+
+test('telegram webhook rejects invalid secret token when configured', function () {
+    config()->set('services.telegram.webhook_secret', 'test-secret-token-123');
+
+    $forbiddenResponse = $this->postJson('/api/telegram/webhook', [
+        'message' => ['text' => '/ping', 'chat' => ['id' => 12345]],
+    ]);
+    $forbiddenResponse->assertStatus(403);
+
+    $allowedResponse = $this->withHeaders([
+        'X-Telegram-Bot-Api-Secret-Token' => 'test-secret-token-123',
+    ])->postJson('/api/telegram/webhook', []);
+    $allowedResponse->assertStatus(200);
+});
+
+test('restrict api access blocks postman in production without client key and enforces strict mode', function () {
+    $middleware = new \App\Http\Middleware\RestrictApiAccess();
+    config()->set('services.api_client.key', 'valid-client-key-999');
+    config()->set('services.api_client.strict', false);
+
+    $originalEnv = app()['env'];
+    app()['env'] = 'production';
+
+    try {
+        $blockedRequest = \Illuminate\Http\Request::create('/api', 'GET', [], [], [], [
+            'HTTP_USER_AGENT' => 'PostmanRuntime/7.39.0',
+        ]);
+
+        expect(fn () => $middleware->handle($blockedRequest, fn () => response('ok')))
+            ->toThrow(\Symfony\Component\HttpKernel\Exception\NotFoundHttpException::class);
+
+        $validRequest = \Illuminate\Http\Request::create('/api', 'GET', [], [], [], [
+            'HTTP_USER_AGENT' => 'PostmanRuntime/7.39.0',
+            'HTTP_X_CLIENT_KEY' => 'valid-client-key-999',
+        ]);
+
+        $response = $middleware->handle($validRequest, fn () => response('ok'));
+        expect($response->getStatusCode())->toBe(200);
+
+        // Strict mode blocks X-App-Access without valid X-Client-Key
+        config()->set('services.api_client.strict', true);
+        $strictBlocked = \Illuminate\Http\Request::create('/api', 'GET', [], [], [], [
+            'HTTP_X_APP_ACCESS' => 'true',
+        ]);
+
+        expect(fn () => $middleware->handle($strictBlocked, fn () => response('ok')))
+            ->toThrow(\Symfony\Component\HttpKernel\Exception\NotFoundHttpException::class);
+    } finally {
+        app()['env'] = $originalEnv;
+    }
 });
 
 // ── CameraPermissionHeaders Tests ──

@@ -38,7 +38,13 @@ return [
     'telegram' => [
         'bot_token' => env('TELEGRAM_BOT_TOKEN'),
         'chat_id'   => env('TELEGRAM_CHAT_ID'),
+        'webhook_secret' => env('TELEGRAM_WEBHOOK_SECRET'),
         'error_reporting' => env('TELEGRAM_ERROR_REPORTING', true),
+    ],
+
+    'api_client' => [
+        'key' => env('API_CLIENT_KEY'),
+        'strict' => env('API_STRICT_MODE', false),
     ],
 
 ];
