@@ -64,6 +64,9 @@ class AppServiceProvider extends ServiceProvider
         Kantor::observe(\App\Observers\KantorObserver::class);
         Periode::observe(\App\Observers\PeriodeObserver::class);
 
+        // Daftarkan Observer untuk Audit Logging Transaksi Pembayaran
+        \App\Models\Keuangan\TransaksiPembayaran::observe(\App\Observers\TransaksiPembayaranObserver::class);
+
         // Profiling Octane Lifecycle
         \Illuminate\Support\Facades\Event::listen(\Laravel\Octane\Events\RequestReceived::class, function ($event) {
             $event->request->attributes->set('__octane_t0', microtime(true));

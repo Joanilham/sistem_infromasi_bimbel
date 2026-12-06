@@ -7,6 +7,11 @@ use App\Http\Controllers\Api\AuthController;
 // Webhook Telegram Bot (Dikecualikan dari RestrictApiAccess agar Telegram server bisa memanggil)
 Route::post('/telegram/webhook', [\App\Http\Controllers\Api\TelegramWebhookController::class, 'handle']);
 
+// Health check endpoint (tanpa rate limiting)
+Route::get('/health', function () {
+    return response()->json(['status' => 'healthy', 'timestamp' => now()->toISOString()]);
+});
+
 Route::middleware([\App\Http\Middleware\RestrictApiAccess::class])->group(function () {
 
     Route::get('/', function () {
@@ -16,14 +21,14 @@ Route::middleware([\App\Http\Middleware\RestrictApiAccess::class])->group(functi
         ]);
     });
 
-    // Publik API (Dengan proteksi Rate Limiting 5x percobaan per menit)
-    Route::middleware('throttle:5,1')->group(function () {
+    // Publik API (Rate limit ketat: 10 req/menit untuk login/register)
+    Route::middleware('rate.limit')->group(function () {
         Route::post('/login', [AuthController::class, 'login']);
         Route::get('/landing', [\App\Http\Controllers\Api\LandingApiController::class, 'index']);
     });
 
-    // Authenticated API (menggunakan token & proteksi DDoS ringan 100 req/menit)
-    Route::middleware(['auth:sanctum', 'throttle:100,1'])->group(function () {
+    // Authenticated API (menggunakan token & rate limit default 60 req/menit)
+    Route::middleware(['auth:sanctum', 'rate.limit'])->group(function () {
         // Chat Routes
         Route::get('/chat/contacts', [\App\Http\Controllers\Api\ChatController::class, 'getContacts']);
         Route::get('/chat', [\App\Http\Controllers\Api\ChatController::class, 'getConversations']);

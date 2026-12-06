@@ -127,6 +127,16 @@ return [
             'path' => storage_path('logs/laravel.log'),
         ],
 
+        // Audit log channel untuk payment transactions
+        'audit' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/audit.log'),
+            'level' => 'info',
+            'days' => 90, // Simpan 90 hari untuk compliance
+            'permission' => 0644,
+            'replace_placeholders' => true,
+        ],
+
     ],
 
 ];

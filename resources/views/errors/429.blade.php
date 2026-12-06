@@ -15,8 +15,19 @@
 
 @section('title', 'Wah, Kecepatan Penuh!')
 
+@section('title', '429 — Too Many Requests')
+
+@php
+    $retryAfterMinutes = ceil($retryAfter ?? 1 / 60);
+    $maxAttemptsVal = $maxAttempts ?? 60;
+@endphp
+
 @section('message')
-    Sabar ya.. Anda menekan tombol atau memuat halaman terlalu cepat dalam waktu singkat. Mari istirahat sejenak lalu coba lagi nanti.
+    <p>Kamu telah mencapai batas max requests yang diizinkan dalam jendela waktu.</p>
+    <p class="text-sm mt-2 opacity-70">
+        🎯 Allowed: <strong>{{ $maxAttemptsVal }} requests</strong> per {{ $windowSeconds ?? $retryAfter ?? 60 }} seconds
+        <br />⏳ Retry after: <strong>{{ $retryAfterMinutes }} minute(s)</strong>
+    </p>
 @endsection
 
 @section('actions')
