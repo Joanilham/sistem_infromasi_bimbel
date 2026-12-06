@@ -251,6 +251,37 @@ class PendaftaranController extends Controller
 
         return redirect()->route('admin.pendaftaran.index')->with('success', $pesan);
     }
+
+    // ──────────────────────────────────────────────────────────
+    // OPSIONAL: Cek status pendaftaran via email + kode
+    // ──────────────────────────────────────────────────────────
+
+    public function cekStatus(Request $request)
+    {
+        $pendaftaran = null;
+
+        if ($request->isMethod('post')) {
+            $request->validate([
+                'email' => 'required|email',
+                'kode'  => 'required|integer',
+            ], [
+                'email.required' => 'Email wajib diisi.',
+                'kode.required'  => 'Kode pendaftaran wajib diisi.',
+            ]);
+
+            $pendaftaran = PendaftaranSiswa::with(['pembayaran', 'paketBimbingan'])
+                ->where('email', $request->email)
+                ->find($request->kode);
+
+            if (!$pendaftaran) {
+                return back()->withInput()->withErrors([
+                    'kode' => 'Data pendaftaran tidak ditemukan. Periksa kembali email dan kode pendaftaran.',
+                ]);
+            }
+        }
+
+        return view('pendaftaran.selesai', compact('pendaftaran'));
+    }
 }
 
 

@@ -1,7 +1,7 @@
-<!-- Modal T&C -->
-<div id="modal-tc" class="fixed inset-0 z-[100] hidden flex items-center justify-center px-4">
-    <div class="absolute inset-0 bg-[#141413]/70 backdrop-blur-sm transition-opacity" onclick="closeModal('modal-tc')"></div>
-    <div class="relative w-full max-w-2xl bg-white rounded-2xl p-6 sm:p-8 shadow-xl scale-95 opacity-0 transition-all duration-300 border border-[#E7E2D9]" id="modal-tc-content">
+<!-- Modal T&C - Popup Informasi Kampus -->
+<div id="modal-tc" class="fixed inset-0 z-[50] hidden flex items-center justify-center px-4 py-8" style="top: 50px;">
+    <div class="absolute inset-0 bg-[#141413]/60 backdrop-blur-[2px] transition-opacity" onclick="closeModal('modal-tc')"></div>
+    <div class="relative w-full max-w-3xl bg-white rounded-xl shadow-2xl scale-95 opacity-0 transition-all duration-300 border border-[#E7E2D9] overflow-hidden animate-fade-in-up" id="modal-tc-content">
         <div class="flex justify-between items-center mb-6 pb-4 border-b border-[#E7E2D9]">
             <h2 class="text-xl sm:text-2xl font-bold text-[#141413]">Syarat & Ketentuan Layanan</h2>
             <button type="button" onclick="closeModal('modal-tc')" class="w-8 h-8 flex items-center justify-center bg-[#FAF8F5] hover:bg-[#F4EFEA] text-[#78716C] rounded-lg transition-colors border border-[#E7E2D9]">
@@ -32,9 +32,9 @@
 </div>
 
 <!-- Modal Privacy Policy -->
-<div id="modal-privacy" class="fixed inset-0 z-[100] hidden flex items-center justify-center px-4">
-    <div class="absolute inset-0 bg-[#141413]/70 backdrop-blur-sm transition-opacity" onclick="closeModal('modal-privacy')"></div>
-    <div class="relative w-full max-w-2xl bg-white rounded-2xl p-6 sm:p-8 shadow-xl scale-95 opacity-0 transition-all duration-300 border border-[#E7E2D9]" id="modal-privacy-content">
+<div id="modal-privacy" class="fixed inset-0 z-[50] hidden flex items-center justify-center px-4 py-8" style="top: 50px;">
+    <div class="absolute inset-0 bg-[#141413]/60 backdrop-blur-[2px] transition-opacity" onclick="closeModal('modal-privacy')"></div>
+    <div class="relative w-full max-w-3xl bg-white rounded-xl shadow-2xl scale-95 opacity-0 transition-all duration-300 border border-[#E7E2D9] overflow-hidden animate-fade-in-up" id="modal-privacy-content">
         <div class="flex justify-between items-center mb-6 pb-4 border-b border-[#E7E2D9]">
             <h2 class="text-xl sm:text-2xl font-bold text-[#141413]">Kebijakan Privasi Data</h2>
             <button type="button" onclick="closeModal('modal-privacy')" class="w-8 h-8 flex items-center justify-center bg-[#FAF8F5] hover:bg-[#F4EFEA] text-[#78716C] rounded-lg transition-colors border border-[#E7E2D9]">

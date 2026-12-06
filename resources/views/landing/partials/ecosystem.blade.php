@@ -403,13 +403,13 @@
 
         <!-- MODAL DETAIL PROGRAM STUDI (INTERAKTIF) -->
         <div id="modal-prodi-root"
-             x-show="modalOpen" 
+             x-show="modalOpen"
              class="fixed inset-0 z-50 overflow-y-auto"
              x-cloak
              @keydown.escape.window="closeProdiModal()">
             
-            <!-- Backdrop -->
-            <div class="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity" 
+            <!-- Backdrop (Click untuk close) -->
+            <div class="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity z-50"
                  @click="closeProdiModal()"></div>
 
             <!-- Modal Container (Bottom-Sheet di Mobile, Center Popup Elegan di Desktop) -->

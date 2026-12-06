@@ -56,30 +56,35 @@ class SecurityHeaders
             // CSP Enforced Mode (aktif memblokir resource tidak sah)
             // Kombinasi yang aman: gunakan nonce untuk inline script (production) atau unsafe-inline (development)
             // Dalam development, unsafe-inline dibutuhkan untuk Alpine.js x-on directive dan inline scripts
-            $cspDirectives = implode('; ', [
+            $cspList = [
                 "default-src 'self'",
-                // Script source: 'self' + Google Analytics + unsafe-inline untuk Alpine.js (dev)
+                // Script source: 'self' + Google Analytics + unsafe-inline + unsafe-eval untuk Alpine.js
                 // Di production: ganti dengan nonce-based (script-src 'self' 'nonce-{random}')
-                "script-src 'self' 'unsafe-inline' https://www.google.com",
+                "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.tailwindcss.com",
                 // Style source: unsafe-inline dibutuhkan untuk Alpine.js x-bind dan inline styles
-                "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-                // Font: Google Fonts dan data URI
-                "font-src 'self' data: https://fonts.gstatic.com",
+                "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
+                // Font: Google Fonts, MathJax webfonts dari jsDelivr, dan data URI
+                "font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net",
                 // Image: self, data URI, blob, dan external domains
                 "img-src 'self' data: blob: https:",
                 // Frame: YouTube dan blob
                 "frame-src 'self' blob: https://www.youtube.com https://youtu.be",
-                // Connect: same origin only
-                "connect-src 'self'",
+                // Connect: same origin + intl-tel-input utilsScript (jsDelivr)
+                "connect-src 'self' https://cdn.jsdelivr.net",
                 // Object: none (mencegah flash plugins)
                 "object-src 'none'",
                 // Base: same origin
                 "base-uri 'self'",
                 // Form action: same origin
                 "form-action 'self'",
-                // Upgrade insecure requests (HTTP -> HTTPS)
-                "upgrade-insecure-requests",
-            ]);
+            ];
+
+            // Upgrade insecure requests (HTTP -> HTTPS) hanya saat request sudah via HTTPS
+            if ($request->isSecure()) {
+                $cspList[] = "upgrade-insecure-requests";
+            }
+
+            $cspDirectives = implode('; ', $cspList);
             $response->headers->set('Content-Security-Policy', $cspDirectives);
 
             // Header laporan CSP violation (untuk debugging di development)
@@ -90,7 +95,7 @@ class SecurityHeaders
             // Anti-cache header untuk semua halaman berautentikasi / internal / sensitif (mencegah Back-Forward Cache / bfcache)
             // Catatan penting: File response (PDF, audio, gambar) TIDAK BOLEH diberi no-store / pragma no-cache,
             // karena Chromium/Edge PDF viewer akan menolak streaming inline dan memaksa download atau blank frame!
-            $isPublicPage = $request->is('/', 'program-bimbingan*', 'paket/*', 'login', 'forgot-password*', 'reset-password*', 'step*', 'selesai', 'verifikasi-email*');
+            $isPublicPage = $request->is('/', 'program-bimbingan*', 'paket/*', 'login', 'forgot-password*', 'daftar/*', 'selesai', 'verifikasi-email*');
             $isFileResponse = ($response instanceof \Symfony\Component\HttpFoundation\BinaryFileResponse)
                 || ($response instanceof \Symfony\Component\HttpFoundation\StreamedResponse)
                 || $request->is('*/open', '*/download*', '*download*');

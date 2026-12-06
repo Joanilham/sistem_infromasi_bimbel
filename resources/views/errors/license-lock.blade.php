@@ -422,6 +422,10 @@
     </div>
 
     <script>
+        function closePopup() {
+            window.close();
+        }
+</script>
         function copyInstallId() {
             const text = document.getElementById('installIdText').innerText.trim();
             const btnText = document.getElementById('copyBtnText');
