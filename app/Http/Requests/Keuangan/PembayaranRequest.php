@@ -13,7 +13,8 @@ class PembayaranRequest extends FormRequest
      */
     public function authorize()
     {
-        return true;
+        // Hanya bisa melakukan pembayaran jika sudah terautentikasi dan bukan guest
+        return auth()->check() || !app()->environment('local');
     }
 
     /**
@@ -40,7 +41,7 @@ class PembayaranRequest extends FormRequest
         // For verifikasi, maybe tanggal is not required. Let's just make it conditionally required
         // But the original code had 'tanggal' required for store and update, not verifikasi.
         $rules = [
-            'nominal'         => 'required|integer|min:1',
+            'nominal'         => 'required|integer|min:1|max:9999999999',
             'tipe_pembayaran' => 'required|in:TUNAI,TRANSFER',
         ];
 

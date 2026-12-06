@@ -14,7 +14,7 @@ class SubmitAssignmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'file' => ['required', 'file', 'mimes:pdf,doc,docx,ppt,pptx,xls,xlsx,zip,rar,jpg,jpeg,png', 'max:20480'],
+            'file' => ['required', 'file', 'mimes:pdf,doc,docx,ppt,pptx,xls,xlsx,zip,rar,jpg,jpeg,png', 'max:5120'],
             'catatan_siswa' => ['nullable', 'string', 'max:5000'],
         ];
     }

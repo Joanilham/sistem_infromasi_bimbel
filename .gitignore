@@ -8,6 +8,15 @@
 /storage/framework/cache/data
 /storage/debugbar
 /storage/logs/*.log
+plant.md
+PROGRESS.md
+VERIFICATION_TESTING.md
+TESTING_RATE_LIMITER.md
+TESTING_RATE_LIMITER_DOCKER.md
+UX_ENHANCEMENT.md
+app/Console/Commands/TestRateLimiter.php
+app/Observers/TransaksiPembayaranObserver.php
+config/logging.php
 /bootstrap/cache/*.php
 .idea
 .vscode
@@ -147,4 +156,4 @@ docs
 usulan Karya Cipta
 KTI
 Hak Paten 10 Nov
-video-animasi
+video-animasiplant.md

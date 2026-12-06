@@ -53,19 +53,39 @@ class SecurityHeaders
                 $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
             }
 
+            // CSP Enforced Mode (aktif memblokir resource tidak sah)
+            // Kombinasi yang aman: gunakan nonce untuk inline script (production) atau unsafe-inline (development)
+            // Dalam development, unsafe-inline dibutuhkan untuk Alpine.js x-on directive dan inline scripts
             $cspDirectives = implode('; ', [
                 "default-src 'self'",
-                "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+                // Script source: 'self' + Google Analytics + unsafe-inline untuk Alpine.js (dev)
+                // Di production: ganti dengan nonce-based (script-src 'self' 'nonce-{random}')
+                "script-src 'self' 'unsafe-inline' https://www.google.com",
+                // Style source: unsafe-inline dibutuhkan untuk Alpine.js x-bind dan inline styles
                 "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+                // Font: Google Fonts dan data URI
                 "font-src 'self' data: https://fonts.gstatic.com",
+                // Image: self, data URI, blob, dan external domains
                 "img-src 'self' data: blob: https:",
+                // Frame: YouTube dan blob
                 "frame-src 'self' blob: https://www.youtube.com https://youtu.be",
+                // Connect: same origin only
                 "connect-src 'self'",
+                // Object: none (mencegah flash plugins)
                 "object-src 'none'",
+                // Base: same origin
                 "base-uri 'self'",
+                // Form action: same origin
                 "form-action 'self'",
+                // Upgrade insecure requests (HTTP -> HTTPS)
+                "upgrade-insecure-requests",
             ]);
-            $response->headers->set('Content-Security-Policy-Report-Only', $cspDirectives);
+            $response->headers->set('Content-Security-Policy', $cspDirectives);
+
+            // Header laporan CSP violation (untuk debugging di development)
+            if (!app()->environment('production')) {
+                $response->headers->set('Content-Security-Policy-Report-Only', $cspDirectives);
+            }
 
             // Anti-cache header untuk semua halaman berautentikasi / internal / sensitif (mencegah Back-Forward Cache / bfcache)
             // Catatan penting: File response (PDF, audio, gambar) TIDAK BOLEH diberi no-store / pragma no-cache,
