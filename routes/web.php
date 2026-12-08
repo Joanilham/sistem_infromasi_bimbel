@@ -123,6 +123,7 @@ Route::prefix('daftar')->name('daftar.')->group(function () {
     Route::get('/step3',  [\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'step3'])->name('step3');
     Route::post('/step3', [\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'step3Store'])->name('step3.store');
     Route::get('/selesai',[\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'selesai'])->name('selesai');
+    Route::match(['get', 'post'], '/cek-status', [\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'cekStatus'])->name('cek-status');
     // Verifikasi email siswa pendaftar
     Route::get('/verifikasi-email/{token}', [\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'verifikasiEmail'])->name('verifikasi.email');
 });

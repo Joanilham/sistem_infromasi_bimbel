@@ -1,125 +1,138 @@
 @extends('layouts.pendaftaran')
 @section('title', 'Langkah 1 - Buat Akun')
 @section('step1_class', 'active')
-@section('step1_label_class', 'active')
-@section('step2_class', '')
-@section('step3_class', '')
-@section('step4_class', '')
 
 @section('content')
-<div class="card">
-    <div class="card-title">Buat Akun Siswa</div>
-    <div class="card-sub">Masukkan email, password, dan pilih kantor/cabang yang ingin Anda daftarkan.</div>
+<div class="bd-grid">
+    @include('pendaftaran.partials.aside', [
+        'step' => 1,
+        'title' => 'Mulai perjalanan belajarmu.',
+        'lead' => 'Buat akun siswa dengan memilih kantor cabang tujuan, lalu lengkapi data diri dan pembayaran pada langkah berikutnya.',
+        'points' => [
+            'Akun diverifikasi admin setelah pembayaran.',
+            'Data yang salah isi menjadi tanggung jawab pendaftar.',
+            'Butuh bantuan? Hubungi sekretariat pada jam layanan.',
+        ],
+    ])
 
-    @if($errors->any())
-    <div class="alert-danger">
-        <strong>Mohon periksa kembali:</strong>
-        <ul>@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
+    <div class="bd-col">
+        <div class="bd-card">
+            <div class="bd-card-head">
+                <h2>Buat Akun Siswa</h2>
+                <p>Masukkan email, kata sandi, dan pilih kantor/cabang tujuan pendaftaran.</p>
+            </div>
+
+            @include('pendaftaran.partials.errors')
+
+            <form method="POST" action="{{ route('daftar.step1.store') }}">
+                @csrf
+
+                <p class="bd-section-label">Kantor / Cabang Tujuan</p>
+                <div class="bd-form-grid">
+                    <div class="bd-col-full">
+                        <label class="bd-label" for="kantor_id">Kantor / Cabang <span class="bd-req">*</span></label>
+                        <select name="kantor_id" id="kantor_id" class="bd-control @error('kantor_id') is-invalid @enderror" required>
+                            <option value="">— Pilih Kantor / Cabang —</option>
+                            @foreach($kantors as $kantor)
+                            <option value="{{ $kantor->id }}" {{ old('kantor_id', Session::get('daftar_kantor_id')) == $kantor->id ? 'selected' : '' }}>
+                                {{ $kantor->nama_kantor }}@if($kantor->alamat) – {{ Str::limit($kantor->alamat, 40) }}@endif
+                            </option>
+                            @endforeach
+                        </select>
+                        @error('kantor_id')<span class="bd-error">{{ $message }}</span>@enderror
+                        @if($kantors->isEmpty())
+                        <span class="bd-error">Belum ada kantor tersedia. Hubungi administrator.</span>
+                        @endif
+                    </div>
+                </div>
+
+                <p class="bd-section-label" style="margin-top:2rem;">Data Akun</p>
+                <div class="bd-form-grid">
+                    <div class="bd-col-full">
+                        <label class="bd-label" for="email">Email <span class="bd-req">*</span></label>
+                        <input type="email" name="email" id="email" class="bd-control @error('email') is-invalid @enderror" value="{{ old('email', Session::get('daftar_email')) }}" placeholder="contoh: siswa@gmail.com" autocomplete="email" required>
+                        <div class="bd-hint">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Pastikan email aktif untuk verifikasi dan reset password.
+                        </div>
+                        @error('email')<span class="bd-error">{{ $message }}</span>@enderror
+                    </div>
+
+                    <div class="bd-col-full">
+                        <label class="bd-label" for="reg-password">Password <span class="bd-req">*</span></label>
+                        <input type="password" name="password" id="reg-password" class="bd-control @error('password') is-invalid @enderror" placeholder="Minimal 8 karakter (Huruf besar, kecil, angka, simbol)" autocomplete="new-password" required>
+                        <div class="bd-strength"><div id="pw-fill" class="bd-strength-fill"></div></div>
+                        <div id="pw-text" class="bd-strength-label">Kekuatan Sandi</div>
+                        @error('password')<span class="bd-error">{{ $message }}</span>@enderror
+                    </div>
+
+                    <div class="bd-col-full">
+                        <label class="bd-label" for="reg-password-confirm">Konfirmasi Password <span class="bd-req">*</span></label>
+                        <input type="password" name="password_confirmation" id="reg-password-confirm" class="bd-control" placeholder="Ulangi password" autocomplete="new-password" required>
+                    </div>
+
+                    <div class="bd-col-full">
+                        <label class="bd-check" for="show-passwords">
+                            <input type="checkbox" id="show-passwords" data-no-autosave>
+                            Tampilkan kata sandi
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bd-actions">
+                    <a href="{{ route('welcome') }}" class="bd-btn bd-btn-secondary">Kembali</a>
+                    <button type="submit" class="bd-btn bd-btn-primary" @if($kantors->isEmpty()) disabled @endif>Lanjut ke Data Diri</button>
+                </div>
+            </form>
+        </div>
     </div>
-    @endif
-
-    <form method="POST" action="{{ route('daftar.step1.store') }}">
-        @csrf
-
-        {{-- Pilih Kantor --}}
-        <p class="section-label">KANTOR / CABANG TUJUAN</p>
-        <div class="form-grid full">
-            <div class="form-group">
-                <label>Kantor / Cabang <span class="req">*</span></label>
-                <select name="kantor_id" class="form-control" required>
-                    <option value="">— Pilih Kantor / Cabang —</option>
-                    @foreach($kantors as $kantor)
-                    <option value="{{ $kantor->id }}" {{ old('kantor_id', Session::get('daftar_kantor_id')) == $kantor->id ? 'selected' : '' }}>
-                        {{ $kantor->nama_kantor }}
-                        @if($kantor->alamat) – {{ Str::limit($kantor->alamat, 40) }}@endif
-                    </option>
-                    @endforeach
-                </select>
-                @error('kantor_id')<span class="invalid-feedback">{{ $message }}</span>@enderror
-                @if($kantors->isEmpty())
-                <span class="invalid-feedback">Belum ada kantor tersedia. Hubungi administrator.</span>
-                @endif
-            </div>
-        </div>
-
-        {{-- Data Akun --}}
-        <p class="section-label">DATA AKUN</p>
-        <div class="form-grid full">
-            <div class="form-group">
-                <label>Email <span class="req">*</span></label>
-                <input type="email" name="email" class="form-control" value="{{ old('email', Session::get('daftar_email')) }}" placeholder="contoh: siswa@gmail.com" required>
-                <div style="font-size: 0.75rem; font-weight: 600; margin-top: 4px; color: #F59E0B; display: flex; align-items: center; gap: 4px;">
-                    <svg style="width: 14px; height: 14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    Pastikan email aktif untuk verifikasi dan reset password.
-                </div>
-                @error('email')<span class="invalid-feedback">{{ $message }}</span>@enderror
-            </div>
-            <div class="form-group">
-                <label>Password <span class="req">*</span></label>
-                <input type="password" name="password" id="reg-password" class="form-control" value="{{ old('password', Session::get('daftar_password')) }}" placeholder="Minimal 8 karakter (Huruf besar, kecil, angka, simbol)" required>
-                <div class="pw-strength-bar" style="height: 6px; background: #E2E8F0; border-radius: 4px; margin-top: 8px; overflow: hidden;">
-                    <div id="pw-fill" style="height: 100%; width: 0%; transition: all 0.3s ease;"></div>
-                </div>
-                <div style="font-size: 0.75rem; font-weight: 600; margin-top: 4px; display: flex; justify-content: space-between;">
-                    <span id="pw-text" style="color: #94A3B8;">Kekuatan Sandi</span>
-                </div>
-                @error('password')<span class="invalid-feedback">{{ $message }}</span>@enderror
-            </div>
-            <div class="form-group">
-                <label>Konfirmasi Password <span class="req">*</span></label>
-                <input type="password" name="password_confirmation" id="reg-password-confirm" class="form-control" value="{{ old('password_confirmation', Session::get('daftar_password')) }}" placeholder="Ulangi password" required>
-            </div>
-        </div>
-
-        <div style="display: flex; align-items: center; gap: 8px; margin-top: 16px; margin-bottom: 8px;">
-            <input type="checkbox" id="show-passwords" style="cursor: pointer; width: 16px; height: 16px;" onclick="document.getElementById('reg-password').type = this.checked ? 'text' : 'password'; document.getElementById('reg-password-confirm').type = this.checked ? 'text' : 'password';">
-            <label for="show-passwords" style="font-size: 0.85rem; color: #64748B; cursor: pointer; user-select: none;">Tampilkan kata sandi</label>
-        </div>
-
-        <div class="btn-row">
-            <a href="{{ route('welcome') }}" class="btn btn-secondary">Kembali</a>
-            <button type="submit" class="btn btn-primary" @if($kantors->isEmpty()) disabled @endif>Lanjut</button>
-        </div>
-    </form>
 </div>
+@endsection
 
 <script>
-    const pwInput = document.getElementById('reg-password');
-    const pwFill = document.getElementById('pw-fill');
-    const pwText = document.getElementById('pw-text');
+    document.addEventListener('DOMContentLoaded', function () {
+        var pwInput = document.getElementById('reg-password');
+        var pwFill = document.getElementById('pw-fill');
+        var pwText = document.getElementById('pw-text');
+        var toggle = document.getElementById('show-passwords');
+        var confirm = document.getElementById('reg-password-confirm');
+        if (!pwInput) return;
 
-    pwInput.addEventListener('input', function() {
-        const val = this.value;
-        let score = 0;
-        
-        if (val.length >= 8) score += 1;
-        if (/[A-Z]/.test(val)) score += 1;
-        if (/[a-z]/.test(val)) score += 1;
-        if (/[0-9]/.test(val)) score += 1;
-        if (/[^A-Za-z0-9]/.test(val)) score += 1;
+        pwInput.addEventListener('input', function () {
+            var val = this.value, score = 0;
+            if (val.length >= 8) score++;
+            if (/[A-Z]/.test(val)) score++;
+            if (/[a-z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
 
-        let pct = (score / 5) * 100;
-        pwFill.style.width = pct + '%';
+            pwFill.style.width = (score / 5) * 100 + '%';
 
-        if (val.length === 0) {
-            pwFill.style.background = 'transparent';
-            pwText.textContent = 'Kekuatan Sandi';
-            pwText.style.color = '#94A3B8';
-        } else if (score <= 2) {
-            pwFill.style.background = '#EF4444';
-            pwText.textContent = 'Lemah (Gunakan huruf, angka & simbol)';
-            pwText.style.color = '#EF4444';
-        } else if (score <= 4) {
-            pwFill.style.background = '#F59E0B';
-            pwText.textContent = 'Sedang (Tambahkan simbol/angka)';
-            pwText.style.color = '#F59E0B';
-        } else {
-            pwFill.style.background = '#10B981';
-            pwText.textContent = 'Sangat Kuat';
-            pwText.style.color = '#10B981';
-        }
+            if (val.length === 0) {
+                pwFill.style.background = 'transparent';
+                pwText.textContent = 'Kekuatan Sandi';
+                pwText.style.color = 'var(--bd-muted-2)';
+            } else if (score <= 2) {
+                pwFill.style.background = 'var(--bd-danger)';
+                pwText.textContent = 'Lemah (Gunakan huruf, angka & simbol)';
+                pwText.style.color = 'var(--bd-danger)';
+            } else if (score <= 4) {
+                pwFill.style.background = 'var(--bd-warning)';
+                pwText.textContent = 'Sedang (Tambahkan simbol/angka)';
+                pwText.style.color = 'var(--bd-warning)';
+            } else {
+                pwFill.style.background = 'var(--bd-success)';
+                pwText.textContent = 'Sangat Kuat';
+                pwText.style.color = 'var(--bd-success)';
+            }
+        });
+
+        toggle.addEventListener('change', function () {
+            var type = this.checked ? 'text' : 'password';
+            pwInput.type = type;
+            confirm.type = type;
+        });
     });
 </script>
-@endsection

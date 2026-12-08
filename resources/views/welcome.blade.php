@@ -125,6 +125,7 @@
                 document.body.style.overflow = '';
             }, 250);
         }
+
     </script>
     @include('components.loading-overlay')
 </body>

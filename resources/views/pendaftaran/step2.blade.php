@@ -1,169 +1,188 @@
 @extends('layouts.pendaftaran')
 @section('title', 'Langkah 2 - Data Diri')
-@section('step1_class', 'done') @section('step1_label_class', 'done')
+@section('step1_class', 'done')
 @section('line1_class', 'done')
-@section('step2_class', 'active') @section('step2_label_class', 'active')
-@section('step3_class', '') @section('step4_class', '')
+@section('step2_class', 'active')
 
 @section('extra_style')
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@23.0.4/build/css/intlTelInput.css">
 <style>
     .iti { width: 100%; }
+    .iti .iti__tel-input { width: 100%; }
 </style>
 @endsection
 
 @section('content')
 @php
     $sessData = Session::get('daftar_data', []);
-@endphp
-<div class="card">
-    <div class="card-title">Data Diri Siswa</div>
-    <div class="card-sub">Lengkapi data diri Anda dengan benar sesuai dokumen resmi.</div>
+    $val = fn ($key, $default = '') => old($key, $sessData[$key] ?? $default);
 
-    @if($errors->any())
-    <div class="alert-danger">
-        <strong>Mohon periksa kembali:</strong>
-        <ul>@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
-    </div>
-    @endif
-
-    <form method="POST" action="{{ route('daftar.step2.store') }}">
-        @csrf
-        {{-- DATA PRIBADI --}}
-        <p class="section-label">DATA PRIBADI</p>
-        <div class="form-grid">
-            <div class="form-group form-col-full">
-                <label>Nama Lengkap <span class="req">*</span></label>
-                <input type="text" name="nama_lengkap" class="form-control" value="{{ old('nama_lengkap', $sessData['nama_lengkap'] ?? '') }}" placeholder="Nama lengkap siswa" required>
-                @error('nama_lengkap')<span class="invalid-feedback">{{ $message }}</span>@enderror
-            </div>
-            <div class="form-group">
-                <label>No. Induk Siswa Nasional (NISN) <span class="req">*</span></label>
-                <input type="text" name="nisn" class="form-control @error('nisn') is-invalid @enderror" value="{{ old('nisn', $sessData['nisn'] ?? '') }}" placeholder="10 digit NISN resmi siswa"
-                    inputmode="numeric"
-                    maxlength="10"
-                    pattern="[0-9]{10}"
-                    required
-                    oninput="this.value=this.value.replace(/[^0-9]/g,'')"
-                    title="NISN wajib 10 digit angka">
-                @error('nisn')<span class="invalid-feedback" style="display:block;">{{ $message }}</span>@enderror
-            </div>
-            <div class="form-group">
-                <label>Jenis Kelamin <span class="req">*</span></label>
-                <select name="jenis_kelamin" class="form-control" required>
-                    <option value="">— Pilih —</option>
-                    <option value="L" {{ old('jenis_kelamin', $sessData['jenis_kelamin'] ?? '') == 'L' ? 'selected' : '' }}>Laki-laki</option>
-                    <option value="P" {{ old('jenis_kelamin', $sessData['jenis_kelamin'] ?? '') == 'P' ? 'selected' : '' }}>Perempuan</option>
-                </select>
-                @error('jenis_kelamin')<span class="invalid-feedback">{{ $message }}</span>@enderror
-            </div>
-            <div class="form-group">
-                <label>Tempat Lahir</label>
-                <input type="text" name="tempat_lahir" class="form-control" value="{{ old('tempat_lahir', $sessData['tempat_lahir'] ?? '') }}" placeholder="Kota tempat lahir">
-            </div>
-            <div class="form-group">
-                <label>Tanggal Lahir</label>
-                <input type="date" name="tanggal_lahir" class="form-control" value="{{ old('tanggal_lahir', $sessData['tanggal_lahir'] ?? '') }}">
-            </div>
-            <div class="form-group">
-                <label>Agama</label>
-                <select name="agama" class="form-control">
-                    <option value="">— Pilih Agama —</option>
-                    @foreach(['Islam','Kristen','Katolik','Hindu','Buddha','Konghucu'] as $ag)
-                    <option value="{{ $ag }}" {{ old('agama', $sessData['agama'] ?? '') == $ag ? 'selected' : '' }}>{{ $ag }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="form-group">
-                <label>No. Telepon / WhatsApp <span class="req">*</span></label>
-                <input type="tel" name="no_telepon" id="no_telepon" class="form-control" value="{{ old('no_telepon', $sessData['no_telepon'] ?? '') }}" maxlength="15" required>
-                @error('no_telepon')<span class="invalid-feedback">{{ $message }}</span>@enderror
-            </div>
-            <div class="form-group form-col-full">
-                <label>Alamat Lengkap <span class="req">*</span></label>
-                <textarea name="alamat_lengkap" class="form-control" placeholder="Alamat rumah lengkap" required>{{ old('alamat_lengkap', $sessData['alamat_lengkap'] ?? '') }}</textarea>
-                @error('alamat_lengkap')<span class="invalid-feedback">{{ $message }}</span>@enderror
-            </div>
-        </div>
-
-        {{-- DATA AKADEMIK --}}
-        <p class="section-label">DATA AKADEMIK</p>
-        <div class="form-grid">
-            <div class="form-group form-col-full">
-                <label>Asal Sekolah <span class="req">*</span></label>
-                <input type="text" name="asal_sekolah" class="form-control" value="{{ old('asal_sekolah', $sessData['asal_sekolah'] ?? '') }}" placeholder="Nama sekolah asal" required>
-                @error('asal_sekolah')<span class="invalid-feedback">{{ $message }}</span>@enderror
-            </div>
-
-@php
     $sumberList = ['Brosur', 'Instagram', 'Facebook', 'Tiktok', 'Teman/Keluarga', 'Guru/Sekolah', 'Website/Internet', 'Spanduk/Banner'];
-    $currentSumber = old('informasi_dari', $sessData['informasi_dari'] ?? '');
+    $currentSumber = $val('informasi_dari');
     $isLainnya = $currentSumber !== '' && $currentSumber !== null && !in_array($currentSumber, $sumberList);
     $selectValue = $isLainnya ? 'Lainnya' : $currentSumber;
 @endphp
-            <div class="form-group form-col-full">
-                <label>Memperoleh Informasi Dari</label>
-                <select id="informasi_dari_select" name="{{ $isLainnya ? '' : 'informasi_dari' }}" class="form-control no-tomselect" onchange="toggleInformasiLainnya(this)">
-                    <option value="">— Pilih Sumber Informasi —</option>
-                    @foreach($sumberList as $sumber)
-                        <option value="{{ $sumber }}" {{ $selectValue == $sumber ? 'selected' : '' }}>{{ $sumber }}</option>
-                    @endforeach
-                    <option value="Lainnya" {{ $selectValue == 'Lainnya' ? 'selected' : '' }}>Lainnya</option>
-                </select>
 
-                <div id="informasi_dari_lainnya_container" style="display: {{ $isLainnya ? 'block' : 'none' }}; margin-top: 10px;">
-                    <input type="text" id="informasi_dari_input" name="{{ $isLainnya ? 'informasi_dari' : '' }}" class="form-control" value="{{ $isLainnya ? $currentSumber : '' }}" placeholder="Tuliskan sumber informasi...">
+<div class="bd-grid">
+    @include('pendaftaran.partials.aside', [
+        'step' => 2,
+        'title' => 'Kenali dirimu, kenali potensimu.',
+        'lead' => 'Data ini dipakai untuk administrasi akademik, penempatan kelas, dan komunikasi wali murid.',
+        'points' => [
+            'Isi sesuai dokumen resmi (KK / akta / NISN).',
+            'NISN wajib 10 digit angka.',
+            'Wajib mengisi minimal salah satu orang tua/wali.',
+        ],
+    ])
+
+    <div class="bd-col">
+        <div class="bd-card">
+            <div class="bd-card-head">
+                <h2>Data Diri Siswa</h2>
+                <p>Lengkapi data diri dengan benar sesuai dokumen resmi.</p>
+            </div>
+
+            @include('pendaftaran.partials.errors')
+
+            <form method="POST" action="{{ route('daftar.step2.store') }}">
+                @csrf
+
+                {{-- DATA PRIBADI --}}
+                <p class="bd-section-label">Data Pribadi</p>
+                <div class="bd-form-grid">
+                    <div class="bd-col-full">
+                        <label class="bd-label" for="nama_lengkap">Nama Lengkap <span class="bd-req">*</span></label>
+                        <input type="text" name="nama_lengkap" id="nama_lengkap" class="bd-control @error('nama_lengkap') is-invalid @enderror" value="{{ $val('nama_lengkap') }}" placeholder="Nama lengkap siswa" required>
+                        @error('nama_lengkap')<span class="bd-error">{{ $message }}</span>@enderror
+                    </div>
+
+                    <div class="bd-col-full">
+                        <label class="bd-label" for="nisn">No. Induk Siswa Nasional (NISN) <span class="bd-req">*</span></label>
+                        <input type="text" name="nisn" id="nisn" class="bd-control @error('nisn') is-invalid @enderror" value="{{ $val('nisn') }}" placeholder="10 digit NISN resmi siswa"
+                            inputmode="numeric" maxlength="10" pattern="[0-9]{10}" title="NISN wajib 10 digit angka" required>
+                        @error('nisn')<span class="bd-error">{{ $message }}</span>@enderror
+                    </div>
+
+                    <div>
+                        <label class="bd-label" for="jenis_kelamin">Jenis Kelamin <span class="bd-req">*</span></label>
+                        <select name="jenis_kelamin" id="jenis_kelamin" class="bd-control @error('jenis_kelamin') is-invalid @enderror" required>
+                            <option value="">— Pilih —</option>
+                            <option value="L" {{ $val('jenis_kelamin') == 'L' ? 'selected' : '' }}>Laki-laki</option>
+                            <option value="P" {{ $val('jenis_kelamin') == 'P' ? 'selected' : '' }}>Perempuan</option>
+                        </select>
+                        @error('jenis_kelamin')<span class="bd-error">{{ $message }}</span>@enderror
+                    </div>
+
+                    <div>
+                        <label class="bd-label" for="agama">Agama</label>
+                        <select name="agama" id="agama" class="bd-control">
+                            <option value="">— Pilih Agama —</option>
+                            @foreach(['Islam','Kristen','Katolik','Hindu','Buddha','Konghucu'] as $ag)
+                            <option value="{{ $ag }}" {{ $val('agama') == $ag ? 'selected' : '' }}>{{ $ag }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="bd-label" for="tempat_lahir">Tempat Lahir</label>
+                        <input type="text" name="tempat_lahir" id="tempat_lahir" class="bd-control" value="{{ $val('tempat_lahir') }}" placeholder="Kota tempat lahir">
+                    </div>
+
+                    <div>
+                        <label class="bd-label" for="tanggal_lahir">Tanggal Lahir</label>
+                        <input type="date" name="tanggal_lahir" id="tanggal_lahir" class="bd-control" value="{{ $val('tanggal_lahir') }}">
+                    </div>
+
+                    <div class="bd-col-full">
+                        <label class="bd-label" for="no_telepon">No. Telepon / WhatsApp <span class="bd-req">*</span></label>
+                        <input type="tel" name="no_telepon" id="no_telepon" class="bd-control @error('no_telepon') is-invalid @enderror" value="{{ $val('no_telepon') }}" maxlength="15" autocomplete="tel" required>
+                        @error('no_telepon')<span class="bd-error">{{ $message }}</span>@enderror
+                    </div>
+
+                    <div class="bd-col-full">
+                        <label class="bd-label" for="alamat_lengkap">Alamat Lengkap <span class="bd-req">*</span></label>
+                        <textarea name="alamat_lengkap" id="alamat_lengkap" class="bd-control @error('alamat_lengkap') is-invalid @enderror" placeholder="Alamat rumah lengkap" required>{{ $val('alamat_lengkap') }}</textarea>
+                        @error('alamat_lengkap')<span class="bd-error">{{ $message }}</span>@enderror
+                    </div>
                 </div>
-            </div>
-        </div>
 
-        {{-- DATA ORANG TUA --}}
-        <p class="section-label">DATA ORANG TUA / WALI</p>
-        <div style="background: #EFF6FF; border: 1.5px solid #BFDBFE; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.8rem; color: #1E40AF; font-weight: 600; display: flex; align-items: flex-start; gap: 8px;">
-            <svg style="width:18px;height:18px;flex-shrink:0;margin-top:2px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            <div>Wajib mengisi minimal data <strong>salah satu</strong> orang tua/wali (Nama + No. Telepon).</div>
-        </div>
-        @error('nama_ayah')<div class="alert-danger" style="margin-bottom:10px;padding:8px 14px;font-size:0.82rem;">{{ $message }}</div>@enderror
-        @error('no_telepon_ayah')<div class="alert-danger" style="margin-bottom:10px;padding:8px 14px;font-size:0.82rem;">{{ $message }}</div>@enderror
-        <div class="form-grid">
-            <div class="form-group">
-                <label>Nama Ayah <span class="req">*</span></label>
-                <input type="text" name="nama_ayah" class="form-control" value="{{ old('nama_ayah', $sessData['nama_ayah'] ?? '') }}" placeholder="Nama lengkap ayah">
-            </div>
-            <div class="form-group">
-                <label>Pekerjaan Ayah</label>
-                <input type="text" name="pekerjaan_ayah" class="form-control" value="{{ old('pekerjaan_ayah', $sessData['pekerjaan_ayah'] ?? '') }}">
-            </div>
-            <div class="form-group">
-                <label>No. Telepon Ayah <span class="req">*</span></label>
-                <input type="tel" name="no_telepon_ayah" id="no_telepon_ayah" class="form-control" value="{{ old('no_telepon_ayah', $sessData['no_telepon_ayah'] ?? '') }}" maxlength="15">
-            </div>
-            <div class="form-group">
-                <label>Nama Ibu <span class="req">*</span></label>
-                <input type="text" name="nama_ibu" class="form-control" value="{{ old('nama_ibu', $sessData['nama_ibu'] ?? '') }}" placeholder="Nama lengkap ibu">
-            </div>
-            <div class="form-group">
-                <label>Pekerjaan Ibu</label>
-                <input type="text" name="pekerjaan_ibu" class="form-control" value="{{ old('pekerjaan_ibu', $sessData['pekerjaan_ibu'] ?? '') }}">
-            </div>
-            <div class="form-group">
-                <label>No. Telepon Ibu <span class="req">*</span></label>
-                <input type="tel" name="no_telepon_ibu" id="no_telepon_ibu" class="form-control" value="{{ old('no_telepon_ibu', $sessData['no_telepon_ibu'] ?? '') }}" maxlength="15">
-            </div>
-        </div>
+                {{-- DATA AKADEMIK --}}
+                <p class="bd-section-label" style="margin-top:2rem;">Data Akademik</p>
+                <div class="bd-form-grid">
+                    <div class="bd-col-full">
+                        <label class="bd-label" for="asal_sekolah">Asal Sekolah <span class="bd-req">*</span></label>
+                        <input type="text" name="asal_sekolah" id="asal_sekolah" class="bd-control @error('asal_sekolah') is-invalid @enderror" value="{{ $val('asal_sekolah') }}" placeholder="Nama sekolah asal" required>
+                        @error('asal_sekolah')<span class="bd-error">{{ $message }}</span>@enderror
+                    </div>
 
-        <div class="btn-row">
-            <a href="{{ route('daftar.step1') }}" class="btn btn-secondary">Kembali</a>
-            <button type="submit" class="btn btn-primary">Lanjut ke Pembayaran</button>
+                    <div class="bd-col-full">
+                        <label class="bd-label" for="informasi_dari_select">Memperoleh Informasi Dari</label>
+                        <select id="informasi_dari_select" name="{{ $isLainnya ? '' : 'informasi_dari' }}" class="bd-control no-tomselect" onchange="toggleInformasiLainnya(this)">
+                            <option value="">— Pilih Sumber Informasi —</option>
+                            @foreach($sumberList as $sumber)
+                                <option value="{{ $sumber }}" {{ $selectValue == $sumber ? 'selected' : '' }}>{{ $sumber }}</option>
+                            @endforeach
+                            <option value="Lainnya" {{ $selectValue == 'Lainnya' ? 'selected' : '' }}>Lainnya</option>
+                        </select>
+                        <div id="informasi_dari_lainnya_container" style="display: {{ $isLainnya ? 'block' : 'none' }}; margin-top: 0.625rem;">
+                            <input type="text" id="informasi_dari_input" name="{{ $isLainnya ? 'informasi_dari' : '' }}" class="bd-control" value="{{ $isLainnya ? $currentSumber : '' }}" placeholder="Tuliskan sumber informasi...">
+                        </div>
+                    </div>
+                </div>
+
+                {{-- DATA ORANG TUA --}}
+                <p class="bd-section-label" style="margin-top:2rem;">Data Orang Tua / Wali</p>
+                <div class="bd-note bd-alert-info" style="border-radius: var(--bd-radius); border: 1px solid #F5C6B8;">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <div>Wajib mengisi minimal data <strong>salah satu</strong> orang tua/wali (Nama + No. Telepon).</div>
+                </div>
+
+                <div class="bd-form-grid">
+                    <div>
+                        <label class="bd-label" for="nama_ayah">Nama Ayah <span class="bd-req">*</span></label>
+                        <input type="text" name="nama_ayah" id="nama_ayah" class="bd-control @error('nama_ayah') is-invalid @enderror" value="{{ $val('nama_ayah') }}" placeholder="Nama lengkap ayah">
+                        @error('nama_ayah')<span class="bd-error">{{ $message }}</span>@enderror
+                    </div>
+                    <div>
+                        <label class="bd-label" for="pekerjaan_ayah">Pekerjaan Ayah</label>
+                        <input type="text" name="pekerjaan_ayah" id="pekerjaan_ayah" class="bd-control" value="{{ $val('pekerjaan_ayah') }}">
+                    </div>
+                    <div>
+                        <label class="bd-label" for="no_telepon_ayah">No. Telepon Ayah <span class="bd-req">*</span></label>
+                        <input type="tel" name="no_telepon_ayah" id="no_telepon_ayah" class="bd-control @error('no_telepon_ayah') is-invalid @enderror" value="{{ $val('no_telepon_ayah') }}" maxlength="15">
+                        @error('no_telepon_ayah')<span class="bd-error">{{ $message }}</span>@enderror
+                    </div>
+                    <div>
+                        <label class="bd-label" for="nama_ibu">Nama Ibu <span class="bd-req">*</span></label>
+                        <input type="text" name="nama_ibu" id="nama_ibu" class="bd-control @error('nama_ibu') is-invalid @enderror" value="{{ $val('nama_ibu') }}" placeholder="Nama lengkap ibu">
+                        @error('nama_ibu')<span class="bd-error">{{ $message }}</span>@enderror
+                    </div>
+                    <div>
+                        <label class="bd-label" for="pekerjaan_ibu">Pekerjaan Ibu</label>
+                        <input type="text" name="pekerjaan_ibu" id="pekerjaan_ibu" class="bd-control" value="{{ $val('pekerjaan_ibu') }}">
+                    </div>
+                    <div>
+                        <label class="bd-label" for="no_telepon_ibu">No. Telepon Ibu <span class="bd-req">*</span></label>
+                        <input type="tel" name="no_telepon_ibu" id="no_telepon_ibu" class="bd-control @error('no_telepon_ibu') is-invalid @enderror" value="{{ $val('no_telepon_ibu') }}" maxlength="15">
+                        @error('no_telepon_ibu')<span class="bd-error">{{ $message }}</span>@enderror
+                    </div>
+                </div>
+
+                <div class="bd-actions">
+                    <a href="{{ route('daftar.step1') }}" class="bd-btn bd-btn-secondary">Kembali</a>
+                    <button type="submit" class="bd-btn bd-btn-primary">Lanjut ke Pembayaran</button>
+                </div>
+            </form>
         </div>
-    </form>
+    </div>
 </div>
+@endsection
 
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@23.0.4/build/js/intlTelInput.min.js"></script>
 <script>
-window.toggleInformasiLainnya = function(selectEl) {
-    const container = document.getElementById('informasi_dari_lainnya_container');
-    const input = document.getElementById('informasi_dari_input');
+window.toggleInformasiLainnya = function (selectEl) {
+    var container = document.getElementById('informasi_dari_lainnya_container');
+    var input = document.getElementById('informasi_dari_input');
     if (selectEl.value === 'Lainnya') {
         container.style.display = 'block';
         input.setAttribute('name', 'informasi_dari');
@@ -176,46 +195,40 @@ window.toggleInformasiLainnya = function(selectEl) {
     }
 };
 
-document.addEventListener('DOMContentLoaded', function() {
-    const phoneInputs = [
-        document.querySelector("#no_telepon"),
-        document.querySelector("#no_telepon_ayah"),
-        document.querySelector("#no_telepon_ibu")
-    ];
-    
-    const itiInstances = [];
+document.addEventListener('DOMContentLoaded', function () {
+    var nisn = document.getElementById('nisn');
+    if (nisn) nisn.addEventListener('input', function () { this.value = this.value.replace(/[^0-9]/g, ''); });
 
-    phoneInputs.forEach(input => {
-        if(input) {
-            const iti = window.intlTelInput(input, {
-                initialCountry: "id",
-                preferredCountries: ["id", "my", "sg", "au"],
-                utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@23.0.4/build/js/utils.js",
-                showSelectedDialCode: true,
-                countrySearch: true,
-                strictMode: false
-            });
-            itiInstances.push({ input: input, iti: iti });
-            
-            // Izinkan angka, spasi, dan strip, format pada saat inisialisasi
-            input.addEventListener('input', function() {
-                this.value = this.value.replace(/[^0-9\-\s+]/g, '');
-            });
-            
-            if (input.value) {
-                setTimeout(() => iti.setNumber(input.value), 500);
-            }
-        }
+    if (typeof window.intlTelInput !== 'function') return;
+
+    var itiInstances = [];
+    ['no_telepon', 'no_telepon_ayah', 'no_telepon_ibu'].forEach(function (id) {
+        var input = document.getElementById(id);
+        if (!input) return;
+
+        var iti = window.intlTelInput(input, {
+            initialCountry: 'id',
+            preferredCountries: ['id', 'my', 'sg', 'au'],
+            utilsScript: 'https://cdn.jsdelivr.net/npm/intl-tel-input@23.0.4/build/js/utils.js',
+            showSelectedDialCode: true,
+            countrySearch: true,
+            strictMode: false
+        });
+        itiInstances.push({ input: input, iti: iti });
+
+        input.addEventListener('input', function () {
+            this.value = this.value.replace(/[^0-9\-\s+]/g, '');
+        });
+
+        if (input.value) setTimeout(function () { iti.setNumber(input.value); }, 500);
     });
 
-    const form = document.querySelector('form');
-    form.addEventListener('submit', function() {
-        itiInstances.forEach(item => {
-            if (item.input.value.trim() !== '') {
-                item.input.value = item.iti.getNumber();
-            }
+    var form = document.querySelector('form[action="{{ route('daftar.step2.store') }}"]');
+    if (!form) return;
+    form.addEventListener('submit', function () {
+        itiInstances.forEach(function (item) {
+            if (item.input.value.trim() !== '') item.input.value = item.iti.getNumber();
         });
     });
 });
 </script>
-@endsection
