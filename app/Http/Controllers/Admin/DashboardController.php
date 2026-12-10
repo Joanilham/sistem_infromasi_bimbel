@@ -89,7 +89,7 @@ class DashboardController extends Controller
         // Tagihan Jatuh Tempo Count
         $tagihanJatuhTempoCount = Cache::remember("dash_tagihan_jt_{$kantorId}_{$periodeId}", 1800, function() use ($kantorId, $periodeId) {
             if (!$kantorId || !$periodeId) return 0;
-            return PembayaranSiswa::withSum(['transaksi' => fn($q) => $q->where('status', 'sukses')], 'nominal')
+            return PembayaranSiswa::withSum(['transaksi' => fn($q) => $q->whereRaw('LOWER(status) = ?', ['sukses'])], 'nominal')
                 ->whereHas('pesertaDidik', fn($q) => $q->inContext()->aktif())
                 ->where(function($q) {
                     $q->where('batas_waktu', '<=', Carbon::now()->addDays(31))
@@ -200,6 +200,7 @@ class DashboardController extends Controller
         $uangKeluarData = array_fill_keys($monthsList, 0);
 
         $firstMonthKey = $monthsList[0];
+        $lastMonthKey = $monthsList[count($monthsList) - 1];
 
         // SQL start date from Jan 1 to capture PPDB payments before academic year starts (July)
         $startDateStr = "{$yearStart}-01-01";
@@ -230,13 +231,12 @@ class DashboardController extends Controller
             ->groupBy('month')
             ->pluck('total', 'month')->toArray();
 
-        // 2. Keuangan - Transaksi Pembayaran Siswa
+        // 2. Keuangan - Transaksi Pembayaran Siswa (semua transaksi sukses milik peserta di periode ini)
         $transaksiSppRaw = TransaksiPembayaran::whereHas('pembayaranSiswa.pesertaDidik', function($q) use ($filterKantorId, $periodeId) {
                 $q->when($filterKantorId, fn($q2) => $q2->where('kantor_id', $filterKantorId))
                   ->when($periodeId, fn($q2) => $q2->where('periode_id', $periodeId));
             })
-            ->where('status', 'sukses')
-            ->whereBetween('tanggal', [$startDateStr, $endDateStr])
+            ->whereRaw('LOWER(status) = ?', ['sukses'])
             ->selectRaw("{$dateExpr('tanggal')} as month, sum(nominal) as total")
             ->groupBy('month')
             ->pluck('total', 'month')->toArray();
@@ -255,26 +255,31 @@ class DashboardController extends Controller
             ->groupBy('month')
             ->pluck('total', 'month')->toArray();
 
-        // Rekapitulasi Data
+        // Rekapitulasi Data (clamp ke rentang bulan periode agar data di luar rentang tetap terhitung)
         foreach ($pesertaMasukRaw as $key => $total) {
             if ($key < $firstMonthKey) $key = $firstMonthKey;
-            if (array_key_exists($key, $pesertaMasukData)) $pesertaMasukData[$key] += $total;
+            if ($key > $lastMonthKey) $key = $lastMonthKey;
+            if (array_key_exists($key, $pesertaMasukData)) $pesertaMasukData[$key] += (int) $total;
         }
         foreach ($pesertaKeluarRaw as $key => $total) {
             if ($key < $firstMonthKey) $key = $firstMonthKey;
-            if (array_key_exists($key, $pesertaKeluarData)) $pesertaKeluarData[$key] += $total;
+            if ($key > $lastMonthKey) $key = $lastMonthKey;
+            if (array_key_exists($key, $pesertaKeluarData)) $pesertaKeluarData[$key] += (int) $total;
         }
         foreach ($transaksiSppRaw as $key => $total) {
             if ($key < $firstMonthKey) $key = $firstMonthKey;
-            if (array_key_exists($key, $uangMasukData)) $uangMasukData[$key] += $total;
+            if ($key > $lastMonthKey) $key = $lastMonthKey;
+            if (array_key_exists($key, $uangMasukData)) $uangMasukData[$key] += (int) $total;
         }
         foreach ($pemasukanLainRaw as $key => $total) {
             if ($key < $firstMonthKey) $key = $firstMonthKey;
-            if (array_key_exists($key, $uangMasukData)) $uangMasukData[$key] += $total;
+            if ($key > $lastMonthKey) $key = $lastMonthKey;
+            if (array_key_exists($key, $uangMasukData)) $uangMasukData[$key] += (int) $total;
         }
         foreach ($pengeluaranRaw as $key => $total) {
             if ($key < $firstMonthKey) $key = $firstMonthKey;
-            if (array_key_exists($key, $uangKeluarData)) $uangKeluarData[$key] += $total;
+            if ($key > $lastMonthKey) $key = $lastMonthKey;
+            if (array_key_exists($key, $uangKeluarData)) $uangKeluarData[$key] += (int) $total;
         }
 
         return [

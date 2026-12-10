@@ -1,22 +1,22 @@
 <!-- Footer Section: Professional Institutional Footer -->
-<footer class="bg-[#141413] pt-16 pb-12 text-[#A8A29E] border-t border-[#292524] w-full">
+<footer class="bg-[#0F172A] pt-10 pb-8 text-[#A8A29E] border-t border-[#292524] w-full">
     <div class="w-full max-w-[1720px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-8 lg:px-12 2xl:px-16">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 mb-16">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 mb-10">
             
             <!-- Column 1: Brand & Description -->
             <div class="md:col-span-5 lg:col-span-4 space-y-5">
                 <a href="{{ route('welcome') }}" class="flex items-center gap-3">
                     @if(isset($masterData) && $masterData->hasCustomLogo())
                         <div class="h-10 w-10 rounded-lg bg-white p-1 flex items-center justify-center">
-                            <img src="{{ $masterData->logo_url }}" onerror="this.onerror=null; this.src='{{ asset('images/nivora-logo.png') }}?v=2';" alt="{{ $masterData->nama_lembaga ?? 'NIVORA' }}" class="h-full w-full object-contain">
+                            <img src="{{ $masterData->logo_url }}" onerror="this.onerror=null; this.src='{{ asset('images/sibimbel-logo.png') }}?v=2';" alt="{{ $masterData->nama_lembaga ?? 'SIBIMBEL' }}" class="h-full w-full object-contain">
                         </div>
                     @else
                         <div class="h-10 w-10 rounded-xl overflow-hidden shadow-md shrink-0">
-                            <img src="{{ $masterData ? $masterData->logo_url : asset('images/nivora-logo.png') . '?v=2' }}" alt="{{ $masterData->nama_lembaga ?? 'NIVORA' }}" class="h-full w-full object-contain">
+                            <img src="{{ $masterData ? $masterData->logo_url : asset('images/sibimbel-logo.png') . '?v=2' }}" alt="{{ $masterData->nama_lembaga ?? 'SIBIMBEL' }}" class="h-full w-full object-contain">
                         </div>
                     @endif
                     <span class="font-black text-2xl text-white tracking-tight">
-                        {{ $masterData->nama_lembaga ?? 'NIVORA' }}
+                        {{ $masterData->nama_lembaga ?? 'SIBIMBEL' }}
                     </span>
                 </a>
 
@@ -93,7 +93,7 @@
                     <div class="flex items-center gap-2.5">
                         <span class="text-stone-500 shrink-0 font-mono text-xs">EMAIL:</span>
                         @php
-                            $footerEmail = ($masterData && $masterData->email_kontak) ? $masterData->email_kontak : (($masterData && $masterData->mail_from_address) ? $masterData->mail_from_address : 'sekretariat@nivora.id');
+                            $footerEmail = ($masterData && $masterData->email_kontak) ? $masterData->email_kontak : (($masterData && $masterData->mail_from_address) ? $masterData->mail_from_address : 'sekretariat@sibimbel.id');
                         @endphp
                         <a href="mailto:{{ $footerEmail }}" class="hover:text-white transition-colors">
                             {{ $footerEmail }}
@@ -121,7 +121,7 @@
         <!-- Bottom Legal Bar -->
         <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-stone-500">
             <div>
-                &copy; {{ date('Y') }} {{ $masterData->nama_lembaga ?? 'NIVORA' }}. Seluruh Hak Cipta Dilindungi.
+                &copy; {{ date('Y') }} {{ $masterData->nama_lembaga ?? 'SIBIMBEL' }}. Seluruh Hak Cipta Dilindungi.
             </div>
             <div class="flex items-center gap-6">
                 <button type="button" onclick="openModal('modal-tc')" class="hover:text-stone-300 transition-colors">

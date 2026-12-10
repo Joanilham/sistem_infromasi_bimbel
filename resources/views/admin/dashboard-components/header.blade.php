@@ -22,11 +22,11 @@
     <div class="relative mb-8 rounded-3xl shadow-xl z-20">
         {{-- Animated gradient background layer (separated to prevent clipping dropdown) --}}
         <div class="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none -z-10">
-            <div class="absolute inset-0 bg-gradient-to-br from-rose-600 via-orange-600 to-amber-500 animate-gradient-xy"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-[#0F2547] via-[#1D4ED8] to-[#0EA5E9] animate-gradient-xy"></div>
             {{-- Animated Blobs --}}
-            <div class="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-rose-300/40 blur-3xl animate-blob pointer-events-none"></div>
-            <div class="absolute top-0 -right-20 w-96 h-96 rounded-full bg-white/30 blur-3xl animate-blob animation-delay-2000 pointer-events-none"></div>
-            <div class="absolute -bottom-32 left-1/3 w-80 h-80 rounded-full bg-amber-200/40 blur-3xl animate-blob animation-delay-4000 pointer-events-none"></div>
+            <div class="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-sky-300/35 blur-3xl animate-blob pointer-events-none"></div>
+            <div class="absolute top-0 -right-20 w-96 h-96 rounded-full bg-white/25 blur-3xl animate-blob animation-delay-2000 pointer-events-none"></div>
+            <div class="absolute -bottom-32 left-1/3 w-80 h-80 rounded-full bg-amber-300/30 blur-3xl animate-blob animation-delay-4000 pointer-events-none"></div>
             {{-- Dot grid overlay --}}
             <div class="absolute inset-0 opacity-[0.04]"
                 style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 28px 28px;">

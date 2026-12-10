@@ -158,15 +158,21 @@
         </h3>
         <p class="text-xs text-slate-400 dark:text-zinc-500 mb-4">Unggah file backup `.sql` dari komputer lokal Anda untuk ditambahkan ke daftar atau siap di-restore.</p>
         
-        <form action="{{ route('admin.backup.upload') }}" method="POST" enctype="multipart/form-data" class="flex flex-col sm:flex-row items-center gap-4">
+        <form action="{{ route('admin.backup.upload') }}" method="POST" enctype="multipart/form-data" class="space-y-3">
             @csrf
-            <div class="relative w-full">
-                <input type="file" name="backup_file" accept=".sql" required
-                    class="w-full bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-2xl text-xs font-semibold py-3 px-4 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-slate-800 dark:text-slate-200 file:mr-4 file:py-1 file:px-3 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-indigo-50 dark:file:bg-indigo-900/30 file:text-indigo-600 dark:file:text-indigo-400 hover:file:bg-indigo-100">
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <div class="relative w-full">
+                    <input type="file" name="backup_file" accept=".sql" required
+                        class="w-full bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-2xl text-xs font-semibold py-3 px-4 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-slate-800 dark:text-slate-200 file:mr-4 file:py-1 file:px-3 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-indigo-50 dark:file:bg-indigo-900/30 file:text-indigo-600 dark:file:text-indigo-400 hover:file:bg-indigo-100">
+                </div>
+                <button type="submit" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs px-8 py-3.5 rounded-2xl transition-all active:scale-95 shadow-md hover:shadow-lg hover:shadow-indigo-500/10 uppercase tracking-widest shrink-0">
+                    Upload
+                </button>
             </div>
-            <button type="submit" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs px-8 py-3.5 rounded-2xl transition-all active:scale-95 shadow-md hover:shadow-lg hover:shadow-indigo-500/10 uppercase tracking-widest shrink-0">
-                Upload
-            </button>
+            <label class="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-zinc-400 cursor-pointer select-none">
+                <input type="checkbox" name="restore_immediately" value="1" class="rounded text-amber-600 focus:ring-amber-500 w-4 h-4">
+                <span>Langsung restore database setelah upload <span class="text-amber-600 dark:text-amber-400 font-semibold">(menimpa seluruh data saat ini)</span></span>
+            </label>
         </form>
     </div>
 

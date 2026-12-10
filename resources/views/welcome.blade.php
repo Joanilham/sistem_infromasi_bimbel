@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>{{ $masterData->nama_lembaga ?? 'NIVORA' }} — Bimbingan Belajar & Manajemen Pendidikan Terpadu</title>
+    <title>{{ $masterData->nama_lembaga ?? 'SIBIMBEL' }} — Bimbingan Belajar & Manajemen Pendidikan Terpadu</title>
     
     <!-- Meta Tags SEO -->
     <meta name="description" content="{{ $masterData->hero_subtitle ?? 'Platform bimbingan belajar dan sistem manajemen akademik modern terpadu untuk mendampingi prestasi siswa.' }}">
     
     <!-- Favicon -->
-    @if(isset($masterData) && $masterData->logo)
-        <link rel="icon" type="image/png" href="{{ Storage::url($masterData->logo) }}">
-    @else
-        <link rel="icon" type="image/png" href="{{ asset('images/nivora-icon.png') }}">
-    @endif
+    @php
+        $faviconUrl = isset($masterData) ? $masterData->logo_url : asset('images/sibimbel-icon.png') . '?v=' . (@filemtime(public_path('images/sibimbel-icon.png')) ?: '2');
+    @endphp
+    <link rel="icon" type="image/png" href="{{ $faviconUrl }}">
+    <link rel="shortcut icon" href="{{ $faviconUrl }}">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,8 +33,8 @@
         [x-cloak] { display: none !important; }
         html, body { 
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; 
-            background-color: #FAF8F5;
-            color: #141413;
+            background-color: #F8FAFC;
+            color: #0F172A;
             max-width: 100%;
         }
         button, input, select, textarea {
@@ -44,7 +44,7 @@
             font-family: 'Newsreader', Georgia, serif;
         }
         .glass-nav {
-            background: rgba(250, 248, 245, 0.95);
+            background: rgba(248, 250, 252, 0.95);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
         }

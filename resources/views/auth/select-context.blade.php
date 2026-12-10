@@ -6,14 +6,12 @@
     <title>Pilih Ruang Kerja - {{ $masterData->nama_lembaga ?? config('app.name') }}</title>
     
     <!-- Favicon -->
-    @if(isset($masterData) && $masterData->logo)
-        <link rel="icon" type="image/png" href="{{ Storage::url($masterData->logo) }}">
-        <link rel="apple-touch-icon" href="{{ Storage::url($masterData->logo) }}">
-    @else
-        <link rel="icon" type="image/png" href="{{ asset('images/nivora-icon.png') }}">
-        <link rel="apple-touch-icon" href="{{ asset('images/nivora-icon.png') }}">
-    @endif
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
+    @php
+        $faviconUrl = isset($masterData) ? $masterData->logo_url : asset('images/sibimbel-icon.png') . '?v=' . (@filemtime(public_path('images/sibimbel-icon.png')) ?: '2');
+    @endphp
+    <link rel="icon" type="image/png" href="{{ $faviconUrl }}">
+    <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
+    <link rel="shortcut icon" href="{{ $faviconUrl }}">
     
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
@@ -86,12 +84,12 @@
         <div class="flex flex-col items-center mb-6 text-center">
             <a href="{{ url('/') }}" class="group inline-flex items-center gap-3.5 focus:outline-none transition-transform hover:scale-105 duration-200">
                 <div class="h-12 w-12 rounded-2xl overflow-hidden shadow-lg shadow-[#E14D2A]/20 shrink-0">
-                    <img src="{{ $masterData ? $masterData->logo_url : asset('images/nivora-logo.png') . '?v=2' }}" 
-                         alt="{{ $masterData->nama_lembaga ?? config('app.name', 'Nivora') }}" 
+                    <img src="{{ $masterData ? $masterData->logo_url : asset('images/sibimbel-logo.png') . '?v=2' }}" 
+                         alt="{{ $masterData->nama_lembaga ?? config('app.name', 'SIBIMBEL') }}" 
                          class="h-full w-full object-contain">
                 </div>
                 <span class="text-3xl font-black tracking-tight text-[#16233b] dark:text-white">
-                    {{ $masterData->nama_lembaga ?? config('app.name', 'Nivora') }}
+                    {{ $masterData->nama_lembaga ?? config('app.name', 'SIBIMBEL') }}
                 </span>
             </a>
             <p class="text-xs font-semibold text-slate-400 mt-2 uppercase tracking-wider">

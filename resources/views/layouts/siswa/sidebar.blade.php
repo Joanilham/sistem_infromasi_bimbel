@@ -25,7 +25,7 @@
 <div class="flex items-center justify-center h-20 border-b border-slate-100 dark:border-zinc-800 px-4 bg-white dark:bg-zinc-950">
     <a href="{{ route('siswa.dashboard') }}" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
         <div class="w-9 h-9 rounded-xl overflow-hidden shadow-xs shrink-0">
-            <img src="{{ $masterData ? $masterData->logo_url : asset('images/nivora-logo.png') . '?v=2' }}" alt="Logo" class="w-full h-full object-contain">
+            <img src="{{ $masterData ? $masterData->logo_url : asset('images/sibimbel-logo.png') . '?v=2' }}" alt="Logo" class="w-full h-full object-contain">
         </div>
         @if($masterData && $masterData->nama_lembaga)
         <span class="text-base font-extrabold text-slate-800 dark:text-white tracking-tight leading-tight max-w-[130px] truncate">

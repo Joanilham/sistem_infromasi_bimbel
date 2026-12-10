@@ -10,14 +10,12 @@
     <title>@yield('title', 'Guru Dashboard') - {{ $masterData->nama_lembaga ?? config('app.name') }}</title>
     
     <!-- Favicon -->
-    @if(isset($masterData) && $masterData->logo)
-        <link rel="icon" type="image/png" href="{{ Storage::url($masterData->logo) }}">
-        <link rel="apple-touch-icon" href="{{ Storage::url($masterData->logo) }}">
-    @else
-        <link rel="icon" type="image/png" href="{{ asset('images/nivora-icon.png') }}">
-        <link rel="apple-touch-icon" href="{{ asset('images/nivora-icon.png') }}">
-    @endif
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
+    @php
+        $faviconUrl = isset($masterData) ? $masterData->logo_url : asset('images/sibimbel-icon.png') . '?v=' . (@filemtime(public_path('images/sibimbel-icon.png')) ?: '2');
+    @endphp
+    <link rel="icon" type="image/png" href="{{ $faviconUrl }}">
+    <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
+    <link rel="shortcut icon" href="{{ $faviconUrl }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -3,7 +3,7 @@
     <a href="{{ route('dashboard') }}" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
         {{-- Logo: tampilkan gambar dari DB jika ada, fallback ke icon SVG --}}
         <div class="w-9 h-9 rounded-xl overflow-hidden shadow-xs shrink-0">
-            <img src="{{ $masterData ? $masterData->logo_url : asset('images/nivora-logo.png') . '?v=2' }}" alt="Logo" class="w-full h-full object-contain">
+            <img src="{{ $masterData ? $masterData->logo_url : asset('images/sibimbel-logo.png') . '?v=2' }}" alt="Logo" class="w-full h-full object-contain">
         </div>
         @if($masterData && $masterData->nama_lembaga)
         <span class="text-base font-extrabold text-slate-800 dark:text-white tracking-tight leading-tight max-w-[130px] truncate">

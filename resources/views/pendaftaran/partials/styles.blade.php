@@ -1,18 +1,18 @@
 {{-- Self-contained pendaftaran design system (no Tailwind JIT dependency) --}}
 <style>
 :root {
-    --bd-bg: #FAF8F5;
+    --bd-bg: #F8FAFC;
     --bd-surface: #FFFFFF;
-    --bd-ink: #141413;
-    --bd-ink-soft: #44403C;
-    --bd-muted: #78716C;
-    --bd-muted-2: #A8A29E;
-    --bd-line: #E7E2D9;
-    --bd-line-soft: #EFECE6;
-    --bd-accent: #E14D2A;
-    --bd-accent-dark: #C93B1A;
-    --bd-accent-soft: #FDEEE9;
-    --bd-hover: #F4EFEA;
+    --bd-ink: #0F172A;
+    --bd-ink-soft: #334155;
+    --bd-muted: #64748B;
+    --bd-muted-2: #94A3B8;
+    --bd-line: #E2E8F0;
+    --bd-line-soft: #F1F5F9;
+    --bd-accent: #1D4ED8;
+    --bd-accent-dark: #0F2547;
+    --bd-accent-soft: #EFF6FF;
+    --bd-hover: #F1F5F9;
     --bd-success: #059669;
     --bd-success-soft: #F0FDF4;
     --bd-success-line: #BBF7D0;

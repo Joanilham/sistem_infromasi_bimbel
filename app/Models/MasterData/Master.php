@@ -85,19 +85,32 @@ class Master extends Model
     ];
 
     /**
+     * Dekripsi aman untuk kolom terenkripsi agar /master tidak crash jika APP_KEY berbeda (misal pasca-restore).
+     */
+    public function fromEncryptedString($value)
+    {
+        try {
+            return parent::fromEncryptedString($value);
+        } catch (\Illuminate\Contracts\Encryption\DecryptException $e) {
+            return null;
+        }
+    }
+
+    /**
      * Dapatkan URL logo instansi (mitra).
      * Jika mitra telah mengunggah logo ke storage dan filenya ada, tampilkan logo mitra.
-     * Jika tidak ada, otomatis fallback ke logo bawaan aplikasi (Nivora).
+     * Jika tidak ada, otomatis fallback ke logo bawaan aplikasi (SIBIMBEL).
      */
     public function getLogoUrlAttribute(): string
     {
         if (!empty($this->logo) && \Illuminate\Support\Facades\Storage::disk('public')->exists($this->logo)) {
-            return \Illuminate\Support\Facades\Storage::url($this->logo);
+            $v = $this->updated_at ? $this->updated_at->timestamp : '1';
+            return \Illuminate\Support\Facades\Storage::url($this->logo) . '?v=' . $v;
         }
 
-        $path = public_path('images/nivora-logo.png');
+        $path = public_path('images/sibimbel-logo.png');
         $v = file_exists($path) ? filemtime($path) : '2';
-        return asset('images/nivora-logo.png') . '?v=' . $v;
+        return asset('images/sibimbel-logo.png') . '?v=' . $v;
     }
 
     /**

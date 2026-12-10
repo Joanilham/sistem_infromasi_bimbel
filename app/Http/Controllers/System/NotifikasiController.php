@@ -47,7 +47,7 @@ class NotifikasiController extends Controller
 
             $tagihanJatuhTempoCount = 0;
             if ($kantorId && $periodeId) {
-                $tagihanJatuhTempoCount = PembayaranSiswa::withSum(['transaksi' => fn($q) => $q->where('status', 'sukses')], 'nominal')
+                $tagihanJatuhTempoCount = PembayaranSiswa::withSum(['transaksi' => fn($q) => $q->whereRaw('LOWER(status) = ?', ['sukses'])], 'nominal')
                     ->whereHas('pesertaDidik', fn($q) => $q->inContext()->aktif())
                     ->where(function($q) {
                         $q->where('batas_waktu', '<=', Carbon::now()->addDays(31))
@@ -143,7 +143,7 @@ class NotifikasiController extends Controller
         // ── 4. Tagihan Jatuh Tempo / Overdue ──────────────────────
         // Siswa belum lunas, deadline <= 31 hari ke depan atau sudah lewat, atau belum diatur
         $tagihanJatuhTempo = PembayaranSiswa::with(['pesertaDidik.paketBimbingan'])
-            ->withSum(['transaksi' => fn($q) => $q->where('status', 'sukses')], 'nominal')
+            ->withSum(['transaksi' => fn($q) => $q->whereRaw('LOWER(status) = ?', ['sukses'])], 'nominal')
             ->whereHas('pesertaDidik', function ($q) use ($search) {
                 $q->inContext()->aktif();
                 if ($search) {

@@ -137,7 +137,7 @@ struktur-file.txt
 struktur-project.txt
 struktur_project.txt
 structure.txt
-folder_structure.txt
+folder_structure.txtwsl --update
 struktur.md
 struktur_file.md
 struktur-file.md
@@ -149,6 +149,7 @@ rr
 AGENTS.md
 mc
 reset_alpha.php
+.tmp-probe
 
 # laporan
 docs
@@ -158,6 +159,7 @@ Hak Paten 10 Nov
 video-animasiplant.md
 video-animasi/
 BAST
+pitch-deck
 
 # Binary media files - DO NOT COMMIT
 public/images/logo-concepts/

@@ -52,7 +52,9 @@ class AutoBackupCommand extends Command
         try {
             Storage::makeDirectory($this->backupDir);
 
-            $dbName = config('database.connections.mysql.database');
+            $driver = DB::connection()->getDriverName();
+            $rawDbName = DB::connection()->getDatabaseName() ?: config('database.connections.mysql.database') ?: 'database';
+            $dbName = $driver === 'sqlite' ? pathinfo($rawDbName, PATHINFO_FILENAME) : $rawDbName;
             $timestamp = now()->format('Y-m-d_H-i-s');
             
             // Nama berkas disanitasi dengan label tipe backup yang jelas
@@ -146,28 +148,45 @@ class AutoBackupCommand extends Command
      */
     protected function generateSqlDump(string $type): string
     {
-        $tables = [];
-        $result = DB::select('SHOW TABLES');
-        $dbName = config('database.connections.mysql.database');
-        $keyName = "Tables_in_{$dbName}";
+        $driver = DB::connection()->getDriverName();
+        $isSqlite = $driver === 'sqlite';
+        $rawDbName = DB::connection()->getDatabaseName() ?: config('database.connections.mysql.database') ?: 'database';
+        $dbName = $isSqlite ? pathinfo($rawDbName, PATHINFO_FILENAME) : $rawDbName;
 
-        foreach ($result as $row) {
-            $tables[] = array_values((array)$row)[0];
+        $tables = [];
+        if ($isSqlite) {
+            $result = DB::select("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name");
+            foreach ($result as $row) {
+                $tables[] = $row->name;
+            }
+        } else {
+            $result = DB::select('SHOW TABLES');
+            foreach ($result as $row) {
+                $tables[] = array_values((array)$row)[0];
+            }
         }
 
         $sql = "-- Sistem Akademik Database Backup (" . strtoupper($type) . ")\n";
         $sql .= "-- Generated: " . now()->format('Y-m-d H:i:s') . "\n";
+        $sql .= "-- Driver: {$driver}\n";
         $sql .= "-- Database: {$dbName}\n\n";
-        $sql .= "SET FOREIGN_KEY_CHECKS=0;\n\n";
+        $sql .= $isSqlite ? "PRAGMA foreign_keys=OFF;\n\n" : "SET FOREIGN_KEY_CHECKS=0;\n\n";
 
         foreach ($tables as $table) {
             // Drop table if exists
             $sql .= "DROP TABLE IF EXISTS `{$table}`;\n";
 
-            // Show Create Table
-            $createTableResult = DB::select("SHOW CREATE TABLE `{$table}`");
-            $createTableSql = $createTableResult[0]->{'Create Table'};
-            $sql .= $createTableSql . ";\n\n";
+            // Create Table DDL sesuai driver
+            if ($isSqlite) {
+                $createTableResult = DB::select("SELECT sql FROM sqlite_master WHERE type='table' AND name = ?", [$table]);
+                $createTableSql = $createTableResult[0]->sql ?? '';
+            } else {
+                $createTableResult = DB::select("SHOW CREATE TABLE `{$table}`");
+                $createTableSql = $createTableResult[0]->{'Create Table'};
+            }
+            if ($createTableSql !== '') {
+                $sql .= $createTableSql . ";\n\n";
+            }
 
             // Ambil data baris dengan chunking agar tidak habiskan memori untuk tabel besar
             $hasRows = false;
@@ -201,7 +220,7 @@ class AutoBackupCommand extends Command
             }
         }
 
-        $sql .= "SET FOREIGN_KEY_CHECKS=1;\n";
+        $sql .= $isSqlite ? "PRAGMA foreign_keys=ON;\n" : "SET FOREIGN_KEY_CHECKS=1;\n";
 
         return $sql;
     }

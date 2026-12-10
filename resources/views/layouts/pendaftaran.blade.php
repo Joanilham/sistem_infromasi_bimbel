@@ -10,8 +10,8 @@
         <link rel="icon" type="image/png" href="{{ $masterData->logo_url }}">
         <link rel="apple-touch-icon" href="{{ $masterData->logo_url }}">
     @else
-        <link rel="icon" type="image/png" href="{{ asset('images/nivora-icon.png') }}">
-        <link rel="apple-touch-icon" href="{{ asset('images/nivora-icon.png') }}">
+        <link rel="icon" type="image/png" href="{{ asset('images/sibimbel-icon.png') }}">
+        <link rel="apple-touch-icon" href="{{ asset('images/sibimbel-icon.png') }}">
     @endif
 
     <script defer src="{{ asset('vendor/alpinejs/alpine.min.js') }}"></script>
@@ -39,11 +39,11 @@
                 <a href="{{ route('welcome') }}" class="bd-brand">
                     @if(isset($masterData) && $masterData->hasCustomLogo())
                         <span class="bd-brand-logo bd-brand-logo--framed">
-                            <img src="{{ $masterData->logo_url }}" onerror="this.onerror=null; this.src='{{ asset('images/nivora-logo.png') }}?v=2';" alt="{{ $lembaga }}">
+                            <img src="{{ $masterData->logo_url }}" onerror="this.onerror=null; this.src='{{ asset('images/sibimbel-logo.png') }}?v=2';" alt="{{ $lembaga }}">
                         </span>
                     @else
                         <span class="bd-brand-logo">
-                            <img src="{{ $masterData ? $masterData->logo_url : asset('images/nivora-logo.png') . '?v=2' }}" alt="{{ $lembaga }}">
+                            <img src="{{ $masterData ? $masterData->logo_url : asset('images/sibimbel-logo.png') . '?v=2' }}" alt="{{ $lembaga }}">
                         </span>
                     @endif
                     <span class="bd-brand-text">

@@ -34,11 +34,11 @@
 <div class="relative mb-8 rounded-3xl shadow-xl z-20 overflow-hidden" x-data="dashboardClock">
     {{-- Animated gradient background layer --}}
     <div class="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none -z-10"
-         style="background: linear-gradient(135deg, #0d9488 0%, #115e59 45%, #042f2e 100%);">
+         style="background: linear-gradient(135deg, #0F2547 0%, #1D4ED8 55%, #0EA5E9 100%);">
         {{-- Animated Blobs --}}
-        <div class="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-emerald-400/30 blur-3xl animate-blob pointer-events-none"></div>
+        <div class="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-sky-400/30 blur-3xl animate-blob pointer-events-none"></div>
         <div class="absolute top-0 -right-20 w-96 h-96 rounded-full bg-white/20 blur-3xl animate-blob animation-delay-2000 pointer-events-none"></div>
-        <div class="absolute -bottom-32 left-1/3 w-80 h-80 rounded-full bg-teal-300/30 blur-3xl animate-blob animation-delay-4000 pointer-events-none"></div>
+        <div class="absolute -bottom-32 left-1/3 w-80 h-80 rounded-full bg-amber-300/25 blur-3xl animate-blob animation-delay-4000 pointer-events-none"></div>
         {{-- Dot grid overlay --}}
         <div class="absolute inset-0 opacity-[0.05]"
             style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 28px 28px;">

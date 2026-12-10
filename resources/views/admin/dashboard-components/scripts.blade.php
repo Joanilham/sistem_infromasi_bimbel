@@ -30,7 +30,7 @@
                     borderRadius: 4
                 },
             },
-            colors: ['#6366F1', '#F43F5E'], // Indigo & Rose
+            colors: ['#1D4ED8', '#F43F5E'], // Royal Blue & Rose
             dataLabels: { enabled: false },
             stroke: { 
                 show: true,

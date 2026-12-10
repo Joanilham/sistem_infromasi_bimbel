@@ -8,7 +8,7 @@
                         <h3 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white tracking-tight">Perkembangan Siswa</h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Siswa baru mendaftar dan siswa selesai bimbingan di periode {{ $activePeriodeYear }}</p>
                     </div>
-                    <div class="px-3 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider border border-indigo-100/50 dark:border-indigo-900/50">
+                    <div class="px-3 py-1 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider border border-blue-100/50 dark:border-blue-900/50">
                         Siswa
                     </div>
                 </div>
@@ -17,7 +17,7 @@
                 <div class="flex items-center gap-6 mb-2 px-1">
                     <div class="flex flex-col">
                         <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Total Masuk</span>
-                        <span class="text-2xl font-black text-indigo-600 dark:text-indigo-400">{{ array_sum($chartPesertaMasuk) }} <span class="text-xs font-semibold text-slate-500">Siswa</span></span>
+                        <span class="text-2xl font-black text-blue-600 dark:text-blue-400">{{ array_sum($chartPesertaMasuk) }} <span class="text-xs font-semibold text-slate-500">Siswa</span></span>
                     </div>
                     <div class="w-px h-8 bg-slate-200 dark:bg-slate-700"></div>
                     <div class="flex flex-col">
