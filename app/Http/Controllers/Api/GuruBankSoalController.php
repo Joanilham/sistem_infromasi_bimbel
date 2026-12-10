@@ -43,6 +43,10 @@ class GuruBankSoalController extends Controller
     {
         $user = $request->user();
 
+        if (strtolower((string) $user->level) !== 'guru') {
+            return $this->errorResponse('Akses ditolak.', 403);
+        }
+
         // Ambil data Mata Pelajaran dan Bab untuk dropdown di aplikasi
         $mapels = CbtMapel::orderBy('nama')->get(['id', 'nama']);
         $babs = CbtBab::orderBy('nama')->get(['id', 'nama', 'cbt_mapel_id']);

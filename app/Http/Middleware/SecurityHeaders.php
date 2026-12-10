@@ -42,12 +42,14 @@ class SecurityHeaders
 
         // Tambahkan security headers standar yang kompatibel dengan semua tipe response (termasuk StreamedResponse)
         if (property_exists($response, 'headers') && is_object($response->headers)) {
-            $response->headers->set('X-Execution-Time-Ms', sprintf('%.2f', $duration));
+            if (!app()->isProduction()) {
+                $response->headers->set('X-Execution-Time-Ms', sprintf('%.2f', $duration));
+            }
             $response->headers->set('X-Content-Type-Options', 'nosniff');
             $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
             $response->headers->set('X-XSS-Protection', '1; mode=block');
             $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
-            $response->headers->set('Permissions-Policy', 'camera=*, microphone=*, geolocation=()');
+            $response->headers->set('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=()');
 
             if ($request->isSecure()) {
                 $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
@@ -60,7 +62,7 @@ class SecurityHeaders
                 "default-src 'self'",
                 // Script source: 'self' + Google Analytics + unsafe-inline + unsafe-eval untuk Alpine.js
                 // Di production: ganti dengan nonce-based (script-src 'self' 'nonce-{random}')
-                "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.tailwindcss.com",
+                "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com",
                 // Style source: unsafe-inline dibutuhkan untuk Alpine.js x-bind dan inline styles
                 "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
                 // Font: Google Fonts, MathJax webfonts dari jsDelivr, dan data URI

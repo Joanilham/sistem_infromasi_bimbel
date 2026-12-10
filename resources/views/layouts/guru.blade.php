@@ -30,7 +30,7 @@
     <style>
         .ts-control { border-radius: 0.75rem !important; border: 1px solid #e2e8f0 !important; padding: 0.625rem 0.875rem !important; font-size: 0.875rem !important; box-shadow: none !important; }
         .ts-dropdown { border-radius: 0.75rem !important; border: 1px solid #e2e8f0 !important; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important; font-size: 0.875rem !important; }
-        .ts-dropdown .active { background-color: #EEF2FF !important; color: #4F46E5 !important; }
+        .ts-dropdown .active { background-color: #EFF6FF !important; color: #1D4ED8 !important; }
         .dark .ts-control { background-color: #18181b !important; border-color: #27272a !important; color: #f4f4f5 !important; }
         .dark .ts-dropdown { background-color: #18181b !important; border-color: #27272a !important; color: #f4f4f5 !important; }
         .dark .ts-dropdown .active { background-color: #27272a !important; color: #818cf8 !important; }
@@ -132,7 +132,7 @@
                 text: text || "Data yang dihapus tidak dapat direstore!",
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#4f46e5', // Indigo 600
+                confirmButtonColor: '#1D4ED8', // Indigo 600
                 cancelButtonColor: '#ef4444', // Red 500
                 confirmButtonText: 'Ya, hapus!',
                 cancelButtonText: 'Batal',

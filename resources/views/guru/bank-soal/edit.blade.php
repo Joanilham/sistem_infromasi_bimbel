@@ -7,7 +7,7 @@
 
     {{-- Header --}}
     <div class="bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-slate-200 dark:border-zinc-800 p-6">
-        <a href="{{ route('guru.bank-soal.index') }}" class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 text-sm inline-flex items-center gap-1 mb-3 transition-colors">
+        <a href="{{ route('guru.bank-soal.index') }}" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 text-sm inline-flex items-center gap-1 mb-3 transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
             Kembali ke Bank Soal
         </a>
@@ -23,7 +23,7 @@
         {{-- Kategori --}}
         <div class="bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-slate-200 dark:border-zinc-800 p-6">
             <h3 class="text-sm font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-4 flex items-center gap-2">
-                <span class="w-6 h-6 bg-indigo-100 dark:bg-indigo-900/40 rounded-lg flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-xs font-bold">1</span>
+                <span class="w-6 h-6 bg-blue-100 dark:bg-blue-900/40 rounded-lg flex items-center justify-center text-blue-600 dark:text-blue-400 text-xs font-bold">1</span>
                 Kategori Soal
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -31,7 +31,7 @@
                     <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Mata Pelajaran</label>
                     <div class="flex gap-2">
                         <select name="cbt_mapel_id" x-model="mapelId" @change="loadBabs()"
-                            class="no-tomselect flex-1 border border-slate-200 dark:border-zinc-700 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent {{ isset($mapel) ? 'bg-slate-50 dark:bg-zinc-800/50 text-slate-500 dark:text-slate-400 cursor-not-allowed' : 'bg-white dark:bg-zinc-800 text-slate-800 dark:text-white' }}"
+                            class="no-tomselect flex-1 border border-slate-200 dark:border-zinc-700 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent {{ isset($mapel) ? 'bg-slate-50 dark:bg-zinc-800/50 text-slate-500 dark:text-slate-400 cursor-not-allowed' : 'bg-white dark:bg-zinc-800 text-slate-800 dark:text-white' }}"
                             {{ isset($mapel) ? 'style="pointer-events:none;" tabindex="-1"' : '' }}>
                             @if(!isset($mapel))
                             <option value="">-- Pilih Mapel --</option>
@@ -42,7 +42,7 @@
                         </select>
                         @if(!isset($mapel))
                         <button type="button" @click="showAddMapel = true"
-                            class="px-3 py-2.5 border border-dashed border-slate-300 dark:border-zinc-600 rounded-lg text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 transition-colors" title="Tambah Mapel">
+                            class="px-3 py-2.5 border border-dashed border-slate-300 dark:border-zinc-600 rounded-lg text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-300 transition-colors" title="Tambah Mapel">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                         </button>
                         @endif
@@ -52,14 +52,14 @@
                     <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Topik / Bab</label>
                     <div class="flex gap-2">
                         <select name="cbt_bab_id" x-model="babId"
-                            class="no-tomselect flex-1 border border-slate-200 dark:border-zinc-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-zinc-800 text-slate-800 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                            class="no-tomselect flex-1 border border-slate-200 dark:border-zinc-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-zinc-800 text-slate-800 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                             <option value="">-- Pilih Topik --</option>
                             <template x-for="bab in babList" :key="bab.id">
                                 <option :value="bab.id" x-text="bab.nama" :selected="bab.id == babId"></option>
                             </template>
                         </select>
                         <button type="button" @click="showAddBab = true" :disabled="!mapelId"
-                            class="px-3 py-2.5 border border-dashed border-slate-300 dark:border-zinc-600 rounded-lg text-slate-500 hover:text-indigo-600 disabled:opacity-40 transition-colors" title="Tambah Topik">
+                            class="px-3 py-2.5 border border-dashed border-slate-300 dark:border-zinc-600 rounded-lg text-slate-500 hover:text-blue-600 disabled:opacity-40 transition-colors" title="Tambah Topik">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                         </button>
                     </div>
@@ -67,7 +67,7 @@
                 <div>
                     <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Tipe Soal <span class="text-red-500">*</span></label>
                     <select name="tipe_soal" x-model="tipeSoal"
-                        class="no-tomselect w-full border border-slate-200 dark:border-zinc-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-zinc-800 text-slate-800 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                        class="no-tomselect w-full border border-slate-200 dark:border-zinc-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-zinc-800 text-slate-800 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                         <option value="pg">Pilihan Ganda</option>
                         <option value="benar_salah">Benar / Salah</option>
                         <option value="essay">Essay</option>
@@ -76,7 +76,7 @@
                 <div>
                     <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Tingkat Kesulitan <span class="text-red-500">*</span></label>
                     <select name="tingkat_kesulitan"
-                        class="no-tomselect w-full border border-slate-200 dark:border-zinc-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-zinc-800 text-slate-800 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                        class="no-tomselect w-full border border-slate-200 dark:border-zinc-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-zinc-800 text-slate-800 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                         <option value="easy" {{ old('tingkat_kesulitan', $soal->tingkat_kesulitan) == 'easy' ? 'selected' : '' }}>Mudah</option>
                         <option value="medium" {{ old('tingkat_kesulitan', $soal->tingkat_kesulitan) == 'medium' ? 'selected' : '' }}>Sedang</option>
                         <option value="hard" {{ old('tingkat_kesulitan', $soal->tingkat_kesulitan) == 'hard' ? 'selected' : '' }}>Sulit</option>
@@ -88,7 +88,7 @@
         {{-- Pertanyaan --}}
         <div class="bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-slate-200 dark:border-zinc-800 p-6">
             <h3 class="text-sm font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-4 flex items-center gap-2">
-                <span class="w-6 h-6 bg-indigo-100 dark:bg-indigo-900/40 rounded-lg flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-xs font-bold">2</span>
+                <span class="w-6 h-6 bg-blue-100 dark:bg-blue-900/40 rounded-lg flex items-center justify-center text-blue-600 dark:text-blue-400 text-xs font-bold">2</span>
                 Pertanyaan
             </h3>
             <x-soal-editor name="pertanyaan" :value="old('pertanyaan', $soal->pertanyaan)" placeholder="Tulis pertanyaan di sini..." />
@@ -103,7 +103,7 @@
                     <span class="text-xs text-slate-400 dark:text-slate-500">Gambar saat ini</span>
                 </div>
                 @endif
-                <label class="flex items-center gap-2 px-4 py-2.5 border border-dashed border-slate-300 dark:border-zinc-600 rounded-xl cursor-pointer hover:border-indigo-400 transition-all text-sm text-slate-500 dark:text-slate-400 w-fit">
+                <label class="flex items-center gap-2 px-4 py-2.5 border border-dashed border-slate-300 dark:border-zinc-600 rounded-xl cursor-pointer hover:border-blue-400 transition-all text-sm text-slate-500 dark:text-slate-400 w-fit">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     <span>Ganti Gambar</span>
                     <input type="file" name="media" accept="image/jpeg,image/png" class="hidden">
@@ -115,7 +115,7 @@
         <div x-show="['pg', 'benar_salah'].includes(tipeSoal)" x-transition
             class="bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-slate-200 dark:border-zinc-800 p-6">
             <h3 class="text-sm font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-4 flex items-center gap-2">
-                <span class="w-6 h-6 bg-indigo-100 dark:bg-indigo-900/40 rounded-lg flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-xs font-bold">3</span>
+                <span class="w-6 h-6 bg-blue-100 dark:bg-blue-900/40 rounded-lg flex items-center justify-center text-blue-600 dark:text-blue-400 text-xs font-bold">3</span>
                 Opsi Jawaban
             </h3>
             <div class="space-y-3">
@@ -129,7 +129,7 @@
                             :class="kunciJawaban === index ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400' : 'bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-slate-400'"
                             x-text="['A','B','C','D','E'][index]"></span>
                         <input type="text" :name="'opsi['+index+']'" x-model="opsi.teks" placeholder="Tulis opsi jawaban..." required
-                            class="flex-1 border rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-colors"
+                            class="flex-1 border rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
                             :class="kunciJawaban === index ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-900 dark:text-emerald-100' : 'border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-800 dark:text-white'">
                         <button type="button" @click="removeOpsi(index)" x-show="opsiList.length > 2 && tipeSoal !== 'benar_salah'"
                             class="px-2 py-2.5 text-slate-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all">
@@ -140,7 +140,7 @@
             </div>
             <div class="mt-4">
                 <button type="button" @click="addOpsi()" x-show="opsiList.length < 5 && tipeSoal !== 'benar_salah'"
-                    class="text-sm text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 font-medium flex items-center gap-1 transition-colors">
+                    class="text-sm text-blue-600 dark:text-blue-400 hover:text-blue-800 font-medium flex items-center gap-1 transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                     Tambah Opsi
                 </button>
@@ -150,7 +150,7 @@
         {{-- Pembahasan --}}
         <div class="bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-slate-200 dark:border-zinc-800 p-6">
             <h3 class="text-sm font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-4 flex items-center gap-2">
-                <span class="w-6 h-6 bg-indigo-100 dark:bg-indigo-900/40 rounded-lg flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-xs font-bold" x-text="tipeSoal === 'pg' ? '4' : '3'"></span>
+                <span class="w-6 h-6 bg-blue-100 dark:bg-blue-900/40 rounded-lg flex items-center justify-center text-blue-600 dark:text-blue-400 text-xs font-bold" x-text="tipeSoal === 'pg' ? '4' : '3'"></span>
                 Pembahasan
             </h3>
             <x-soal-editor name="pembahasan" :value="old('pembahasan', $soal->pembahasan?->teks_pembahasan ?? '')" placeholder="Penjelasan jawaban yang benar..." />
@@ -161,7 +161,7 @@
             <a href="{{ route('guru.bank-soal.index') }}"
                 class="px-6 py-2.5 border border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-slate-300 rounded-xl text-sm font-medium hover:bg-slate-50 dark:hover:bg-zinc-800 text-center transition-colors">Batal</a>
             <button type="submit"
-                class="px-8 py-2.5 bg-gradient-to-r from-indigo-500 to-blue-600 text-white rounded-xl text-sm font-semibold shadow-md shadow-indigo-500/25 hover:from-indigo-600 hover:to-blue-700 hover:shadow-lg transition-all duration-200">
+                class="px-8 py-2.5 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl text-sm font-semibold shadow-md shadow-blue-500/25 hover:from-blue-600 hover:to-blue-700 hover:shadow-lg transition-all duration-200">
                 Simpan Perubahan
             </button>
         </div>
@@ -171,10 +171,10 @@
     <div x-show="showAddMapel" x-transition.opacity class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm" @click.self="showAddMapel = false" style="display:none">
         <div class="bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-zinc-700 p-6 w-full max-w-sm" @click.stop>
             <h3 class="font-bold text-slate-800 dark:text-white mb-4">Tambah Mata Pelajaran</h3>
-            <input type="text" x-model="newMapelNama" placeholder="Nama mata pelajaran..." class="w-full border border-slate-200 dark:border-zinc-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-zinc-800 text-slate-800 dark:text-white focus:ring-2 focus:ring-indigo-500 mb-4">
+            <input type="text" x-model="newMapelNama" placeholder="Nama mata pelajaran..." class="w-full border border-slate-200 dark:border-zinc-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-zinc-800 text-slate-800 dark:text-white focus:ring-2 focus:ring-blue-500 mb-4">
             <div class="flex justify-end gap-2">
                 <button type="button" @click="showAddMapel = false" class="px-4 py-2 text-sm text-slate-500 hover:text-slate-700">Batal</button>
-                <button type="button" @click="saveMapel()" class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-semibold hover:bg-indigo-700">Simpan</button>
+                <button type="button" @click="saveMapel()" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700">Simpan</button>
             </div>
         </div>
     </div>
@@ -183,10 +183,10 @@
     <div x-show="showAddBab" x-transition.opacity class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm" @click.self="showAddBab = false" style="display:none">
         <div class="bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-zinc-700 p-6 w-full max-w-sm" @click.stop>
             <h3 class="font-bold text-slate-800 dark:text-white mb-4">Tambah Topik / Bab</h3>
-            <input type="text" x-model="newBabNama" placeholder="Nama topik..." class="w-full border border-slate-200 dark:border-zinc-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-zinc-800 text-slate-800 dark:text-white focus:ring-2 focus:ring-indigo-500 mb-4">
+            <input type="text" x-model="newBabNama" placeholder="Nama topik..." class="w-full border border-slate-200 dark:border-zinc-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-zinc-800 text-slate-800 dark:text-white focus:ring-2 focus:ring-blue-500 mb-4">
             <div class="flex justify-end gap-2">
                 <button type="button" @click="showAddBab = false" class="px-4 py-2 text-sm text-slate-500 hover:text-slate-700">Batal</button>
-                <button type="button" @click="saveBab()" class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-semibold hover:bg-indigo-700">Simpan</button>
+                <button type="button" @click="saveBab()" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700">Simpan</button>
             </div>
         </div>
     </div>

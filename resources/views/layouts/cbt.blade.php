@@ -9,7 +9,7 @@
     @endphp
     <link rel="icon" type="image/png" href="{{ $faviconUrl }}">
     <link rel="shortcut icon" href="{{ $faviconUrl }}">
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('css/loading.css') }}">
 </head>
 <body class="bg-gray-100 min-h-screen text-gray-800">

@@ -5,7 +5,7 @@
 @section('content')
 <div class="max-w-4xl mx-auto space-y-6 pb-20">
     <div class="bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-slate-200 dark:border-zinc-800 p-6">
-        <a href="{{ route('guru.ujian.monitoring', $ujian->id) }}" class="text-indigo-600 text-sm inline-flex items-center gap-1 mb-3">
+        <a href="{{ route('guru.ujian.monitoring', $ujian->id) }}" class="text-blue-600 text-sm inline-flex items-center gap-1 mb-3">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg> Kembali ke Monitoring
         </a>
         <h2 class="text-xl font-bold text-slate-800 dark:text-white">Koreksi Jawaban Ujian</h2>
@@ -25,7 +25,7 @@
                     $isEssay = $soal->tipe_soal === 'essay';
                     $bobot = $ujianSoalsMap->get($soal->id)?->bobot ?? 1;
                 @endphp
-                <div class="bg-white dark:bg-zinc-900 rounded-xl border {{ $isEssay ? 'border-indigo-200 dark:border-indigo-900/50 shadow-md' : 'border-slate-100 dark:border-zinc-800 shadow-sm' }} overflow-hidden">
+                <div class="bg-white dark:bg-zinc-900 rounded-xl border {{ $isEssay ? 'border-blue-200 dark:border-blue-900/50 shadow-md' : 'border-slate-100 dark:border-zinc-800 shadow-sm' }} overflow-hidden">
                     <div class="p-6">
                         <div class="flex items-start gap-4 mb-4">
                             <div class="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm bg-slate-100 text-slate-500 dark:bg-zinc-800 dark:text-zinc-400">
@@ -33,7 +33,7 @@
                             </div>
                             <div class="flex-1 space-y-2">
                                 <div class="flex items-center gap-2">
-                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider {{ $isEssay ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400' : 'bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400' }}">
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider {{ $isEssay ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400' : 'bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400' }}">
                                         {{ $isEssay ? 'Essay' : 'Pilihan Ganda' }}
                                     </span>
                                     <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Bobot: {{ $bobot }}</span>
@@ -54,7 +54,7 @@
                                 
                                 <div class="mt-4 pt-4 border-t border-slate-200 dark:border-zinc-700 flex items-center gap-4">
                                     <label class="text-xs font-bold text-slate-600 dark:text-slate-400">Berikan Skor (0 - {{ $bobot }}):</label>
-                                    <input type="number" name="skor[{{ $j->id }}]" value="{{ $j->skor ?? '' }}" min="0" max="{{ $bobot }}" step="0.1" class="w-24 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 dark:text-white transition-shadow" placeholder="Skor" required>
+                                    <input type="number" name="skor[{{ $j->id }}]" value="{{ $j->skor ?? '' }}" min="0" max="{{ $bobot }}" step="0.1" class="w-24 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:text-white transition-shadow" placeholder="Skor" required>
                                 </div>
                             @else
                                 @php
@@ -88,7 +88,7 @@
                 <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Skor Sementara</p>
                 <p class="text-2xl font-black text-slate-800 dark:text-slate-200">{{ number_format($sesi->skor, 1) }}</p>
             </div>
-            <button type="submit" class="px-8 py-3 bg-indigo-600 text-white rounded-xl text-sm font-black hover:bg-indigo-700 transition-colors shadow-md hover:shadow-lg">
+            <button type="submit" class="px-8 py-3 bg-blue-600 text-white rounded-xl text-sm font-black hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg">
                 Simpan Penilaian
             </button>
         </div>

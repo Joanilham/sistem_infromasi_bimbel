@@ -6,7 +6,7 @@
 <div class="mx-auto max-w-4xl space-y-6 pb-12">
     <div class="flex items-center justify-between">
         <div>
-            <a href="{{ route('guru.lms.index') }}" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">
+            <a href="{{ route('guru.lms.index') }}" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 hover:text-blue-700 dark:text-blue-400">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                 Kembali ke Arsip LMS
             </a>
@@ -54,7 +54,7 @@
                           icon: 'error',
                           title: 'Berkas Terlalu Besar',
                           text: 'Ukuran berkas maksimal adalah 15 MB. Ukuran berkas Anda: ' + (file.size / (1024 * 1024)).toFixed(2) + ' MB',
-                          confirmButtonColor: '#4f46e5'
+                          confirmButtonColor: '#1D4ED8'
                       });
                       this.removeFile();
                       return;
@@ -78,11 +78,11 @@
         <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Tipe Konten <span class="text-red-500">*</span></label>
             <div class="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label :class="type === 'materi' ? 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-500/20 text-indigo-900 dark:border-indigo-500 dark:bg-indigo-950/40 dark:text-indigo-200' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'"
+                <label :class="type === 'materi' ? 'border-blue-600 bg-blue-50/60 ring-2 ring-blue-500/20 text-blue-900 dark:border-blue-500 dark:bg-blue-950/40 dark:text-blue-200' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'"
                        class="relative flex cursor-pointer rounded-2xl border-2 p-4 transition-all focus:outline-none">
                     <input type="radio" name="type" value="materi" x-model="type" class="sr-only">
                     <div class="flex items-center gap-3.5">
-                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-900/50 dark:text-indigo-400">
+                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-900/50 dark:text-blue-400">
                             <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332 0.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                         </div>
                         <div>
@@ -115,7 +115,7 @@
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Target Kelompok Belajar <span class="text-red-500">*</span></label>
                 <div class="relative mt-2">
                     <select name="kelompok_belajar_id" required 
-                            class="no-tomselect block w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-xs transition hover:border-slate-300 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                            class="no-tomselect block w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-xs transition hover:border-slate-300 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
                         @foreach($kelompokBelajars as $kelompok)
                             <option value="{{ $kelompok->id }}" @selected(old('kelompok_belajar_id', $lms->kelompok_belajar_id) == $kelompok->id)>
                                 {{ $kelompok->nama_kelompok }}
@@ -133,12 +133,12 @@
                 <div class="mt-2">
                     @if(count($guruMapels) === 1)
                         <input type="hidden" name="subject" value="{{ $guruMapels[0] }}">
-                        <div class="flex items-center justify-between rounded-2xl border border-indigo-100 bg-indigo-50/60 px-4 py-3 dark:border-indigo-900/40 dark:bg-indigo-950/30">
+                        <div class="flex items-center justify-between rounded-2xl border border-blue-100 bg-blue-50/60 px-4 py-3 dark:border-blue-900/40 dark:bg-blue-950/30">
                             <div class="flex items-center gap-2.5">
-                                <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-2xs">
+                                <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-white shadow-2xs">
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                                 </div>
-                                <span class="text-sm font-black text-indigo-900 dark:text-indigo-200">{{ $guruMapels[0] }}</span>
+                                <span class="text-sm font-black text-blue-900 dark:text-blue-200">{{ $guruMapels[0] }}</span>
                             </div>
                             <span class="inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 text-[10px] font-bold text-slate-600 shadow-2xs dark:bg-slate-800 dark:text-slate-300">
                                 1 Mapel Aktif
@@ -146,7 +146,7 @@
                         </div>
                     @else
                         <select name="subject" required 
-                                class="no-tomselect block w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-xs transition hover:border-slate-300 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                                class="no-tomselect block w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-xs transition hover:border-slate-300 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
                             <option value="">-- Pilih Mata Pelajaran --</option>
                             @foreach($guruMapels as $mapelItem)
                                 <option value="{{ $mapelItem }}" @selected(old('subject', $lms->subject) == $mapelItem)>
@@ -164,7 +164,7 @@
         <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Judul Materi / Tugas <span class="text-red-500">*</span></label>
             <input type="text" name="title" value="{{ old('title', $lms->title) }}" required maxlength="255"
-                   class="mt-2 block w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-xs transition hover:border-slate-300 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                   class="mt-2 block w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-xs transition hover:border-slate-300 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
         </div>
 
         <!-- Batas Waktu Pengumpulan (Hanya untuk Tugas) -->
@@ -172,14 +172,14 @@
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Batas Waktu Pengumpulan (Deadline) <span class="text-amber-500">*</span></label>
             <input type="datetime-local" name="due_at" 
                    value="{{ old('due_at', $lms->due_at ? $lms->due_at->format('Y-m-d\TH:i') : '') }}"
-                   class="mt-2 block w-full max-w-md rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-xs transition hover:border-slate-300 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                   class="mt-2 block w-full max-w-md rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-xs transition hover:border-slate-300 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
         </div>
 
         <!-- Deskripsi / Petunjuk Belajar -->
         <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Deskripsi / Petunjuk Belajar</label>
             <textarea name="description" rows="4" maxlength="10000"
-                      class="mt-2 block w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 shadow-xs transition hover:border-slate-300 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">{{ old('description', $lms->description) }}</textarea>
+                      class="mt-2 block w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 shadow-xs transition hover:border-slate-300 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">{{ old('description', $lms->description) }}</textarea>
         </div>
 
         <!-- Lampiran Dokumen -->
@@ -189,7 +189,7 @@
             @if($lms->file_path)
             <div class="mt-2 flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/50">
                 <div class="flex items-center gap-3 min-w-0">
-                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-900/50 dark:text-indigo-400">
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-900/50 dark:text-blue-400">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     </div>
                     <div class="min-w-0">
@@ -201,7 +201,7 @@
                     <a href="{{ route('guru.lms.viewer', $lms) }}" target="_blank" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                         Buka
                     </a>
-                    <a href="{{ route('guru.lms.download', $lms) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-600 transition hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-400">
+                    <a href="{{ route('guru.lms.download', $lms) }}" class="inline-flex items-center gap-1.5 rounded-xl bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-600 transition hover:bg-blue-100 dark:bg-blue-950/60 dark:text-blue-400">
                         Unduh
                     </a>
                 </div>
@@ -217,14 +217,14 @@
                  @dragover.prevent="isDragging = true"
                  @dragleave.prevent="isDragging = false"
                  @drop.prevent="handleDrop($event)"
-                 :class="isDragging ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/30 ring-2 ring-indigo-500/30' : 'border-slate-300 hover:border-indigo-400 hover:bg-slate-50/50 dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-800/40'"
+                 :class="isDragging ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-950/30 ring-2 ring-blue-500/30' : 'border-slate-300 hover:border-blue-400 hover:bg-slate-50/50 dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-800/40'"
                  class="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition-all duration-200">
-                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-400">
+                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
                 </div>
                 <div class="mt-2.5">
                     <p class="text-xs font-bold text-slate-800 dark:text-white">
-                        <span class="text-indigo-600 hover:underline dark:text-indigo-400">{{ $lms->file_path ? 'Klik untuk mengganti berkas lampiran' : 'Klik untuk memilih berkas' }}</span> atau seret berkas baru ke sini
+                        <span class="text-blue-600 hover:underline dark:text-blue-400">{{ $lms->file_path ? 'Klik untuk mengganti berkas lampiran' : 'Klik untuk memilih berkas' }}</span> atau seret berkas baru ke sini
                     </p>
                     <p class="mt-1 text-[11px] text-slate-400 dark:text-slate-500">Format didukung: PDF, Word, Excel, PPT, Gambar, atau ZIP (Maksimal 15 MB)</p>
                 </div>
@@ -232,15 +232,15 @@
 
             <!-- Selected File Card State -->
             <div x-show="fileName" x-cloak
-                 class="mt-3 flex items-center justify-between rounded-2xl border border-indigo-200 bg-indigo-50/40 p-4 dark:border-indigo-900/40 dark:bg-indigo-950/20">
+                 class="mt-3 flex items-center justify-between rounded-2xl border border-blue-200 bg-blue-50/40 p-4 dark:border-blue-900/40 dark:bg-blue-950/20">
                 <div class="flex items-center gap-3 min-w-0">
-                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs">
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     </div>
                     <div class="min-w-0">
                         <p class="truncate text-sm font-bold text-slate-900 dark:text-white" x-text="fileName"></p>
                         <div class="flex items-center gap-2 mt-0.5">
-                            <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400" x-text="fileSize"></span>
+                            <span class="text-xs font-semibold text-blue-600 dark:text-blue-400" x-text="fileSize"></span>
                             <span class="text-[10px] rounded-md bg-emerald-100 px-1.5 py-0.5 font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Berkas pengganti dipilih</span>
                         </div>
                     </div>
@@ -261,7 +261,7 @@
         <!-- Tombol Aksi -->
         <div class="flex items-center justify-end gap-3 pt-5 border-t border-slate-100 dark:border-slate-800">
             <a href="{{ route('guru.lms.index') }}" class="rounded-xl px-5 py-2.5 text-xs font-bold text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">Batal</a>
-            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-xs font-bold text-white shadow-md shadow-indigo-200 transition hover:bg-indigo-700 dark:shadow-none">
+            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-xs font-bold text-white shadow-md shadow-blue-200 transition hover:bg-blue-700 dark:shadow-none">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                 Simpan Perubahan
             </button>

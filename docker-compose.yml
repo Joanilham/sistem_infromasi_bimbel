@@ -56,7 +56,7 @@ services:
       - PORT=8080
       - ENFORCE_MODSECURITY=1
       - PARANOIA=1
-      - SEC_RULE_ENGINE=DetectionOnly
+      - SEC_RULE_ENGINE=${MODSEC_RULE_ENGINE:-DetectionOnly}
     volumes:
       - ./docker/nginx/default.conf:/etc/nginx/templates/conf.d/default.conf.template:ro,z
       - ./public:/var/www/html/public:ro,z
@@ -76,8 +76,8 @@ services:
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: ${DB_DATABASE:-sistem_infromasi_bimbel}
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-secret}
-      MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set in .env}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set in .env}
       MYSQL_ALLOW_EMPTY_PASSWORD: "no"
     ports:
       - "127.0.0.1:3307:3306"

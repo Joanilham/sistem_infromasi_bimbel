@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class ChatController extends Controller
 {
@@ -98,16 +99,59 @@ class ChatController extends Controller
         ], 'Berhasil memuat pesan');
     }
 
+    /**
+     * Query dasar daftar user yang diizinkan untuk dihubungi oleh user saat ini
+     * berdasarkan role dan kantor/cabang (mencegah kebocoran direktori & chat lintas kantor).
+     */
+    protected function allowedContactsQuery(User $currentUser)
+    {
+        $role = strtolower((string) $currentUser->level);
+
+        $query = User::where('id', '!=', $currentUser->id)
+            ->where('is_active', true);
+
+        if ($role === 'super admin') {
+            return $query;
+        }
+
+        if ($currentUser->kantor_id) {
+            $query->where(function ($q) use ($currentUser) {
+                $q->where('kantor_id', $currentUser->kantor_id)
+                  ->orWhereRaw('LOWER(level) = ?', ['super admin']);
+            });
+        }
+
+        if ($role === 'siswa') {
+            $query->whereIn(DB::raw('LOWER(level)'), ['guru', 'admin', 'super admin']);
+        } elseif ($role === 'guru') {
+            $query->whereIn(DB::raw('LOWER(level)'), ['siswa', 'guru', 'admin', 'super admin']);
+        }
+
+        return $query;
+    }
+
     // Send a message
     public function sendMessage(Request $request)
     {
         $request->validate([
-            'receiver_id' => 'required|exists:users,id',
-            'message' => 'required|string',
+            'receiver_id' => 'required|integer|exists:users,id',
+            'message' => 'required|string|max:2000',
         ]);
 
         $currentUser = $request->user();
-        $receiverId = $request->receiver_id;
+        $receiverId = (int) $request->receiver_id;
+
+        if ($receiverId === (int) $currentUser->id) {
+            return $this->errorResponse('Tidak dapat mengirim pesan ke diri sendiri.', 422);
+        }
+
+        $isAllowedReceiver = $this->allowedContactsQuery($currentUser)
+            ->where('id', $receiverId)
+            ->exists();
+
+        if (! $isAllowedReceiver) {
+            return $this->errorResponse('Anda tidak diizinkan mengirim pesan ke pengguna ini.', 403);
+        }
 
         DB::beginTransaction();
         try {
@@ -144,8 +188,12 @@ class ChatController extends Controller
             ], 'Pesan terkirim');
         } catch (\Exception $e) {
             DB::rollBack();
+            Log::error('Chat sendMessage error: ' . $e->getMessage(), [
+                'sender_id' => $currentUser->id,
+                'receiver_id' => $receiverId,
+            ]);
 
-            return $this->errorResponse('Gagal mengirim pesan: '.$e->getMessage(), 500);
+            return $this->errorResponse('Gagal mengirim pesan. Silakan coba lagi.', 500);
         }
     }
 
@@ -154,11 +202,8 @@ class ChatController extends Controller
     {
         $currentUser = $request->user();
 
-        // Return users who are not the current user
-        // You might want to filter by role (e.g., Siswa can only see Guru, etc.)
-        $contacts = User::where('id', '!=', $currentUser->id)
-            ->where('is_active', true)
-            ->select('id', 'name', 'email', 'status', 'level')
+        $contacts = $this->allowedContactsQuery($currentUser)
+            ->select('id', 'name', 'status', 'level')
             ->get()
             ->map(function ($user) {
                 return [

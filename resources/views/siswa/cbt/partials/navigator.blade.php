@@ -25,7 +25,7 @@
                 <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Ragu-ragu</span>
             </div>
             <div class="flex items-center gap-3">
-                <div class="w-4 h-4 rounded-md bg-[#388782] shadow-sm"></div>
+                <div class="w-4 h-4 rounded-md bg-[#1D4ED8] shadow-sm"></div>
                 <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Sekarang</span>
             </div>
         </div>

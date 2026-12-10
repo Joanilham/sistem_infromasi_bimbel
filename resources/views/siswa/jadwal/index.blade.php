@@ -5,7 +5,7 @@
 @push('head')
 <style>
     .jadwal-scope {
-        --primary: #388782;
+        --primary: #1D4ED8;
         --primary-light: #e6f4f2;
         --text-main: #0f172a;
         --text-muted: #64748b;
@@ -25,7 +25,7 @@
     .jadwal-scope .content { max-width: 950px; margin: 0 auto; }
 
     .jadwal-scope .today-hero {
-        background: linear-gradient(135deg, #388782, #206D6C);
+        background: linear-gradient(135deg, #1D4ED8, #16335E);
         border-radius: 1.25rem;
         padding: 24px 20px;
         color: white;
@@ -40,7 +40,7 @@
         background: rgba(255,255,255,0.1); border-radius: 50%;
     }
     .jadwal-scope .today-hero h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 4px; position: relative; z-index: 2; }
-    .jadwal-scope .today-hero .sub { font-size: 0.85rem; opacity: 0.9; margin-bottom: 16px; position: relative; z-index: 2; color: #A2D5CB; }
+    .jadwal-scope .today-hero .sub { font-size: 0.85rem; opacity: 0.9; margin-bottom: 16px; position: relative; z-index: 2; color: #BAE6FD; }
     .jadwal-scope .today-item {
         background: rgba(255,255,255,0.12);
         backdrop-filter: blur(8px);
@@ -121,7 +121,7 @@
     .jadwal-scope .sc-dot {
         width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
     }
-    .jadwal-scope .dot-0 { background: #388782; } .jadwal-scope .dot-1 { background: #01B574; }
+    .jadwal-scope .dot-0 { background: #1D4ED8; } .jadwal-scope .dot-1 { background: #01B574; }
     .jadwal-scope .dot-2 { background: #FFCE20; } .jadwal-scope .dot-3 { background: #EE5D50; }
     .jadwal-scope .dot-4 { background: #55A199; }
 
@@ -209,15 +209,15 @@
         {{-- Switch View Mode Premium untuk Siswa --}}
         <div x-data="{ viewMode: 'list', activeDay: '{{ $hariIni }}' }">
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-5 px-1">
-                <h3 class="text-sm font-black uppercase tracking-widest text-[#388782] dark:text-[#A2D5CB]">Struktur Jadwal Mingguan</h3>
+                <h3 class="text-sm font-black uppercase tracking-widest text-[#1D4ED8] dark:text-[#BAE6FD]">Struktur Jadwal Mingguan</h3>
                 <div class="flex w-full sm:w-auto items-center bg-slate-100 dark:bg-zinc-800 p-1 rounded-2xl border border-slate-200/50 dark:border-zinc-700/50 shadow-inner">
                     <button @click="viewMode = 'list'" 
-                        :class="viewMode === 'list' ? 'bg-white dark:bg-zinc-700 text-[#388782] dark:text-white shadow-sm' : 'text-slate-450 hover:text-slate-700 dark:text-slate-400'"
+                        :class="viewMode === 'list' ? 'bg-white dark:bg-zinc-700 text-[#1D4ED8] dark:text-white shadow-sm' : 'text-slate-450 hover:text-slate-700 dark:text-slate-400'"
                         class="flex-1 sm:flex-none justify-center inline-flex items-center gap-1.5 font-black text-[10px] uppercase tracking-wider px-4 py-2.5 rounded-xl transition-all">
                         List Harian
                     </button>
                     <button @click="viewMode = 'calendar'" 
-                        :class="viewMode === 'calendar' ? 'bg-white dark:bg-zinc-700 text-[#388782] dark:text-white shadow-sm' : 'text-slate-450 hover:text-slate-700 dark:text-slate-400'"
+                        :class="viewMode === 'calendar' ? 'bg-white dark:bg-zinc-700 text-[#1D4ED8] dark:text-white shadow-sm' : 'text-slate-450 hover:text-slate-700 dark:text-slate-400'"
                         class="flex-1 sm:flex-none justify-center inline-flex items-center gap-1.5 font-black text-[10px] uppercase tracking-wider px-4 py-2.5 rounded-xl transition-all">
                         Kalender Grid
                     </button>
@@ -263,14 +263,14 @@
             <div x-show="viewMode === 'calendar'" x-cloak class="bg-white dark:bg-zinc-900 rounded-[2rem] border border-slate-150 dark:border-zinc-800 shadow-sm overflow-hidden transition-all">
                 <div class="overflow-x-auto custom-scrollbar">
                     <table class="w-full min-w-[850px] text-sm table-fixed border-collapse border border-slate-150 dark:border-zinc-800">
-                        <thead class="bg-[#388782]/10 dark:bg-zinc-950/65 text-[10px] uppercase tracking-widest text-[#388782] dark:text-[#A2D5CB] font-black">
+                        <thead class="bg-[#1D4ED8]/10 dark:bg-zinc-950/65 text-[10px] uppercase tracking-widest text-[#1D4ED8] dark:text-[#BAE6FD] font-black">
                             <tr>
-                                <th class="py-4 px-4 text-center w-28 border border-slate-200 dark:border-zinc-800 bg-[#388782]/20 dark:bg-zinc-900">Jam</th>
+                                <th class="py-4 px-4 text-center w-28 border border-slate-200 dark:border-zinc-800 bg-[#1D4ED8]/20 dark:bg-zinc-900">Jam</th>
                                 @foreach($hariList as $hari)
-                                <th class="py-4 px-2 text-center border border-slate-200 dark:border-zinc-800 {{ ($hariIni === $hari && $hari !== 'Minggu') ? 'bg-[#388782]/15 dark:bg-[#388782]/20 font-black text-[#388782] dark:text-[#A2D5CB]' : '' }}">
+                                <th class="py-4 px-2 text-center border border-slate-200 dark:border-zinc-800 {{ ($hariIni === $hari && $hari !== 'Minggu') ? 'bg-[#1D4ED8]/15 dark:bg-[#1D4ED8]/20 font-black text-[#1D4ED8] dark:text-[#BAE6FD]' : '' }}">
                                     {{ $hari }}
                                     @if($hariIni === $hari && $hari !== 'Minggu')
-                                        <span class="inline-block ml-1.5 w-1.5 h-1.5 rounded-full bg-[#388782] animate-pulse"></span>
+                                        <span class="inline-block ml-1.5 w-1.5 h-1.5 rounded-full bg-[#1D4ED8] animate-pulse"></span>
                                     @endif
                                 </th>
                                 @endforeach
@@ -286,7 +286,7 @@
                                 
                                 {{-- Sel Hari --}}
                                 @foreach($hariList as $hari)
-                                <td class="p-2 align-top min-h-[105px] h-28 {{ ($hariIni === $hari && $hari !== 'Minggu') ? 'bg-[#388782]/5 dark:bg-[#388782]/5' : '' }} relative border border-slate-150 dark:border-zinc-800">
+                                <td class="p-2 align-top min-h-[105px] h-28 {{ ($hariIni === $hari && $hari !== 'Minggu') ? 'bg-[#1D4ED8]/5 dark:bg-[#1D4ED8]/5' : '' }} relative border border-slate-150 dark:border-zinc-800">
                                     @php
                                         $slotItems = $jadwal->filter(function($j) use ($hari, $slot) {
                                             return $j->hari === $hari && \Carbon\Carbon::parse($j->jam_mulai)->format('H:00') === $slot;
@@ -295,7 +295,7 @@
                                     
                                     <div class="space-y-2">
                                         @foreach($slotItems as $j)
-                                        <div class="group/card p-2.5 rounded-xl border-l-[4px] ring-1 ring-black/5 dark:ring-white/5 border-[#388782] bg-[#388782]/5 hover:bg-[#388782]/10 dark:bg-[#388782]/10 dark:hover:bg-[#388782]/20 transition-all hover:scale-[1.02]">
+                                        <div class="group/card p-2.5 rounded-xl border-l-[4px] ring-1 ring-black/5 dark:ring-white/5 border-[#1D4ED8] bg-[#1D4ED8]/5 hover:bg-[#1D4ED8]/10 dark:bg-[#1D4ED8]/10 dark:hover:bg-[#1D4ED8]/20 transition-all hover:scale-[1.02]">
                                             <p class="font-extrabold text-[10px] text-slate-800 dark:text-white leading-tight break-words">
                                                 {{ $j->mataPelajaran?->nama ?? 'Sesi Belajar' }}
                                             </p>

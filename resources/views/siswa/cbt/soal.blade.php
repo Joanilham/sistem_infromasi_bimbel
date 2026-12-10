@@ -33,7 +33,7 @@
 
         /* Timer Bar */
         #timer-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 4px; background: rgba(0,0,0,0.05); }
-        #timer-progress { height: 100%; background: #388782; transition: width 1s linear; box-shadow: 0 0 10px rgba(56, 135, 130, 0.5); }
+        #timer-progress { height: 100%; background: #1D4ED8; transition: width 1s linear; box-shadow: 0 0 10px rgba(56, 135, 130, 0.5); }
         #timer-bar.danger #timer-progress { background: #EF4444; box-shadow: 0 0 10px rgba(239, 68, 68, 0.5); }
 
         /* Header */
@@ -61,7 +61,7 @@
 
         .timer-display {
             display: flex; align-items: center; gap: 8px;
-            background: #F1F5F9; color: #388782;
+            background: #F1F5F9; color: #1D4ED8;
             padding: 8px 16px; border-radius: 16px;
             font-size: 0.9rem; font-weight: 800; font-variant-numeric: tabular-nums;
             border: 1px solid #E2E8F0;
@@ -115,13 +115,13 @@
         @media (prefers-color-scheme: dark) { 
             .nav-btn { background: #27272A; border-color: #3F3F46; color: #A1A1AA; } 
         }
-        .nav-btn:hover { border-color: #388782; color: #388782; transform: scale(1.05); }
-        .nav-btn.active { background: #388782; color: white; border-color: #388782; box-shadow: 0 4px 12px rgba(56, 135, 130, 0.3); }
+        .nav-btn:hover { border-color: #1D4ED8; color: #1D4ED8; transform: scale(1.05); }
+        .nav-btn.active { background: #1D4ED8; color: white; border-color: #1D4ED8; box-shadow: 0 4px 12px rgba(56, 135, 130, 0.3); }
         .nav-btn.answered { background: #ECFDF5; border-color: #10B981; color: #059669; }
         @media (prefers-color-scheme: dark) { .nav-btn.answered { background: #064E3B; border-color: #059669; color: #34D399; } }
         .nav-btn.ragu { background: #FFFBEB; border-color: #F59E0B; color: #D97706; }
         @media (prefers-color-scheme: dark) { .nav-btn.ragu { background: #78350F; border-color: #F59E0B; color: #FCD34D; } }
-        .nav-btn.active.answered { background: #388782; color: white; border-color: #388782; }
+        .nav-btn.active.answered { background: #1D4ED8; color: white; border-color: #1D4ED8; }
 
         /* Main soal */
         .soal-main { flex: 1; padding: 32px 24px; max-width: 840px; margin: 0 auto; width: 100%; }
@@ -155,10 +155,10 @@
         }
         @media (prefers-color-scheme: dark) { .option-label { background: #27272A; border-color: #3F3F46; } }
         
-        .option-label:hover { border-color: #388782; background: white; transform: translateX(4px); }
+        .option-label:hover { border-color: #1D4ED8; background: white; transform: translateX(4px); }
         @media (prefers-color-scheme: dark) { .option-label:hover { background: #18181B; } }
         
-        .option-label.selected { border-color: #388782; background: #F0FDFA; }
+        .option-label.selected { border-color: #1D4ED8; background: #F0FDFA; }
         @media (prefers-color-scheme: dark) { .option-label.selected { background: #134E4A/20; } }
 
         .option-mark {
@@ -169,7 +169,7 @@
         }
         @media (prefers-color-scheme: dark) { .option-mark { background: #18181B; border-color: #3F3F46; } }
         
-        .option-label.selected .option-mark { background: #388782; border-color: #388782; color: white; transform: scale(1.1); }
+        .option-label.selected .option-mark { background: #1D4ED8; border-color: #1D4ED8; color: white; transform: scale(1.1); }
         .option-label input { display: none; }
         .option-text { font-size: 0.95rem; font-weight: 600; color: #475569; line-height: 1.5; }
         @media (prefers-color-scheme: dark) { .option-text { color: #CBD5E1; } }
@@ -184,7 +184,7 @@
         @media (prefers-color-scheme: dark) { .essay-box { background: #27272A; border-color: #3F3F46; color: #E2E8F0; } }
         .essay-box::placeholder { color: #94A3B8; }
         @media (prefers-color-scheme: dark) { .essay-box::placeholder { color: #52525B; } }
-        .essay-box:focus { border-color: #388782; background: white; }
+        .essay-box:focus { border-color: #1D4ED8; background: white; }
 
         /* Bottom Nav */
         .soal-nav-bottom {
@@ -204,7 +204,7 @@
         @media (prefers-color-scheme: dark) { .btn-prev { background: #27272A; color: #94A3B8; } }
         .btn-prev:hover:not(:disabled) { background: #E2E8F0; transform: translateX(-2px); }
         
-        .btn-next { background: #388782; color: white; box-shadow: 0 4px 12px rgba(56, 135, 130, 0.2); }
+        .btn-next { background: #1D4ED8; color: white; box-shadow: 0 4px 12px rgba(56, 135, 130, 0.2); }
         .btn-next:hover:not(:disabled) { background: #2D6A66; transform: translateX(2px); box-shadow: 0 6px 16px rgba(56, 135, 130, 0.3); }
         .btn-prev:disabled, .btn-next:disabled { opacity: 0.3; cursor: not-allowed; }
 
@@ -334,7 +334,7 @@
                 <div class="soal-num-wrapper">
                     <span class="soal-num-label">Pertanyaan {{ $no }} dari {{ $totalSoal }}</span>
                     @if($jawabanSaatIni->bankSoal->mapel)
-                        <span class="px-3 py-1 rounded-full text-[10px] font-black bg-slate-50 dark:bg-zinc-800 text-[#388782] border border-[#388782]/20 uppercase tracking-widest">
+                        <span class="px-3 py-1 rounded-full text-[10px] font-black bg-slate-50 dark:bg-zinc-800 text-[#1D4ED8] border border-[#1D4ED8]/20 uppercase tracking-widest">
                             {{ $jawabanSaatIni->bankSoal->mapel->nama }}
                         </span>
                     @endif

@@ -18,9 +18,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Percayai semua proxy (ngrok, Cloudflare, dll)
-        // Penting agar session, CSRF, dan HTTPS detection berjalan benar via tunnel
-        $middleware->trustProxies(at: '*');
+        // Percayai proxy dari konfigurasi TRUSTED_PROXIES (default '*' untuk dev/Docker internal; batasi ke IP reverse proxy di production)
+        $trustedProxies = env('TRUSTED_PROXIES', '*');
+        $middleware->trustProxies(at: $trustedProxies === '*' ? '*' : array_map('trim', explode(',', $trustedProxies)));
 
         // Global middleware — berjalan di SEMUA request
         $middleware->prepend(\App\Http\Middleware\ForceHttps::class);
@@ -39,11 +39,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'rate.limit' => \App\Http\Middleware\RateLimiter::class,
         ]);
 
-        // Pengecualian CSRF untuk endpoint scanner QR & logout (menghindari error 419 via Ngrok/AJAX)
+        // Pengecualian CSRF dibatasi seminimal mungkin (scanner QR & logout sudah menggunakan CSRF token)
         $middleware->validateCsrfTokens(except: [
-            'absensi/scan-masuk',
-            'absensi/scan-pulang',
-            'logout',
             'system/platform-verify',
         ]);
     })

@@ -39,7 +39,7 @@
         /* TomSelect Styles */
         .ts-control { border-radius: 0.75rem !important; border: 1px solid #e2e8f0 !important; padding: 0.625rem 0.875rem !important; font-size: 0.875rem !important; box-shadow: none !important; }
         .ts-dropdown { border-radius: 0.75rem !important; border: 1px solid #e2e8f0 !important; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important; font-size: 0.875rem !important; }
-        .ts-dropdown .active { background-color: #EEF2FF !important; color: #4318FF !important; }
+        .ts-dropdown .active { background-color: #EFF6FF !important; color: #4318FF !important; }
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 

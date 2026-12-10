@@ -15,7 +15,7 @@
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
         
         :root {
-            --primary: #4f46e5;
+            --primary: #1D4ED8;
             --primary-light: #e0e7ff;
             --text-main: #1f2937;
             --text-muted: #6b7280;
@@ -51,7 +51,7 @@
             left: 0;
             right: 0;
             height: 6px;
-            background: linear-gradient(90deg, #4f46e5, #ec4899);
+            background: linear-gradient(90deg, #1D4ED8, #ec4899);
         }
         
         .header { 

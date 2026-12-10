@@ -44,14 +44,14 @@
             --white: #ffffff;
             --border-color: #e2e8f0;
             --bg-body: #f8fafc;
-            --primary: #388782;
+            --primary: #1D4ED8;
             --primary-light: #e6f4f2;
         }
         
         /* TomSelect Styles */
         .ts-control { border-radius: 0.75rem !important; border: 1px solid #e2e8f0 !important; padding: 0.625rem 0.875rem !important; font-size: 0.875rem !important; box-shadow: none !important; }
         .ts-dropdown { border-radius: 0.75rem !important; border: 1px solid #e2e8f0 !important; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important; font-size: 0.875rem !important; }
-        .ts-dropdown .active { background-color: #EEF2FF !important; color: #4F46E5 !important; }
+        .ts-dropdown .active { background-color: #EFF6FF !important; color: #1D4ED8 !important; }
         .dark .ts-control { background-color: #18181b !important; border-color: #27272a !important; color: #f4f4f5 !important; }
         .dark .ts-dropdown { background-color: #18181b !important; border-color: #27272a !important; color: #f4f4f5 !important; }
         .dark .ts-dropdown .active { background-color: #27272a !important; color: #818cf8 !important; }
@@ -148,7 +148,7 @@
                 Home
             </a>
         @else
-            <a href="{{ route('siswa.dashboard') }}" class="flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-semibold {{ request()->routeIs('siswa.dashboard') ? 'text-[#388782]' : 'text-slate-500 dark:text-slate-400' }}">
+            <a href="{{ route('siswa.dashboard') }}" class="flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-semibold {{ request()->routeIs('siswa.dashboard') ? 'text-[#1D4ED8]' : 'text-slate-500 dark:text-slate-400' }}">
                 <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                 Home
             </a>
@@ -170,23 +170,23 @@
                     Nilai
                 </a>
             @else
-                <a href="{{ route('siswa.ujian.index') }}" class="flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-semibold {{ request()->routeIs('siswa.ujian.*') ? 'text-[#388782]' : 'text-slate-500 dark:text-slate-400' }}">
+                <a href="{{ route('siswa.ujian.index') }}" class="flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-semibold {{ request()->routeIs('siswa.ujian.*') ? 'text-[#1D4ED8]' : 'text-slate-500 dark:text-slate-400' }}">
                     <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
                     Ujian
                 </a>
                 <a href="{{ route('siswa.qr.show') }}" class="flex flex-col items-center -mt-5">
-                    <span class="w-12 h-12 rounded-full bg-[#388782] text-white flex items-center justify-center shadow-lg shadow-[#388782]/35 ring-4 ring-slate-50 dark:ring-zinc-950">
+                    <span class="w-12 h-12 rounded-full bg-[#1D4ED8] text-white flex items-center justify-center shadow-lg shadow-[#1D4ED8]/35 ring-4 ring-slate-50 dark:ring-zinc-950">
                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
                     </span>
                     <span class="text-[10px] font-semibold mt-1 text-slate-500 dark:text-slate-400">QR</span>
                 </a>
-                <a href="{{ route('siswa.hasil.index') }}" class="flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-semibold {{ request()->routeIs('siswa.hasil.*') ? 'text-[#388782]' : 'text-slate-500 dark:text-slate-400' }}">
+                <a href="{{ route('siswa.hasil.index') }}" class="flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-semibold {{ request()->routeIs('siswa.hasil.*') ? 'text-[#1D4ED8]' : 'text-slate-500 dark:text-slate-400' }}">
                     <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                     Nilai
                 </a>
             @endif
         @endif
-        <a href="{{ route('siswa.profile.edit') }}" class="flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-semibold {{ request()->routeIs('siswa.profile.*') ? 'text-[#388782]' : 'text-slate-500 dark:text-slate-400' }}">
+        <a href="{{ route('siswa.profile.edit') }}" class="flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-semibold {{ request()->routeIs('siswa.profile.*') ? 'text-[#1D4ED8]' : 'text-slate-500 dark:text-slate-400' }}">
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
             Profil
         </a>
@@ -200,7 +200,7 @@
                 text: text || "Data yang dihapus tidak dapat direstore!",
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#388782',
+                confirmButtonColor: '#1D4ED8',
                 cancelButtonColor: '#ef4444',
                 confirmButtonText: 'Ya, lanjutkan!',
                 cancelButtonText: 'Batal',

@@ -5,7 +5,7 @@
 @push('head')
 <style>
     .hero-gradient {
-        background: linear-gradient(135deg, #0F5253 0%, #1a7471 50%, #299c98 100%);
+        background: linear-gradient(135deg, #0F2547 0%, #1a7471 50%, #299c98 100%);
     }
     .animate-blob {
         animation: blob 7s infinite;
@@ -33,7 +33,7 @@
         <!-- Animated Blobs -->
         <div class="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-emerald-300/40 blur-3xl animate-blob pointer-events-none"></div>
         <div class="absolute top-0 -right-20 w-96 h-96 rounded-full bg-white/30 blur-3xl animate-blob animation-delay-2000 pointer-events-none"></div>
-        <div class="absolute -bottom-32 left-1/3 w-80 h-80 rounded-full bg-teal-200/40 blur-3xl animate-blob animation-delay-4000 pointer-events-none"></div>
+        <div class="absolute -bottom-32 left-1/3 w-80 h-80 rounded-full bg-blue-200/40 blur-3xl animate-blob animation-delay-4000 pointer-events-none"></div>
         <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(circle, #fff 2px, transparent 2px); background-size: 32px 32px;"></div>
 
         <div class="relative z-10 flex flex-col justify-between gap-6">
@@ -153,12 +153,12 @@
                         {{-- Capture Explanation HTML so we don't repeat code --}}
                         @php ob_start(); @endphp
                             @if($soal->pembahasan)
-                            <div class="p-6 sm:p-8 rounded-[1.5rem] bg-[#388782]/5 dark:bg-[#388782]/10 border border-[#388782]/20">
+                            <div class="p-6 sm:p-8 rounded-[1.5rem] bg-[#1D4ED8]/5 dark:bg-[#1D4ED8]/10 border border-[#1D4ED8]/20">
                                 <div class="flex items-center gap-3 mb-4">
-                                    <div class="w-8 h-8 rounded-full bg-[#388782]/10 flex items-center justify-center text-[#388782]">
+                                    <div class="w-8 h-8 rounded-full bg-[#1D4ED8]/10 flex items-center justify-center text-[#1D4ED8]">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                                     </div>
-                                    <span class="text-xs font-black text-[#388782] uppercase tracking-[0.15em]">Penjelasan Solusi</span>
+                                    <span class="text-xs font-black text-[#1D4ED8] uppercase tracking-[0.15em]">Penjelasan Solusi</span>
                                 </div>
                                 <div class="text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed prose prose-sm prose-slate dark:prose-invert">
                                     {!! \App\Helpers\HtmlSanitizer::clean($soal->pembahasan->teks_pembahasan) !!}

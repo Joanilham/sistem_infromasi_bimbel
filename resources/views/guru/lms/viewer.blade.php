@@ -44,7 +44,7 @@
             --sidebar-bg: rgba(15, 23, 42, 0.95);
             --sidebar-border: rgba(255, 255, 255, 0.08);
             --card-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.1), 0 0 45px -10px rgba(99, 102, 241, 0.25);
-            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            --accent-gradient: linear-gradient(135deg, #1D4ED8 0%, #8b5cf6 50%, #a855f7 100%);
             --thumb-card-bg: rgba(30, 41, 59, 0.5);
             --thumb-card-border: rgba(255, 255, 255, 0.08);
         }
@@ -65,7 +65,7 @@
             --sidebar-bg: rgba(255, 255, 255, 0.96);
             --sidebar-border: #e2e8f0;
             --card-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.08);
-            --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            --accent-gradient: linear-gradient(135deg, #1D4ED8 0%, #7c3aed 100%);
             --thumb-card-bg: #f8fafc;
             --thumb-card-border: #e2e8f0;
         }
@@ -138,13 +138,13 @@
 
         .btn-action.active {
             background-color: rgba(99, 102, 241, 0.25);
-            border-color: #6366f1;
+            border-color: #1D4ED8;
             color: #818cf8;
         }
         body.theme-light .btn-action.active {
             background-color: #e0e7ff;
-            border-color: #6366f1;
-            color: #4f46e5;
+            border-color: #1D4ED8;
+            color: #1D4ED8;
         }
 
         /* Badges & Titles */
@@ -195,8 +195,8 @@
             white-space: nowrap;
         }
         body.theme-light .badge-subject {
-            background: #eef2ff;
-            color: #4f46e5;
+            background: #EFF6FF;
+            color: #1D4ED8;
             border-color: #c7d2fe;
         }
 
@@ -261,7 +261,7 @@
             transition: 0.15s;
         }
         body.theme-light .page-input { background: #ffffff; border-color: #cbd5e1; }
-        .page-input:focus { border-color: #6366f1; box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25); }
+        .page-input:focus { border-color: #1D4ED8; box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25); }
 
         /* Zoom Preset Dropdown / Pill */
         .zoom-selector-wrapper {
@@ -423,7 +423,7 @@
             transition: 0.15s;
         }
         body.theme-light .sidebar-search-input { background: #f1f5f9; }
-        .sidebar-search-input:focus { border-color: #6366f1; }
+        .sidebar-search-input:focus { border-color: #1D4ED8; }
 
         .sidebar-list {
             flex: 1;
@@ -450,7 +450,7 @@
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
         }
         .sidebar-thumb-item.active {
-            border-color: #6366f1;
+            border-color: #1D4ED8;
             background-color: rgba(99, 102, 241, 0.15);
             box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.35);
         }
@@ -487,7 +487,7 @@
             font-weight: 900;
         }
         body.theme-light .sidebar-thumb-item.active .thumb-page-num {
-            color: #4f46e5;
+            color: #1D4ED8;
         }
 
         /* Canvas Stage / Cinema Mode */
@@ -734,7 +734,7 @@
             color: #ffffff;
         }
         .office-hub-icon.general {
-            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            background: linear-gradient(135deg, #1D4ED8 0%, #8b5cf6 50%, #a855f7 100%);
             box-shadow: 0 16px 36px -8px rgba(99, 102, 241, 0.55);
             color: #ffffff;
         }
@@ -915,7 +915,7 @@
             font-weight: 800;
             color: #818cf8;
         }
-        body.theme-light kbd { background: #ffffff; color: #4f46e5; }
+        body.theme-light kbd { background: #ffffff; color: #1D4ED8; }
 
         /* Loading & Error States */
         .loading-overlay {
@@ -933,7 +933,7 @@
             width: 48px;
             height: 48px;
             border: 4px solid rgba(99, 102, 241, 0.18);
-            border-top-color: #6366f1;
+            border-top-color: #1D4ED8;
             border-radius: 50%;
             animation: spin 0.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
         }

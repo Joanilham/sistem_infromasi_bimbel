@@ -132,7 +132,7 @@
     <a href="{{ route('guru.bank-soal.index') }}" class="group relative bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 overflow-hidden block">
         <div class="flex items-center justify-between mb-4">
             <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Bank Soal Tersedia</span>
-            <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
@@ -140,10 +140,10 @@
         </div>
         <p class="text-3xl font-black text-slate-900 dark:text-white tracking-tight mb-1.5">{{ $bankSoalCount }}</p>
         <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full {{ $bankSoalCount > 0 ? 'bg-indigo-500' : 'bg-slate-300' }}"></span>
+            <span class="w-1.5 h-1.5 rounded-full {{ $bankSoalCount > 0 ? 'bg-blue-500' : 'bg-slate-300' }}"></span>
             <span>{{ $bankSoalCount > 0 ? 'Soal siap dipakai ujian' : 'Belum ada bank soal' }}</span>
         </p>
-        <div class="absolute bottom-0 left-0 h-1 w-full bg-indigo-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
+        <div class="absolute bottom-0 left-0 h-1 w-full bg-blue-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
     </a>
 
     {{-- Card 3: Ujian Aktif --}}
@@ -192,23 +192,23 @@
 
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
     {{-- Action LMS --}}
-    <a href="{{ route('guru.lms.create') }}" class="group bg-indigo-600 rounded-2xl p-4 sm:p-5 shadow-xs hover:bg-indigo-700 hover:shadow-md transition-all flex items-center gap-4 text-white">
+    <a href="{{ route('guru.lms.create') }}" class="group bg-blue-600 rounded-2xl p-4 sm:p-5 shadow-xs hover:bg-blue-700 hover:shadow-md transition-all flex items-center gap-4 text-white">
         <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332 0.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18 18.247 18 16.5 18c-1.746 0-3.332 0.477-4.5 1.253" /></svg></div>
-        <div class="flex-1 min-w-0"><h3 class="font-bold text-sm">Buat Konten LMS</h3><p class="text-xs text-indigo-100 mt-0.5 truncate">Upload materi atau buat tugas</p></div>
+        <div class="flex-1 min-w-0"><h3 class="font-bold text-sm">Buat Konten LMS</h3><p class="text-xs text-blue-100 mt-0.5 truncate">Upload materi atau buat tugas</p></div>
     </a>
     {{-- Action 1: Jadwal Mengajar --}}
     <a href="{{ route('guru.jadwal.index') }}"
-        class="group bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-100 dark:border-slate-800 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-md transition-all flex items-center gap-4">
-        <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+        class="group bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-100 dark:border-slate-800 shadow-xs hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition-all flex items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
         </div>
         <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-slate-900 dark:text-white text-sm group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Lihat Jadwal Mengajar</h3>
+            <h3 class="font-bold text-slate-900 dark:text-white text-sm group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Lihat Jadwal Mengajar</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">Pantau dan kelola jadwal sesi mengajar</p>
         </div>
-        <div class="w-7 h-7 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400 group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-colors shrink-0">
+        <div class="w-7 h-7 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors shrink-0">
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
         </div>
     </a>
@@ -261,7 +261,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
             <div class="flex items-center gap-2">
-                <div class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></div>
                 <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight">Pengumpulan Tugas Siswa & Aktivitas LMS</h2>
                 @if(($unreadNotifCount ?? 0) > 0)
                     <span class="px-2 py-0.5 text-[11px] font-black bg-rose-500 text-white rounded-full">
@@ -279,7 +279,7 @@
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
                 <span>Kelola LMS</span>
             </a>
-            <a href="{{ route('notifikasi.lms.index') }}" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-all inline-flex items-center gap-1.5">
+            <a href="{{ route('notifikasi.lms.index') }}" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-all inline-flex items-center gap-1.5">
                 <span>Pusat Notifikasi</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </a>
@@ -298,25 +298,25 @@
                 <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 text-xs font-bold scrollbar-none">
                     <button type="button" @click="tab = 'all'"
                             class="px-3 py-1.5 rounded-xl transition-all cursor-pointer shrink-0"
-                            :class="tab === 'all' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'">
+                            :class="tab === 'all' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'">
                         Semua
                     </button>
                     <button type="button" @click="tab = 'perlu_dinilai'"
                             class="px-3 py-1.5 rounded-xl transition-all cursor-pointer shrink-0 inline-flex items-center gap-1.5"
-                            :class="tab === 'perlu_dinilai' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'">
+                            :class="tab === 'perlu_dinilai' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'">
                         <span>Perlu Dinilai</span>
                         @if(($pendingReviewCount ?? 0) > 0)
-                            <span class="px-1.5 py-0.2 rounded-full text-[10px] font-black" :class="tab === 'perlu_dinilai' ? 'bg-white text-indigo-700' : 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200'">{{ $pendingReviewCount }}</span>
+                            <span class="px-1.5 py-0.2 rounded-full text-[10px] font-black" :class="tab === 'perlu_dinilai' ? 'bg-white text-blue-700' : 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200'">{{ $pendingReviewCount }}</span>
                         @endif
                     </button>
                     <button type="button" @click="tab = 'terlambat'"
                             class="px-3 py-1.5 rounded-xl transition-all cursor-pointer shrink-0"
-                            :class="tab === 'terlambat' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'">
+                            :class="tab === 'terlambat' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'">
                         Terlambat
                     </button>
                     <button type="button" @click="tab = 'unread'"
                             class="px-3 py-1.5 rounded-xl transition-all cursor-pointer shrink-0 inline-flex items-center gap-1.5"
-                            :class="tab === 'unread' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'">
+                            :class="tab === 'unread' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'">
                         <span>Belum Dibaca</span>
                         @if(($unreadNotifCount ?? 0) > 0)
                             <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
@@ -329,7 +329,7 @@
                     <input type="text"
                            x-model="search"
                            placeholder="Cari siswa atau tugas..."
-                           class="w-full text-xs pl-8 pr-7 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-hidden dark:text-white placeholder:text-slate-400">
+                           class="w-full text-xs pl-8 pr-7 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-hidden dark:text-white placeholder:text-slate-400">
                     <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                     </svg>
@@ -348,7 +348,7 @@
                 @if(!$hasItems)
                     {{-- Empty State --}}
                     <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-100 dark:border-slate-800 text-center">
-                        <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3 shadow-xs">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-3 shadow-xs">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                             </svg>
@@ -357,7 +357,7 @@
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
                             Saat siswa mulai mengumpulkan tugas, daftar submission dan notifikasi masuk akan langsung tampil di sini untuk diperiksa.
                         </p>
-                        <a href="{{ route('guru.lms.create') }}" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-colors">
+                        <a href="{{ route('guru.lms.create') }}" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-colors">
                             <span>Buat Tugas Baru</span>
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                         </a>
@@ -377,7 +377,7 @@
                         @endphp
                         <div x-show="(tab === 'all' || (tab === 'perlu_dinilai' && {{ $isGraded ? 'false' : 'true' }}) || (tab === 'terlambat' && {{ $isLate ? 'true' : 'false' }})) && matchSearch('{{ addslashes($searchHaystack) }}')"
                              x-transition
-                             class="group bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-xs hover:border-indigo-200 dark:hover:border-indigo-800 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                             class="group bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-xs hover:border-blue-200 dark:hover:border-blue-800 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             
                             <div class="flex items-start gap-3.5 min-w-0">
                                 <div class="w-10 h-10 rounded-xl {{ $isLate ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-600' : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600' }} flex items-center justify-center font-black text-sm shrink-0 shadow-xs">
@@ -402,7 +402,7 @@
                                         @endif
                                     </div>
                                     <p class="text-xs text-slate-600 dark:text-slate-300 font-medium truncate flex items-center gap-1.5">
-                                        <svg class="w-3.5 h-3.5 text-indigo-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                        <svg class="w-3.5 h-3.5 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                         <span>Tugas: <strong class="text-slate-800 dark:text-slate-200">{{ $subTitle }}</strong></span>
                                     </p>
                                     <p class="text-[11px] text-slate-400 mt-0.5">
@@ -425,7 +425,7 @@
                                     </span>
                                 @endif
 
-                                <a href="{{ $checkUrl }}" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white dark:bg-indigo-950/60 dark:text-indigo-400 dark:hover:bg-indigo-600 dark:hover:text-white text-xs font-bold transition-all inline-flex items-center gap-1.5 shadow-xs">
+                                <a href="{{ $checkUrl }}" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white dark:bg-blue-950/60 dark:text-blue-400 dark:hover:bg-blue-600 dark:hover:text-white text-xs font-bold transition-all inline-flex items-center gap-1.5 shadow-xs">
                                     <span>Periksa</span>
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                 </a>
@@ -449,15 +449,15 @@
                         <div x-show="(tab === 'unread' && {{ $nIsRead ? 'false' : 'true' }}) || (tab === 'all' && {{ $recentSubmissions->isEmpty() ? 'true' : 'false' }}) || (tab === 'terlambat' && {{ $nIsLate ? 'true' : 'false' }})"
                              x-cloak
                              x-transition
-                             class="group bg-indigo-50/40 dark:bg-indigo-950/20 rounded-2xl p-4 border border-indigo-100 dark:border-indigo-900/60 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                             class="group bg-blue-50/40 dark:bg-blue-950/20 rounded-2xl p-4 border border-blue-100 dark:border-blue-900/60 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             
                             <div class="flex items-start gap-3.5 min-w-0">
-                                <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 shadow-xs">
+                                <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 shadow-xs">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                                 </div>
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-2 mb-1">
-                                        <span class="text-[10px] font-black uppercase tracking-wider text-indigo-700 dark:text-indigo-300 bg-indigo-100 dark:bg-indigo-900/60 px-2 py-0.5 rounded-md">
+                                        <span class="text-[10px] font-black uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-900/60 px-2 py-0.5 rounded-md">
                                             Notifikasi Masuk
                                         </span>
                                         @if(!$nIsRead)
@@ -475,7 +475,7 @@
                             </div>
 
                             <div class="flex items-center justify-end gap-2 shrink-0">
-                                <a href="{{ $nUrl }}" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all inline-flex items-center gap-1.5 shadow-xs">
+                                <a href="{{ $nUrl }}" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all inline-flex items-center gap-1.5 shadow-xs">
                                     <span>Buka & Verifikasi</span>
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                 </a>
@@ -491,7 +491,7 @@
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-100 dark:border-slate-800 shadow-xs flex flex-col h-full">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
                     <div class="flex items-center gap-2">
-                        <div class="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 flex items-center justify-center">
+                        <div class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                         </div>
                         <h3 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Tugas Aktif</h3>
@@ -507,7 +507,7 @@
                             $isOverdue = $tugas->isOverdue();
                             $subsCount = $tugas->submissions_count ?? 0;
                         @endphp
-                        <div class="p-3 bg-slate-50/70 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700/60 hover:border-indigo-200 dark:hover:border-indigo-700 transition-all flex flex-col gap-2">
+                        <div class="p-3 bg-slate-50/70 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700/60 hover:border-blue-200 dark:hover:border-blue-700 transition-all flex flex-col gap-2">
                             <div class="flex items-start justify-between gap-2">
                                 <h4 class="text-xs font-bold text-slate-900 dark:text-white line-clamp-1" title="{{ $tugas->title }}">
                                     {{ $tugas->title }}
@@ -529,7 +529,7 @@
                             </div>
 
                             <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between">
-                                <a href="{{ route('guru.lms.submissions', $tugas->id) }}" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1">
+                                <a href="{{ route('guru.lms.submissions', $tugas->id) }}" class="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
                                     <span>Lihat Semua Pengumpulan</span>
                                     <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                                 </a>
@@ -538,7 +538,7 @@
                     @empty
                         <div class="py-8 text-center">
                             <p class="text-xs text-slate-400">Belum ada tugas yang dibuat.</p>
-                            <a href="{{ route('guru.lms.create') }}" class="mt-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-block">
+                            <a href="{{ route('guru.lms.create') }}" class="mt-2 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline inline-block">
                                 + Buat Tugas Sekarang
                             </a>
                         </div>
@@ -546,7 +546,7 @@
                 </div>
 
                 <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-center">
-                    <a href="{{ route('guru.lms.index') }}" class="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 inline-flex items-center gap-1">
+                    <a href="{{ route('guru.lms.index') }}" class="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 inline-flex items-center gap-1">
                         <span>Buka Manajemen LMS Lengkap</span>
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </a>
@@ -574,7 +574,7 @@
                     <p class="text-xs text-slate-500 dark:text-slate-400">Hari {{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd') }}</p>
                 </div>
             </div>
-            <a href="{{ route('guru.jadwal.index') }}" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 transition-colors">
+            <a href="{{ route('guru.jadwal.index') }}" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 transition-colors">
                 Kelola Jadwal &rarr;
             </a>
         </div>
@@ -610,7 +610,7 @@
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
                     Agenda Anda untuk hari ini kosong. Anda dapat menyusun materi atau menyiapkan bank soal untuk evaluasi siswa.
                 </p>
-                <a href="{{ route('guru.jadwal.index') }}" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                <a href="{{ route('guru.jadwal.index') }}" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">
                     <span>Lihat Jadwal Mingguan</span>
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </a>
@@ -633,7 +633,7 @@
                     <p class="text-xs text-slate-500 dark:text-slate-400">Daftar evaluasi dan monitoring nilai</p>
                 </div>
             </div>
-            <a href="{{ route('guru.ujian.index') }}" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 transition-colors">
+            <a href="{{ route('guru.ujian.index') }}" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 transition-colors">
                 Lihat Semua &rarr;
             </a>
         </div>
@@ -648,7 +648,7 @@
                         </span>
                         <span class="text-xs font-medium text-slate-400">&bull; {{ $ujian->durasi }} Menit</span>
                     </div>
-                    <p class="font-bold text-slate-900 dark:text-white text-sm truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" title="{{ $ujian->judul }}">
+                    <p class="font-bold text-slate-900 dark:text-white text-sm truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" title="{{ $ujian->judul }}">
                         {{ $ujian->judul }}
                     </p>
                 </div>
@@ -657,7 +657,7 @@
                         <span class="text-xs font-black text-slate-800 dark:text-slate-200 leading-none block">{{ $ujian->pesertas_count }}</span>
                         <span class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Peserta</span>
                     </div>
-                    <a href="{{ route('guru.ujian.monitoring', $ujian->id) }}" class="p-2 bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white dark:bg-indigo-950/60 dark:text-indigo-400 dark:hover:bg-indigo-600 dark:hover:text-white rounded-lg transition-all shadow-xs" title="Monitoring Nilai">
+                    <a href="{{ route('guru.ujian.monitoring', $ujian->id) }}" class="p-2 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white dark:bg-blue-950/60 dark:text-blue-400 dark:hover:bg-blue-600 dark:hover:text-white rounded-lg transition-all shadow-xs" title="Monitoring Nilai">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                         </svg>
@@ -675,7 +675,7 @@
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
                     Rancang dan publikasikan ujian CBT untuk menguji capaian belajar siswa.
                 </p>
-                <a href="{{ route('guru.ujian.create') }}" class="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-colors">
+                <a href="{{ route('guru.ujian.create') }}" class="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-colors">
                     <span>Buat Ujian Baru</span>
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                 </a>

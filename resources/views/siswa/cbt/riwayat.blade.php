@@ -12,7 +12,7 @@
                 <h1 class="text-3xl font-black text-slate-800 dark:text-white tracking-tight">Riwayat & Nilai</h1>
                 <p class="text-slate-500 dark:text-zinc-400 mt-2 font-medium">Pantau perkembangan belajarmu dari hasil ujian sebelumnya.</p>
             </div>
-            <a href="{{ route('siswa.ujian.index') }}" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl text-sm font-black text-white bg-[#388782] hover:bg-[#2D6A66] transition-all shadow-xl shadow-[#388782]/20 hover:scale-[1.02] active:scale-95">
+            <a href="{{ route('siswa.ujian.index') }}" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl text-sm font-black text-white bg-[#1D4ED8] hover:bg-[#2D6A66] transition-all shadow-xl shadow-[#1D4ED8]/20 hover:scale-[1.02] active:scale-95">
                 Ke halaman Ujian
             </a>
         </div>
@@ -27,10 +27,10 @@
             @endphp
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="relative overflow-hidden group p-8 rounded-[2.5rem] bg-white dark:bg-zinc-900 border border-slate-100 dark:border-zinc-800 shadow-sm transition-all hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-none">
-                    <div class="absolute -right-6 -top-6 w-24 h-24 bg-[#388782]/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+                    <div class="absolute -right-6 -top-6 w-24 h-24 bg-[#1D4ED8]/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
                     <p class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-4">Rata-rata Skor</p>
                     <div class="flex items-end gap-2">
-                        <span class="text-5xl font-black text-[#388782] tracking-tighter">{{ number_format($avgSkor ?? 0, 0) }}</span>
+                        <span class="text-5xl font-black text-[#1D4ED8] tracking-tighter">{{ number_format($avgSkor ?? 0, 0) }}</span>
                         <span class="text-sm font-bold text-slate-300 mb-2">/ 100</span>
                     </div>
                 </div>
@@ -106,7 +106,7 @@
 
                         {{-- Action --}}
                         <div class="shrink-0 w-full md:w-auto">
-                            <a href="{{ route('siswa.ujian.hasil', $p->id) }}" class="flex items-center justify-center gap-3 w-full px-8 py-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-800 text-[#388782] dark:text-[#5EEAD4] font-black text-sm transition-all hover:bg-[#388782] hover:text-white hover:shadow-lg hover:shadow-[#388782]/20">
+                            <a href="{{ route('siswa.ujian.hasil', $p->id) }}" class="flex items-center justify-center gap-3 w-full px-8 py-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-800 text-[#1D4ED8] dark:text-[#5EEAD4] font-black text-sm transition-all hover:bg-[#1D4ED8] hover:text-white hover:shadow-lg hover:shadow-[#1D4ED8]/20">
                                 Analisis Hasil
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7-7 7" /></svg>
                             </a>
@@ -124,7 +124,7 @@
     @else
         <div class="py-20 flex flex-col items-center justify-center text-center space-y-6">
             <div class="relative">
-                <div class="absolute inset-0 bg-[#388782]/10 blur-3xl rounded-full"></div>
+                <div class="absolute inset-0 bg-[#1D4ED8]/10 blur-3xl rounded-full"></div>
                 <div class="relative w-32 h-32 rounded-[2.5rem] bg-white dark:bg-zinc-900 border border-slate-100 dark:border-zinc-800 flex items-center justify-center text-slate-200 dark:text-zinc-800">
                     <svg class="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                 </div>
@@ -133,7 +133,7 @@
                 <h3 class="text-xl font-black text-slate-800 dark:text-zinc-200 tracking-tight">Belum Ada Riwayat</h3>
                 <p class="text-sm text-slate-500 dark:text-zinc-500 mt-2 font-medium">Sepertinya kamu belum pernah menyelesaikan ujian apapun. Yuk, mulai belajar sekarang!</p>
             </div>
-            <a href="{{ route('siswa.ujian.index') }}" class="inline-flex items-center justify-center gap-3 px-10 py-4 rounded-2xl text-base font-black text-white bg-gradient-to-r from-[#388782] to-[#206D6C] shadow-2xl shadow-[#388782]/30 hover:scale-[1.02] active:scale-95 transition-all">
+            <a href="{{ route('siswa.ujian.index') }}" class="inline-flex items-center justify-center gap-3 px-10 py-4 rounded-2xl text-base font-black text-white bg-gradient-to-r from-[#1D4ED8] to-[#16335E] shadow-2xl shadow-[#1D4ED8]/30 hover:scale-[1.02] active:scale-95 transition-all">
                 Pilih Ujian Pertama
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
             </a>

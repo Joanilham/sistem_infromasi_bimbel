@@ -9,7 +9,7 @@
     <div class="bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-slate-200 dark:border-zinc-800 p-6">
         <div class="flex flex-col sm:flex-row justify-between items-start gap-4">
             <div>
-                <a href="{{ route('guru.bank-soal.index') }}" class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 text-sm inline-flex items-center gap-1 mb-3 transition-colors">
+                <a href="{{ route('guru.bank-soal.index') }}" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 text-sm inline-flex items-center gap-1 mb-3 transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                     Kembali ke Bank Soal
                 </a>

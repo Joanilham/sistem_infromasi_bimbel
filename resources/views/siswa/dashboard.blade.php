@@ -97,7 +97,7 @@
         {{-- Widget Top Bar --}}
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 shadow-xs">
+                <div class="w-11 h-11 rounded-2xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 shadow-xs">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                     </svg>
@@ -122,7 +122,7 @@
                     <span>Buka LMS</span>
                 </a>
                 <a href="{{ route('notifikasi.lms.index', [], false) }}" 
-                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 dark:text-indigo-300 text-xs font-bold transition-colors">
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 dark:text-blue-300 text-xs font-bold transition-colors">
                     <span>Semua Notifikasi</span>
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </a>
@@ -133,22 +133,22 @@
         <div class="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-bold border-b border-slate-100 dark:border-zinc-800 scrollbar-none">
             <button type="button" @click="tab = 'all'"
                     class="px-3.5 py-2 rounded-xl transition-all cursor-pointer shrink-0"
-                    :class="tab === 'all' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800'">
+                    :class="tab === 'all' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800'">
                 Semua
             </button>
             <button type="button" @click="tab = 'tugas_baru'"
                     class="px-3.5 py-2 rounded-xl transition-all cursor-pointer shrink-0"
-                    :class="tab === 'tugas_baru' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800'">
+                    :class="tab === 'tugas_baru' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800'">
                 Tugas Baru
             </button>
             <button type="button" @click="tab = 'tugas_dinilai'"
                     class="px-3.5 py-2 rounded-xl transition-all cursor-pointer shrink-0"
-                    :class="tab === 'tugas_dinilai' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800'">
+                    :class="tab === 'tugas_dinilai' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800'">
                 Hasil Nilai
             </button>
             <button type="button" @click="tab = 'unread'"
                     class="px-3.5 py-2 rounded-xl transition-all cursor-pointer shrink-0 inline-flex items-center gap-1.5"
-                    :class="tab === 'unread' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800'">
+                    :class="tab === 'unread' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800'">
                 <span>Belum Dibaca</span>
                 @if(($unreadNotifCount ?? 0) > 0)
                     <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
@@ -178,11 +178,11 @@
                          x-transition:enter="transition ease-out duration-150"
                          x-transition:enter-start="opacity-0 scale-98"
                          x-transition:enter-end="opacity-100 scale-100"
-                         class="group relative p-4 rounded-2xl border transition-all duration-200 flex flex-col justify-between {{ !$isRead ? 'bg-indigo-50/40 dark:bg-indigo-950/20 border-indigo-200/80 dark:border-indigo-800/60' : 'bg-slate-50/70 dark:bg-zinc-800/40 border-slate-200/60 dark:border-zinc-800/80 hover:border-slate-300 dark:hover:border-zinc-700' }}">
+                         class="group relative p-4 rounded-2xl border transition-all duration-200 flex flex-col justify-between {{ !$isRead ? 'bg-blue-50/40 dark:bg-blue-950/20 border-blue-200/80 dark:border-blue-800/60' : 'bg-slate-50/70 dark:bg-zinc-800/40 border-slate-200/60 dark:border-zinc-800/80 hover:border-slate-300 dark:hover:border-zinc-700' }}">
                         
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-2">
-                                <span class="px-2 py-0.5 text-[10px] font-black rounded-md {{ $type === 'tugas_dinilai' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300' }}">
+                                <span class="px-2 py-0.5 text-[10px] font-black rounded-md {{ $type === 'tugas_dinilai' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300' }}">
                                     {{ $type === 'tugas_dinilai' ? 'Tugas Dinilai' : 'Tugas Baru' }}
                                 </span>
 
@@ -194,7 +194,7 @@
                                 </div>
                             </div>
 
-                            <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1">
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
                                 {{ $data['title'] ?? 'Pemberitahuan Tugas' }}
                             </h3>
 
@@ -218,7 +218,7 @@
                             @endif
 
                             <a href="{{ $targetUrl }}"
-                               class="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 group-hover:translate-x-0.5 transition-transform">
+                               class="inline-flex items-center gap-1 text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 group-hover:translate-x-0.5 transition-transform">
                                 <span>Buka</span>
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                             </a>
@@ -336,16 +336,16 @@
 
         <!-- QR Code Action (Bento Box) -->
         <div class="md:col-span-4 rounded-2xl shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 overflow-hidden relative p-6 sm:p-8 flex flex-col items-center justify-center text-center text-white"
-             style="background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);">
+             style="background: linear-gradient(135deg, #1D4ED8 0%, #0F2547 100%);">
             <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center mb-4 shadow-sm text-white">
                 <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
                 </svg>
             </div>
             <h3 class="text-lg font-black text-white mb-1">QR Presensi</h3>
-            <p class="text-xs text-teal-100/90 mb-6 font-medium">Tunjukkan kode ini ke pengajar atau staf saat tiba di kelas.</p>
+            <p class="text-xs text-blue-100/90 mb-6 font-medium">Tunjukkan kode ini ke pengajar atau staf saat tiba di kelas.</p>
             
-            <a href="{{ route('siswa.qr.show') }}" class="w-full bg-white text-teal-800 hover:bg-teal-50 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-colors shadow-sm">
+            <a href="{{ route('siswa.qr.show') }}" class="w-full bg-white text-blue-800 hover:bg-blue-50 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-colors shadow-sm">
                 Tampilkan QR Presensi
             </a>
         </div>
@@ -416,14 +416,14 @@
         <div class="md:col-span-6 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 rounded-2xl p-5 sm:p-6 flex flex-col">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                         </svg>
                     </div>
                     <h2 class="text-base font-bold text-slate-900 dark:text-white">Ujian CBT Aktif</h2>
                 </div>
-                <span class="bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 text-xs font-bold px-2.5 py-1 rounded-full">
+                <span class="bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 text-xs font-bold px-2.5 py-1 rounded-full">
                     {{ $ujianAktif->count() }} Tersedia
                 </span>
             </div>
@@ -431,8 +431,8 @@
             @if($ujianAktif->count() > 0)
                 <div class="space-y-2.5 flex-1">
                     @foreach($ujianAktif->take(4) as $ujian)
-                        <a href="{{ route('siswa.ujian.show', $ujian->id) }}" class="flex items-center gap-3.5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-indigo-50/50 dark:hover:bg-slate-800 border border-slate-100 dark:border-slate-700/60 hover:border-indigo-200 dark:hover:border-indigo-800 transition-all group">
-                            <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-indigo-600 dark:text-indigo-400 group-hover:scale-105 transition-transform shadow-xs shrink-0">
+                        <a href="{{ route('siswa.ujian.show', $ujian->id) }}" class="flex items-center gap-3.5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-blue-50/50 dark:hover:bg-slate-800 border border-slate-100 dark:border-slate-700/60 hover:border-blue-200 dark:hover:border-blue-800 transition-all group">
+                            <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-blue-600 dark:text-blue-400 group-hover:scale-105 transition-transform shadow-xs shrink-0">
                                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
                                 </svg>
@@ -443,14 +443,14 @@
                                     {{ $ujian->durasi }} Menit &bull; {{ $ujian->waktu_selesai ? $ujian->waktu_selesai->diffForHumans() : 'Tanpa batas waktu' }}
                                 </p>
                             </div>
-                            <div class="text-slate-400 group-hover:text-indigo-600 transition-colors shrink-0">
+                            <div class="text-slate-400 group-hover:text-blue-600 transition-colors shrink-0">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
                             </div>
                         </a>
                     @endforeach
                 </div>
                 @if($ujianAktif->count() > 4)
-                    <a href="{{ route('siswa.ujian.index') }}" class="mt-4 block text-center text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                    <a href="{{ route('siswa.ujian.index') }}" class="mt-4 block text-center text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">
                         Lihat semua ujian &rarr;
                     </a>
                 @endif

@@ -9,7 +9,7 @@
     <div class="bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-slate-200 dark:border-zinc-800 p-6">
         <div class="flex flex-col sm:flex-row justify-between items-start gap-4">
             <div>
-                <a href="{{ route('guru.ujian.index') }}" class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 text-sm inline-flex items-center gap-1 mb-3 transition-colors">
+                <a href="{{ route('guru.ujian.index') }}" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 text-sm inline-flex items-center gap-1 mb-3 transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                     Kembali
                 </a>
@@ -32,11 +32,11 @@
     {{-- Info Grid --}}
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-white dark:bg-zinc-900 rounded-xl border border-slate-200 dark:border-zinc-800 p-4 text-center">
-            <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">{{ $ujian->ujian_soals_count }}</div>
+            <div class="text-2xl font-extrabold text-blue-600 dark:text-blue-400">{{ $ujian->ujian_soals_count }}</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">Soal</div>
         </div>
         <div class="bg-white dark:bg-zinc-900 rounded-xl border border-slate-200 dark:border-zinc-800 p-4 text-center">
-            <div class="text-2xl font-extrabold text-violet-600 dark:text-violet-400">{{ $ujian->pesertas_count }}</div>
+            <div class="text-2xl font-extrabold text-blue-600 dark:text-blue-400">{{ $ujian->pesertas_count }}</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">Peserta</div>
         </div>
         <div class="bg-white dark:bg-zinc-900 rounded-xl border border-slate-200 dark:border-zinc-800 p-4 text-center">
@@ -65,7 +65,7 @@
                 <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Acak Opsi</span><span class="font-medium {{ $ujian->acak_opsi ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400' }}">{{ $ujian->acak_opsi ? '✓ Ya' : '✗ Tidak' }}</span></div>
                 <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Tampil Hasil</span><span class="font-medium {{ $ujian->tampilkan_hasil ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400' }}">{{ $ujian->tampilkan_hasil ? '✓ Ya' : '✗ Tidak' }}</span></div>
                 @if($ujian->token)
-                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Token</span><span class="font-mono text-indigo-600 dark:text-indigo-400 font-bold">{{ $ujian->token }}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Token</span><span class="font-mono text-blue-600 dark:text-blue-400 font-bold">{{ $ujian->token }}</span></div>
                 @endif
             </div>
         </div>
@@ -75,7 +75,7 @@
     <div class="bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-slate-200 dark:border-zinc-800">
         <div class="p-5 border-b border-slate-100 dark:border-zinc-800 flex justify-between items-center">
             <h3 class="font-semibold text-slate-800 dark:text-white text-sm">Daftar Soal ({{ $ujian->ujianSoals->count() }})</h3>
-            <a href="{{ route('guru.ujian.soal', $ujian->id) }}" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Kelola Soal</a>
+            <a href="{{ route('guru.ujian.soal', $ujian->id) }}" class="text-xs text-blue-600 dark:text-blue-400 hover:underline font-medium">Kelola Soal</a>
         </div>
         @forelse($ujian->ujianSoals as $idx => $us)
         <div class="px-5 py-3 border-b border-slate-50 dark:border-zinc-800/50 text-sm flex gap-3 items-start">
@@ -84,14 +84,14 @@
             <span class="text-xs text-slate-400 shrink-0">{{ $us->bankSoal->tipe_soal_label }}</span>
         </div>
         @empty
-        <div class="p-8 text-center text-sm text-slate-400 dark:text-slate-500">Belum ada soal. <a href="{{ route('guru.ujian.soal', $ujian->id) }}" class="text-indigo-600 dark:text-indigo-400 hover:underline">Tambah sekarang</a></div>
+        <div class="p-8 text-center text-sm text-slate-400 dark:text-slate-500">Belum ada soal. <a href="{{ route('guru.ujian.soal', $ujian->id) }}" class="text-blue-600 dark:text-blue-400 hover:underline">Tambah sekarang</a></div>
         @endforelse
     </div>
 
     {{-- Quick Actions --}}
     <div class="flex flex-wrap gap-3 pt-2">
-        <a href="{{ route('guru.ujian.soal', $ujian->id) }}" class="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-semibold hover:bg-indigo-700 transition-colors shadow-sm">Kelola Soal</a>
-        <a href="{{ route('guru.ujian.peserta', $ujian->id) }}" class="px-5 py-2.5 bg-violet-600 text-white rounded-xl text-sm font-semibold hover:bg-violet-700 transition-colors shadow-sm">Atur Peserta</a>
+        <a href="{{ route('guru.ujian.soal', $ujian->id) }}" class="px-5 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition-colors shadow-sm">Kelola Soal</a>
+        <a href="{{ route('guru.ujian.peserta', $ujian->id) }}" class="px-5 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition-colors shadow-sm">Atur Peserta</a>
         <form method="POST" action="{{ route('guru.ujian.destroy', $ujian->id) }}" onsubmit="event.preventDefault(); confirmDelete('Hapus Ujian?', 'Ujian yang dihapus tidak dapat dikembalikan!', this)" class="ml-auto">
             @csrf @method('DELETE')
             <button type="submit" class="px-5 py-2.5 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 rounded-xl text-sm font-medium hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">Hapus Ujian</button>

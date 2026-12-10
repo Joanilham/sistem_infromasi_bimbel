@@ -74,7 +74,7 @@ Route::get('/eksplorasi-kampus/data', function (\Illuminate\Http\Request $reques
     $perPage = (int) $request->query('per_page', 12);
 
     return response()->json($pddikti->searchUniversities($q, $filter, $page, $perPage));
-})->name('eksplorasi.universitas');
+})->middleware('throttle:30,1')->name('eksplorasi.universitas');
 
 Route::get('/eksplorasi-kampus/{code}/prodi', function ($code, \Illuminate\Http\Request $request, \App\Services\PddiktiService $pddikti) {
     $category = $request->query('category', 'all');
@@ -85,7 +85,7 @@ Route::get('/eksplorasi-kampus/{code}/prodi', function ($code, \Illuminate\Http\
     }
 
     return response()->json($detail);
-})->name('eksplorasi.prodi');
+})->middleware('throttle:30,1')->name('eksplorasi.prodi');
 
 Route::get('/program-bimbingan', function () {
     $masterData = \App\Models\MasterData\Master::first();
@@ -111,19 +111,19 @@ Route::middleware('guest')->group(function () {
     Route::get('/forgot-password', [\App\Http\Controllers\Auth\PasswordResetController::class, 'create'])->name('password.request');
     Route::post('/forgot-password', [\App\Http\Controllers\Auth\PasswordResetController::class, 'store'])->name('password.email')->middleware('throttle:5,1');
     Route::get('/reset-password/{token}', [\App\Http\Controllers\Auth\PasswordResetController::class, 'edit'])->name('password.reset');
-    Route::post('/reset-password', [\App\Http\Controllers\Auth\PasswordResetController::class, 'update'])->name('password.store');
+    Route::post('/reset-password', [\App\Http\Controllers\Auth\PasswordResetController::class, 'update'])->name('password.store')->middleware('throttle:5,1');
 });
 
-// Pendaftaran Siswa (publik, tanpa auth)
+// Pendaftaran Siswa (publik, tanpa auth — dilindungi rate limiting untuk mencegah spam)
 Route::prefix('daftar')->name('daftar.')->group(function () {
     Route::get('/step1',  [\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'step1'])->name('step1');
-    Route::post('/step1', [\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'step1Store'])->name('step1.store');
+    Route::post('/step1', [\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'step1Store'])->middleware('throttle:10,1')->name('step1.store');
     Route::get('/step2',  [\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'step2'])->name('step2');
-    Route::post('/step2', [\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'step2Store'])->name('step2.store');
+    Route::post('/step2', [\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'step2Store'])->middleware('throttle:10,1')->name('step2.store');
     Route::get('/step3',  [\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'step3'])->name('step3');
-    Route::post('/step3', [\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'step3Store'])->name('step3.store');
+    Route::post('/step3', [\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'step3Store'])->middleware('throttle:10,1')->name('step3.store');
     Route::get('/selesai',[\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'selesai'])->name('selesai');
-    Route::match(['get', 'post'], '/cek-status', [\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'cekStatus'])->name('cek-status');
+    Route::match(['get', 'post'], '/cek-status', [\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'cekStatus'])->middleware('throttle:20,1')->name('cek-status');
     // Verifikasi email siswa pendaftar
     Route::get('/verifikasi-email/{token}', [\App\Http\Controllers\Pendaftaran\PendaftaranController::class, 'verifikasiEmail'])->name('verifikasi.email');
 });

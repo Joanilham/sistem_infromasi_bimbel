@@ -8,18 +8,18 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 w-full">
         <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2">
-                <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Learning Management System</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Learning Management System</p>
                 @if($selectedSubject)
-                    <span class="rounded-lg bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">{{ $selectedSubject }}</span>
+                    <span class="rounded-lg bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">{{ $selectedSubject }}</span>
                 @else
-                    <span class="rounded-lg bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">{{ count($guruMapels) > 1 ? count($guruMapels) . ' Mata Pelajaran' : ($guruMapels[0] ?? 'Umum') }}</span>
+                    <span class="rounded-lg bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">{{ count($guruMapels) > 1 ? count($guruMapels) . ' Mata Pelajaran' : ($guruMapels[0] ?? 'Umum') }}</span>
                 @endif
             </div>
             <h1 class="mt-1 text-2xl font-black text-slate-900 dark:text-white">Materi & Penugasan Siswa</h1>
             <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Kelola modul pembelajaran digital, tugas, dan evaluasi hasil belajar siswa.</p>
         </div>
         <div class="flex items-center sm:justify-end sm:ml-auto shrink-0">
-            <a href="{{ route('guru.lms.create') }}" class="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3 text-xs font-bold text-white shadow-md shadow-indigo-200 transition hover:bg-indigo-700 dark:shadow-none whitespace-nowrap">
+            <a href="{{ route('guru.lms.create') }}" class="inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 text-xs font-bold text-white shadow-md shadow-blue-200 transition hover:bg-blue-700 dark:shadow-none whitespace-nowrap">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                 Buat Materi / Tugas
             </a>
@@ -32,9 +32,9 @@
             <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Modul</p>
             <p class="mt-2 text-3xl font-black text-slate-900 dark:text-white">{{ $contents->total() }}</p>
         </div>
-        <div class="rounded-3xl border border-indigo-100 bg-indigo-50/50 p-5 shadow-sm dark:border-indigo-950/40 dark:bg-indigo-950/20">
-            <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Materi Bacaan</p>
-            <p class="mt-2 text-3xl font-black text-indigo-700 dark:text-indigo-300">{{ $totalMateri }}</p>
+        <div class="rounded-3xl border border-blue-100 bg-blue-50/50 p-5 shadow-sm dark:border-blue-950/40 dark:bg-blue-950/20">
+            <p class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Materi Bacaan</p>
+            <p class="mt-2 text-3xl font-black text-blue-700 dark:text-blue-300">{{ $totalMateri }}</p>
         </div>
         <div class="rounded-3xl border border-amber-100 bg-amber-50/50 p-5 shadow-sm dark:border-amber-950/40 dark:bg-amber-950/20">
             <p class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Tugas Terjadwal</p>
@@ -56,12 +56,12 @@
                 <div class="relative flex-1">
                     <svg class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari judul atau topik materi/tugas..."
-                           class="w-full rounded-2xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-xs text-slate-800 placeholder-slate-400 outline-none transition focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                           class="w-full rounded-2xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-xs text-slate-800 placeholder-slate-400 outline-none transition focus:border-blue-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
                 </div>
 
                 <!-- Dropdown Mata Pelajaran (Jika mengajar > 1 Mapel) -->
                 @if(count($guruMapels) > 1)
-                    <select name="subject" onchange="this.form.submit()" class="no-tomselect rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 outline-none transition hover:border-slate-300 focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                    <select name="subject" onchange="this.form.submit()" class="no-tomselect rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 outline-none transition hover:border-slate-300 focus:border-blue-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                         <option value="">Semua Mata Pelajaran</option>
                         @foreach($guruMapels as $mapelItem)
                             <option value="{{ $mapelItem }}" @selected(request('subject') == $mapelItem)>
@@ -72,7 +72,7 @@
                 @endif
 
                 <!-- Dropdown Kelompok Belajar -->
-                <select name="kelompok_belajar_id" onchange="this.form.submit()" class="no-tomselect rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 outline-none transition hover:border-slate-300 focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                <select name="kelompok_belajar_id" onchange="this.form.submit()" class="no-tomselect rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 outline-none transition hover:border-slate-300 focus:border-blue-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                     <option value="">Semua Kelompok Belajar</option>
                     @foreach($kelompokBelajars as $kb)
                         <option value="{{ $kb->id }}" @selected(request('kelompok_belajar_id') == $kb->id)>
@@ -82,7 +82,7 @@
                 </select>
 
                 <!-- Filter Tipe -->
-                <select name="type" onchange="this.form.submit()" class="no-tomselect rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 outline-none transition hover:border-slate-300 focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                <select name="type" onchange="this.form.submit()" class="no-tomselect rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 outline-none transition hover:border-slate-300 focus:border-blue-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                     <option value="">Semua Tipe</option>
                     <option value="materi" @selected(request('type') === 'materi')>Hanya Materi</option>
                     <option value="tugas" @selected(request('type') === 'tugas')>Hanya Tugas</option>
@@ -95,7 +95,7 @@
                         Reset Filter
                     </a>
                 @endif
-                <button type="submit" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700">
+                <button type="submit" class="rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700">
                     Terapkan
                 </button>
             </div>
@@ -105,13 +105,13 @@
     <!-- Grid Konten LMS -->
     @if($contents->isEmpty())
         <div class="rounded-3xl border border-dashed border-slate-300 p-12 text-center dark:border-slate-800">
-            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-400">
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
                 <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
             </div>
             <h3 class="mt-4 text-base font-black text-slate-800 dark:text-white">Belum Ada Materi atau Tugas</h3>
             <p class="mt-1 text-xs text-slate-500">Mulai buat modul atau tugas pertama Anda untuk kelompok belajar aktif.</p>
             <div class="mt-5">
-                <a href="{{ route('guru.lms.create') }}" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-700">
+                <a href="{{ route('guru.lms.create') }}" class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-700">
                     Buat Sekarang
                 </a>
             </div>
@@ -126,11 +126,11 @@
                     $downloadCount = $item->downloaders_count ?? 0;
                 @endphp
                 <article onclick="if (!event.target.closest('a, button, form, input')) { window.location.href = '{{ $isTugas ? route('guru.lms.submissions', $item) : route('guru.lms.readers', $item) }}'; }"
-                         class="group relative flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-600/50 cursor-pointer">
+                         class="group relative flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:border-blue-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-600/50 cursor-pointer">
                     <div>
                         <!-- Header Card -->
                         <div class="flex items-center justify-between gap-2">
-                            <span class="rounded-xl px-2.5 py-1 text-[11px] font-black uppercase {{ $isTugas ? 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300' }}">
+                            <span class="rounded-xl px-2.5 py-1 text-[11px] font-black uppercase {{ $isTugas ? 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300' }}">
                                 {{ $item->type_label }}
                             </span>
                             <span class="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-400">
@@ -139,7 +139,7 @@
                         </div>
 
                         <!-- Judul & Tanggal -->
-                        <h2 class="mt-4 text-base font-black leading-snug text-slate-900 dark:text-white line-clamp-2 transition group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
+                        <h2 class="mt-4 text-base font-black leading-snug text-slate-900 dark:text-white line-clamp-2 transition group-hover:text-blue-600 dark:group-hover:text-blue-400">
                             {{ $item->title }}
                         </h2>
                         <p class="mt-1 text-[11px] text-slate-400">
@@ -168,7 +168,7 @@
                                     📎 {{ $item->file_name }}
                                 </span>
                                 <div class="flex items-center gap-2 shrink-0">
-                                    <a href="{{ route('guru.lms.viewer', $item) }}" onclick="event.stopPropagation();" target="_blank" class="font-bold text-indigo-600 hover:underline">Buka</a>
+                                    <a href="{{ route('guru.lms.viewer', $item) }}" onclick="event.stopPropagation();" target="_blank" class="font-bold text-blue-600 hover:underline">Buka</a>
                                     <span class="text-slate-300">&bull;</span>
                                     <a href="{{ route('guru.lms.download', $item) }}" onclick="event.stopPropagation();" class="text-slate-500 hover:underline">Unduh</a>
                                 </div>
@@ -178,7 +178,7 @@
                         <!-- Action Buttons -->
                         <div class="flex items-center justify-between gap-2">
                             @if($isTugas)
-                                <a href="{{ route('guru.lms.submissions', $item) }}" onclick="event.stopPropagation();" class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300">
+                                <a href="{{ route('guru.lms.submissions', $item) }}" onclick="event.stopPropagation();" class="inline-flex items-center gap-1.5 rounded-xl bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700 transition hover:bg-blue-100 dark:bg-blue-950/60 dark:text-blue-300">
                                     <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                                     Jawaban ({{ $item->submissions_count }})
                                 </a>
@@ -193,8 +193,8 @@
                                     </span>
                                     @if($item->file_path)
                                         <span class="text-slate-300 dark:text-slate-600">&bull;</span>
-                                        <span class="inline-flex items-center gap-1 text-indigo-700 dark:text-indigo-300">
-                                            <svg class="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                        <span class="inline-flex items-center gap-1 text-blue-700 dark:text-blue-300">
+                                            <svg class="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                                             {{ $downloadCount }} Unduh
                                         </span>
                                     @endif

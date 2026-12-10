@@ -59,13 +59,13 @@
         </div>
         <div class="flex items-center bg-slate-100 dark:bg-zinc-950 p-1 rounded-2xl border border-slate-200/50 dark:border-zinc-800/50 shadow-inner shrink-0">
             <button @click="viewMode = 'calendar'" 
-                :class="viewMode === 'calendar' ? 'bg-white dark:bg-zinc-800 text-indigo-650 dark:text-white shadow-sm' : 'text-slate-450 hover:text-slate-700 dark:text-slate-400'"
+                :class="viewMode === 'calendar' ? 'bg-white dark:bg-zinc-800 text-blue-650 dark:text-white shadow-sm' : 'text-slate-450 hover:text-slate-700 dark:text-slate-400'"
                 class="inline-flex items-center gap-2 font-black text-xs px-5 py-3 rounded-xl transition-all">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 Kalender Grid
             </button>
             <button @click="viewMode = 'list'" 
-                :class="viewMode === 'list' ? 'bg-white dark:bg-zinc-800 text-indigo-650 dark:text-white shadow-sm' : 'text-slate-450 hover:text-slate-700 dark:text-slate-400'"
+                :class="viewMode === 'list' ? 'bg-white dark:bg-zinc-800 text-blue-650 dark:text-white shadow-sm' : 'text-slate-450 hover:text-slate-700 dark:text-slate-400'"
                 class="inline-flex items-center gap-2 font-black text-xs px-5 py-3 rounded-xl transition-all">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
                 List Agenda
@@ -75,33 +75,33 @@
 
 
     {{-- JADWAL HARI INI (Quick Widget Premium) --}}
-    <div class="bg-gradient-to-br from-indigo-600 via-indigo-650 to-indigo-700 dark:from-zinc-950 dark:via-indigo-950/40 dark:to-zinc-950 rounded-[2.5rem] p-8 text-white shadow-xl shadow-indigo-600/10 dark:shadow-none relative overflow-hidden group">
+    <div class="bg-gradient-to-br from-blue-600 via-blue-650 to-blue-700 dark:from-zinc-950 dark:via-blue-950/40 dark:to-zinc-950 rounded-[2.5rem] p-8 text-white shadow-xl shadow-blue-600/10 dark:shadow-none relative overflow-hidden group">
         <div class="absolute top-0 right-0 w-48 h-48 bg-white/5 rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-125 duration-700"></div>
         <div class="flex items-center gap-4 mb-6 relative">
-            <div class="w-12 h-12 bg-white/10 dark:bg-indigo-900/30 rounded-2xl flex items-center justify-center border border-white/10 dark:border-indigo-800/30">
+            <div class="w-12 h-12 bg-white/10 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center border border-white/10 dark:border-blue-800/30">
                 <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
             <div>
                 <h2 class="font-black text-xl tracking-tight">Jadwal Mengajar Hari Ini — {{ $hariIni }}</h2>
-                <p class="text-indigo-200 dark:text-slate-400 text-xs font-bold mt-0.5 uppercase tracking-wider">{{ now()->locale('id')->isoFormat('D MMMM YYYY') }}</p>
+                <p class="text-blue-200 dark:text-slate-400 text-xs font-bold mt-0.5 uppercase tracking-wider">{{ now()->locale('id')->isoFormat('D MMMM YYYY') }}</p>
             </div>
         </div>
         
         @if($jadwalHariIni->isEmpty())
             <div class="bg-white/5 dark:bg-zinc-900/40 rounded-2xl p-6 text-center border border-white/5 dark:border-zinc-800 relative">
-                <p class="text-indigo-100 dark:text-slate-400 text-sm font-black">Tidak ada jadwal mengajar untuk hari ini. Waktunya istirahat! 🎉</p>
+                <p class="text-blue-100 dark:text-slate-400 text-sm font-black">Tidak ada jadwal mengajar untuk hari ini. Waktunya istirahat! 🎉</p>
             </div>
         @else
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 relative">
                 @foreach($jadwalHariIni as $j)
                 <div class="bg-white/10 dark:bg-zinc-900/60 backdrop-blur-md rounded-2xl p-5 flex items-center gap-5 hover:bg-white/15 dark:hover:bg-zinc-850 transition-all border border-white/10 dark:border-zinc-800 shadow-sm">
-                    <div class="text-center min-w-[70px] bg-white/15 dark:bg-indigo-950/40 p-2.5 rounded-xl border border-white/10 dark:border-indigo-900/30">
+                    <div class="text-center min-w-[70px] bg-white/15 dark:bg-blue-950/40 p-2.5 rounded-xl border border-white/10 dark:border-blue-900/30">
                         <div class="text-xs font-black tracking-tight text-white">{{ \Carbon\Carbon::parse($j->jam_mulai)->format('H:i') }}</div>
-                        <div class="text-[10px] text-indigo-200 dark:text-indigo-400 font-bold mt-0.5">{{ \Carbon\Carbon::parse($j->jam_selesai)->format('H:i') }}</div>
+                        <div class="text-[10px] text-blue-200 dark:text-blue-400 font-bold mt-0.5">{{ \Carbon\Carbon::parse($j->jam_selesai)->format('H:i') }}</div>
                     </div>
                     <div class="flex-1 min-w-0">
                         <div class="font-black text-sm truncate text-white leading-tight">{{ $j->mataPelajaran?->nama ?? '-' }}</div>
-                        <div class="text-xs text-indigo-200 dark:text-slate-400 truncate font-bold mt-1.5 flex items-center gap-1.5">
+                        <div class="text-xs text-blue-200 dark:text-slate-400 truncate font-bold mt-1.5 flex items-center gap-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                             {{ $j->rombel?->nama_kelompok ?? '-' }} {{ $j->ruangan ? '· '.$j->ruangan : '' }}
                         </div>
@@ -118,9 +118,9 @@
             <table class="w-full min-w-full text-sm table-fixed border-collapse border border-slate-200 dark:border-zinc-800">
                 <thead class="bg-slate-50 dark:bg-zinc-800 text-[10px] uppercase tracking-widest text-slate-700 dark:text-slate-200 font-black">
                     <tr>
-                        <th class="py-4 px-2 text-center w-16 border border-slate-200 dark:border-zinc-800 bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300">Jam</th>
+                        <th class="py-4 px-2 text-center w-16 border border-slate-200 dark:border-zinc-800 bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300">Jam</th>
                         @foreach($hariList as $hari)
-                        <th class="py-3 px-1 text-center border border-slate-200 dark:border-zinc-800 {{ ($hariIni === $hari && $hari !== 'Minggu') ? 'bg-indigo-600 text-white' : ($hari === 'Minggu' ? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400' : 'bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-slate-300') }}">
+                        <th class="py-3 px-1 text-center border border-slate-200 dark:border-zinc-800 {{ ($hariIni === $hari && $hari !== 'Minggu') ? 'bg-blue-600 text-white' : ($hari === 'Minggu' ? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400' : 'bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-slate-300') }}">
                             <div class="font-black text-[10px] sm:text-xs">{{ $hari }}</div>
                             <div class="text-[8px] sm:text-[9px] opacity-85 mt-0.5 font-bold tracking-tight lowercase first-letter:uppercase">{{ $datesOfWeek[$hari] ?? '' }}</div>
                         </th>
@@ -131,13 +131,13 @@
                     @foreach($timeSlots as $slot)
                     <tr class="hover:bg-slate-50/20 dark:hover:bg-zinc-800/10 transition-colors">
                         {{-- Label Jam Kolom Kiri --}}
-                        <td class="py-4 px-1 text-[10px] font-black font-mono text-indigo-700 dark:text-indigo-400 align-middle border border-slate-200 dark:border-zinc-800 bg-indigo-50/50 dark:bg-indigo-900/20 text-center shadow-inner">
+                        <td class="py-4 px-1 text-[10px] font-black font-mono text-blue-700 dark:text-blue-400 align-middle border border-slate-200 dark:border-zinc-800 bg-blue-50/50 dark:bg-blue-900/20 text-center shadow-inner">
                             {{ $slot }}
                         </td>
                         
                         {{-- Sel Hari --}}
                         @foreach($hariList as $hari)
-                        <td class="p-1 align-top h-auto {{ ($hariIni === $hari && $hari !== 'Minggu') ? 'bg-indigo-50/5 dark:bg-indigo-955/5' : ($hari === 'Minggu' ? 'bg-red-50/30 dark:bg-red-950/10' : '') }} relative border border-slate-200 dark:border-zinc-800 group">
+                        <td class="p-1 align-top h-auto {{ ($hariIni === $hari && $hari !== 'Minggu') ? 'bg-blue-50/5 dark:bg-blue-955/5' : ($hari === 'Minggu' ? 'bg-red-50/30 dark:bg-red-950/10' : '') }} relative border border-slate-200 dark:border-zinc-800 group">
                             @php
                                 $slotItems = $jadwal->filter(function($j) use ($hari, $slot) {
                                     return $j->hari === $hari && \Carbon\Carbon::parse($j->jam_mulai)->format('H:00') === $slot;
@@ -147,7 +147,7 @@
                             <div class="flex flex-col gap-1 h-full min-h-[5rem]">
                                 @foreach($slotItems as $j)
                                 <div class="group/card flex-1 flex flex-col justify-center p-1.5 rounded-lg transition-all hover:scale-[1.03] hover:shadow-lg ring-1 ring-black/5 dark:ring-white/5 border-l-[3px]
-                                        {{ ['border-indigo-500 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-900/20 dark:hover:bg-indigo-900/40',
+                                        {{ ['border-blue-500 bg-blue-50 hover:bg-blue-100 dark:bg-blue-900/20 dark:hover:bg-blue-900/40',
                                             'border-emerald-500 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-900/20 dark:hover:bg-emerald-900/40',
                                             'border-amber-500 bg-amber-50 hover:bg-amber-100 dark:bg-amber-900/20 dark:hover:bg-amber-900/40',
                                             'border-rose-500 bg-rose-50 hover:bg-rose-100 dark:bg-rose-900/20 dark:hover:bg-rose-900/40',
@@ -157,7 +157,7 @@
                                     
                                     {{-- Subject Name --}}
                                     <div class="flex items-start justify-between gap-1">
-                                        <p class="font-black text-[9px] text-slate-900 dark:text-white leading-none break-words group-hover/card:text-indigo-600 dark:group-hover/card:text-indigo-400 transition-colors">
+                                        <p class="font-black text-[9px] text-slate-900 dark:text-white leading-none break-words group-hover/card:text-blue-600 dark:group-hover/card:text-blue-400 transition-colors">
                                             {{ $j->mataPelajaran?->nama ?? 'Sesi Belajar' }}
                                         </p>
                                     </div>
@@ -204,7 +204,7 @@
             {{-- Card Header --}}
             <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-zinc-800 mb-4">
                 <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="w-3 h-3 rounded-full {{ ($hariIni === $hari && $hari !== 'Minggu') ? 'bg-emerald-500' : 'bg-indigo-500' }}"></span>
+                    <span class="w-3 h-3 rounded-full {{ ($hariIni === $hari && $hari !== 'Minggu') ? 'bg-emerald-500' : 'bg-blue-500' }}"></span>
                     {{ $hari }}
                     @if($hariIni === $hari && $hari !== 'Minggu')
                         <span class="text-[9px] bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-md uppercase font-black tracking-wider">Hari Ini</span>
@@ -218,12 +218,12 @@
             {{-- Card Content --}}
             <div class="flex-1 space-y-3 overflow-y-auto max-h-[350px] pr-1 scrollbar-thin">
                 @forelse($hariJadwals as $j)
-                <div class="group p-4 bg-slate-50 hover:bg-indigo-50/30 dark:bg-zinc-950 dark:hover:bg-zinc-850 rounded-2xl border border-slate-100 dark:border-zinc-850/80 transition-all shadow-sm">
+                <div class="group p-4 bg-slate-50 hover:bg-blue-50/30 dark:bg-zinc-950 dark:hover:bg-zinc-850 rounded-2xl border border-slate-100 dark:border-zinc-850/80 transition-all shadow-sm">
                     <div class="flex items-start justify-between gap-3">
-                        <p class="font-extrabold text-sm text-slate-850 dark:text-white leading-tight group-hover:text-indigo-650 dark:group-hover:text-indigo-400 transition-colors">
+                        <p class="font-extrabold text-sm text-slate-850 dark:text-white leading-tight group-hover:text-blue-650 dark:group-hover:text-blue-400 transition-colors">
                             {{ $j->mataPelajaran?->nama ?? 'Sesi Belajar' }}
                         </p>
-                        <span class="shrink-0 text-[10px] font-mono font-black px-2 py-0.5 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg">
+                        <span class="shrink-0 text-[10px] font-mono font-black px-2 py-0.5 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg">
                             {{ \Carbon\Carbon::parse($j->jam_mulai)->format('H:i') }}
                         </span>
                     </div>

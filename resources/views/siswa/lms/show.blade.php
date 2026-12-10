@@ -7,12 +7,12 @@
     <!-- Navigasi Kembali & Header Halaman -->
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-            <a href="{{ route('siswa.lms.index') }}" class="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 transition hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300">
+            <a href="{{ route('siswa.lms.index') }}" class="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 transition hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">
                 <svg class="h-4 w-4 transition group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                 Kembali ke Ruang Belajar
             </a>
             <div class="mt-2.5 flex flex-wrap items-center gap-2">
-                <span class="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-black text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                <span class="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-black text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
                     {{ $lms->subject_label }}
                 </span>
                 <span class="rounded-lg {{ $lms->isMaterial() ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300' }} px-2.5 py-1 text-xs font-black">
@@ -33,8 +33,8 @@
         @if($lms->isMaterial())
             <div class="shrink-0">
                 @if($completion?->hasDownloaded())
-                    <div class="inline-flex items-center gap-2 rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-xs font-bold text-indigo-700 shadow-2xs dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-300">
-                        <svg class="h-4 w-4 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                    <div class="inline-flex items-center gap-2 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-bold text-blue-700 shadow-2xs dark:border-blue-900/60 dark:bg-blue-950/40 dark:text-blue-300">
+                        <svg class="h-4 w-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                         <span>Materi Telah Dibaca & Diunduh</span>
                     </div>
                 @elseif($isCompleted || $completion?->hasRead())
@@ -43,7 +43,7 @@
                         <span>Materi Telah Dibaca</span>
                     </div>
                 @elseif($lms->file_path)
-                    <a href="{{ route('siswa.lms.download', $lms) }}" class="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3 text-xs font-bold text-white shadow-md shadow-indigo-200 transition hover:bg-indigo-700 dark:shadow-none">
+                    <a href="{{ route('siswa.lms.download', $lms) }}" class="inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 text-xs font-bold text-white shadow-md shadow-blue-200 transition hover:bg-blue-700 dark:shadow-none">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                         <span>Unduh Berkas Materi</span>
                     </a>
@@ -75,7 +75,7 @@
             <!-- Card Petunjuk & Panduan Belajar -->
             <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-8">
                 <div class="flex items-center gap-2.5 border-b border-slate-100 pb-4 dark:border-slate-800">
-                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-400">
+                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     </div>
                     <div>
@@ -101,11 +101,11 @@
                 <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 sm:p-7">
                     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                         <div class="flex items-center gap-4 min-w-0">
-                            <div class="relative flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl {{ $isPdf ? 'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400' : 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-400' }}">
+                            <div class="relative flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl {{ $isPdf ? 'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400' : 'bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400' }}">
                                 <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                                 </svg>
-                                <span class="absolute -bottom-1 -right-1 rounded-md {{ $isPdf ? 'bg-rose-600 text-white' : 'bg-indigo-600 text-white' }} px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider">
+                                <span class="absolute -bottom-1 -right-1 rounded-md {{ $isPdf ? 'bg-rose-600 text-white' : 'bg-blue-600 text-white' }} px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider">
                                     {{ $fileExt ?: 'FILE' }}
                                 </span>
                             </div>
@@ -123,7 +123,7 @@
 
                         <div class="flex items-center gap-2.5 shrink-0">
                             <a href="{{ route('siswa.lms.viewer', $lms) }}" target="_blank"
-                               class="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3 text-xs font-bold text-white shadow-md shadow-indigo-200 transition hover:bg-indigo-700 hover:shadow-indigo-300 dark:shadow-none">
+                               class="inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 text-xs font-bold text-white shadow-md shadow-blue-200 transition hover:bg-blue-700 hover:shadow-blue-300 dark:shadow-none">
                                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                                 </svg>
@@ -172,10 +172,10 @@
 
                 <!-- Hasil Penilaian Guru (Jika Sudah Dinilai) -->
                 @if($isGraded)
-                    <div class="rounded-3xl border border-indigo-200 bg-indigo-50/70 p-6 shadow-xs dark:border-indigo-900/50 dark:bg-indigo-950/40">
+                    <div class="rounded-3xl border border-blue-200 bg-blue-50/70 p-6 shadow-xs dark:border-blue-900/50 dark:bg-blue-950/40">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-indigo-900 dark:text-indigo-200">Hasil Evaluasi Guru</span>
-                            <span class="rounded-xl bg-indigo-600 px-3 py-1 text-base font-black text-white">
+                            <span class="text-xs font-bold text-blue-900 dark:text-blue-200">Hasil Evaluasi Guru</span>
+                            <span class="rounded-xl bg-blue-600 px-3 py-1 text-base font-black text-white">
                                 {{ number_format($submission->nilai, 1) }} / 100
                             </span>
                         </div>
@@ -184,7 +184,7 @@
                                 "{{ $submission->feedback_guru }}"
                             </div>
                         @endif
-                        <p class="mt-2.5 text-[11px] text-indigo-700/80 dark:text-indigo-300/80">
+                        <p class="mt-2.5 text-[11px] text-blue-700/80 dark:text-blue-300/80">
                             Dinilai oleh <strong>{{ $submission->penilai?->name ?? 'Guru Pengampu' }}</strong> pada {{ $submission->graded_at?->translatedFormat('d M Y, H:i') }} WIB
                         </p>
                     </div>
@@ -227,7 +227,7 @@
                                         📎 {{ $submission->file_name ?: 'Berkas Jawaban' }}
                                     </span>
                                     <div class="flex items-center gap-2">
-                                        <a href="{{ $isSubPdf ? route('siswa.lms.submission.viewer', $submission) : route('siswa.lms.submission.open', $submission) }}" target="_blank" class="font-bold text-indigo-600 hover:underline">
+                                        <a href="{{ $isSubPdf ? route('siswa.lms.submission.viewer', $submission) : route('siswa.lms.submission.open', $submission) }}" target="_blank" class="font-bold text-blue-600 hover:underline">
                                             Lihat
                                         </a>
                                         <span class="text-slate-300">&bull;</span>
@@ -298,28 +298,28 @@
                                      @dragover.prevent="isDragging = true"
                                      @dragleave.prevent="isDragging = false"
                                      @drop.prevent="isDragging = false; if($event.dataTransfer.files[0]) { $refs.fileInput.files = $event.dataTransfer.files; handleFile({ target: $refs.fileInput }); }"
-                                     :class="isDragging ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/40 ring-2 ring-indigo-500/30' : 'border-slate-300 hover:border-indigo-400 hover:bg-slate-50/60 dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-800/40'"
+                                     :class="isDragging ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-950/40 ring-2 ring-blue-500/30' : 'border-slate-300 hover:border-blue-400 hover:bg-slate-50/60 dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-800/40'"
                                      class="mt-2 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition-all">
-                                    <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
+                                    <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
                                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
                                     </div>
                                     <p class="mt-2.5 text-xs font-bold text-slate-800 dark:text-white">
-                                        <span class="text-indigo-600 hover:underline dark:text-indigo-400">Pilih berkas jawaban</span> atau tarik ke sini
+                                        <span class="text-blue-600 hover:underline dark:text-blue-400">Pilih berkas jawaban</span> atau tarik ke sini
                                     </p>
                                     <p class="mt-1 text-[11px] text-slate-400 dark:text-slate-500">PDF, Word, Excel, PPT, Gambar, atau ZIP</p>
                                 </div>
 
                                 <!-- Selected File Preview Card -->
                                 <div x-show="fileName" x-cloak
-                                     class="mt-2 flex items-center justify-between rounded-2xl border border-indigo-200 bg-indigo-50/40 p-3.5 dark:border-indigo-900/40 dark:bg-indigo-950/20">
+                                     class="mt-2 flex items-center justify-between rounded-2xl border border-blue-200 bg-blue-50/40 p-3.5 dark:border-blue-900/40 dark:bg-blue-950/20">
                                     <div class="flex items-center gap-3 min-w-0">
-                                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-2xs">
+                                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-2xs">
                                             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                         </div>
                                         <div class="min-w-0">
                                             <p class="truncate text-xs font-bold text-slate-900 dark:text-white" x-text="fileName"></p>
                                             <div class="flex items-center gap-2 mt-0.5">
-                                                <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400" x-text="fileSize"></span>
+                                                <span class="text-[11px] font-semibold text-blue-600 dark:text-blue-400" x-text="fileSize"></span>
                                                 <span class="text-[10px] rounded-md bg-emerald-100 px-1.5 py-0.5 font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Siap dikirim</span>
                                             </div>
                                         </div>
@@ -335,10 +335,10 @@
                                     Catatan Tambahan <span class="font-normal text-slate-400">(Opsional)</span>
                                 </label>
                                 <textarea name="catatan_siswa" rows="3" maxlength="5000" placeholder="Tuliskan catatan tambahan kepada guru pengajar..."
-                                          class="mt-2 block w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-800 shadow-2xs focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"></textarea>
+                                          class="mt-2 block w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-800 shadow-2xs focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"></textarea>
                             </div>
 
-                            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3 text-xs font-bold text-white shadow-md shadow-indigo-200 transition hover:bg-indigo-700 dark:shadow-none">
+                            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 py-3 text-xs font-bold text-white shadow-md shadow-blue-200 transition hover:bg-blue-700 dark:shadow-none">
                                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                                 {{ $submission ? 'Perbarui Jawaban Tugas' : 'Kirim Jawaban Tugas' }}
                             </button>

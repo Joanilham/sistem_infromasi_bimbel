@@ -45,8 +45,8 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 w-full">
         <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2">
-                <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Learning Management System</p>
-                <span class="rounded-lg bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                <p class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Learning Management System</p>
+                <span class="rounded-lg bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
                     Kelompok: {{ $pesertaDidik?->kelompokBelajar?->nama_kelompok ?? 'Belum diatur' }}
                 </span>
             </div>
@@ -61,9 +61,9 @@
             <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Konten</p>
             <p class="mt-2 text-3xl font-black text-slate-900 dark:text-white">{{ $contents->count() }}</p>
         </div>
-        <div class="rounded-3xl border border-indigo-100 bg-indigo-50/50 p-5 shadow-sm dark:border-indigo-950/40 dark:bg-indigo-950/20">
-            <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Materi Selesai</p>
-            <p class="mt-2 text-3xl font-black text-indigo-700 dark:text-indigo-300">
+        <div class="rounded-3xl border border-blue-100 bg-blue-50/50 p-5 shadow-sm dark:border-blue-950/40 dark:bg-blue-950/20">
+            <p class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Materi Selesai</p>
+            <p class="mt-2 text-3xl font-black text-blue-700 dark:text-blue-300">
                 {{ $stats['materiSelesai'] }} <span class="text-base font-semibold text-slate-400">/ {{ $stats['totalMateri'] }}</span>
             </p>
         </div>
@@ -103,18 +103,18 @@
                 <div class="relative flex-1">
                     <svg class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari judul materi, tugas, atau topik..."
-                           class="w-full rounded-2xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-xs text-slate-800 placeholder-slate-400 outline-none transition focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                           class="w-full rounded-2xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-xs text-slate-800 placeholder-slate-400 outline-none transition focus:border-blue-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
                 </div>
 
                 <!-- Filter Tipe -->
-                <select name="type" onchange="this.form.submit()" class="no-tomselect rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 outline-none transition hover:border-slate-300 focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                <select name="type" onchange="this.form.submit()" class="no-tomselect rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 outline-none transition hover:border-slate-300 focus:border-blue-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                     <option value="">Semua Tipe</option>
                     <option value="materi" @selected(request('type') === 'materi')>Hanya Materi</option>
                     <option value="tugas" @selected(request('type') === 'tugas')>Hanya Tugas</option>
                 </select>
 
                 <!-- Filter Status -->
-                <select name="status" onchange="this.form.submit()" class="no-tomselect rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 outline-none transition hover:border-slate-300 focus:border-indigo-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                <select name="status" onchange="this.form.submit()" class="no-tomselect rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 outline-none transition hover:border-slate-300 focus:border-blue-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                     <option value="">Semua Status</option>
                     <option value="belum_kumpul" @selected(request('status') === 'belum_kumpul')>Tugas Belum Kumpul</option>
                     <option value="selesai" @selected(request('status') === 'selesai')>Sudah Selesai</option>
@@ -127,7 +127,7 @@
                         Reset Filter
                     </a>
                 @endif
-                <button type="submit" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700">
+                <button type="submit" class="rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700">
                     Terapkan
                 </button>
             </div>
@@ -137,7 +137,7 @@
     <!-- Grid Konten LMS (Struktur Kartu Sama Persis dengan Guru) -->
     @if($contents->isEmpty())
         <div class="rounded-3xl border border-dashed border-slate-300 p-12 text-center dark:border-slate-800">
-            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-400">
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
                 <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
             </div>
             <h3 class="mt-4 text-base font-black text-slate-800 dark:text-white">Belum Ada Materi atau Tugas</h3>
@@ -157,11 +157,11 @@
                     $cleanFile = $item->file_path ? ltrim($item->file_path, '/') : null;
                 @endphp
                 <article onclick="if (!event.target.closest('a, button, form, input')) { window.location.href = '{{ route('siswa.lms.show', $item) }}'; }"
-                         class="group relative flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-600/50 cursor-pointer">
+                         class="group relative flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:border-blue-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-600/50 cursor-pointer">
                     <div>
                         <!-- Header Card -->
                         <div class="flex items-center justify-between gap-2">
-                            <span class="rounded-xl px-2.5 py-1 text-[11px] font-black uppercase {{ $isTugas ? 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300' }}">
+                            <span class="rounded-xl px-2.5 py-1 text-[11px] font-black uppercase {{ $isTugas ? 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300' }}">
                                 {{ $item->type_label }}
                             </span>
                             <span class="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-400">
@@ -170,7 +170,7 @@
                         </div>
 
                         <!-- Judul & Pembuat -->
-                        <h2 class="mt-4 text-base font-black leading-snug text-slate-900 dark:text-white line-clamp-2 transition group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
+                        <h2 class="mt-4 text-base font-black leading-snug text-slate-900 dark:text-white line-clamp-2 transition group-hover:text-blue-600 dark:group-hover:text-blue-400">
                             <a href="{{ route('siswa.lms.show', $item) }}">
                                 {{ $item->title }}
                             </a>
@@ -197,7 +197,7 @@
                                         Perlu Revisi
                                     </span>
                                 @elseif($sub->isGraded())
-                                    <span class="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-black text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                                    <span class="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2 py-0.5 text-xs font-black text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
                                         Nilai: {{ number_format($sub->nilai, 1) }} / 100
                                     </span>
                                 @else
@@ -237,7 +237,7 @@
                                     📎 {{ $item->file_name ?: 'Berkas Lampiran' }}
                                 </span>
                                 <div class="flex items-center gap-2 shrink-0">
-                                    <a href="{{ route('siswa.lms.viewer', $item) }}" @click.stop target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-600 hover:underline">Buka</a>
+                                    <a href="{{ route('siswa.lms.viewer', $item) }}" @click.stop target="_blank" rel="noopener noreferrer" class="font-bold text-blue-600 hover:underline">Buka</a>
                                     <span class="text-slate-300">&bull;</span>
                                     <a href="{{ route('siswa.lms.download', $item) }}" @click.stop class="text-slate-500 hover:underline">Unduh</a>
                                 </div>
@@ -246,7 +246,7 @@
 
                         <!-- Action Buttons -->
                         <div class="flex items-center justify-between gap-2">
-                            <a href="{{ route('siswa.lms.show', $item) }}" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 group-hover:border-indigo-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-300">
+                            <a href="{{ route('siswa.lms.show', $item) }}" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 group-hover:border-blue-200 group-hover:text-blue-600 dark:group-hover:text-blue-300">
                                 Baca Detail
                             </a>
 
@@ -254,7 +254,7 @@
                                 @if(!$sub)
                                     <button type="button" 
                                             @click.stop="openSubmitModal('{{ addslashes($item->title) }}', '{{ route('siswa.lms.submit', $item) }}')"
-                                            class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-indigo-700">
+                                            class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-blue-700">
                                         <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                                         Kumpulkan
                                     </button>
@@ -311,26 +311,26 @@
                     <!-- Dropzone Kosong -->
                     <div x-show="!selectedFileName"
                          @click="$refs.taskFileInput.click()"
-                         class="mt-2 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 p-6 text-center transition hover:border-indigo-400 hover:bg-slate-50/50 dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-800/40">
-                        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-400">
+                         class="mt-2 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 p-6 text-center transition hover:border-blue-400 hover:bg-slate-50/50 dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-800/40">
+                        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
                             <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
                         </div>
                         <p class="mt-2.5 text-xs font-bold text-slate-800 dark:text-white">
-                            <span class="text-indigo-600 hover:underline dark:text-indigo-400">Pilih berkas jawaban</span> atau seret ke sini
+                            <span class="text-blue-600 hover:underline dark:text-blue-400">Pilih berkas jawaban</span> atau seret ke sini
                         </p>
                         <p class="mt-1 text-[11px] text-slate-400">PDF, Word, Excel, PPT, Gambar, atau ZIP</p>
                     </div>
 
                     <!-- File Dipilih -->
                     <div x-show="selectedFileName" x-cloak
-                         class="mt-2 flex items-center justify-between rounded-2xl border border-indigo-200 bg-indigo-50/40 p-3.5 dark:border-indigo-900/40 dark:bg-indigo-950/20">
+                         class="mt-2 flex items-center justify-between rounded-2xl border border-blue-200 bg-blue-50/40 p-3.5 dark:border-blue-900/40 dark:bg-blue-950/20">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white">
+                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white">
                                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                             </div>
                             <div class="min-w-0">
                                 <p class="truncate text-xs font-bold text-slate-900 dark:text-white" x-text="selectedFileName"></p>
-                                <span class="text-[10px] text-indigo-600 dark:text-indigo-400 font-semibold" x-text="selectedFileSize"></span>
+                                <span class="text-[10px] text-blue-600 dark:text-blue-400 font-semibold" x-text="selectedFileSize"></span>
                             </div>
                         </div>
                         <button type="button" @click="removeSelectedFile()" class="rounded-xl p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/50">
@@ -345,7 +345,7 @@
                         Catatan / Jawaban Teks <span class="font-normal text-slate-400">(Opsional)</span>
                     </label>
                     <textarea name="catatan_siswa" rows="3" maxlength="5000" placeholder="Tuliskan catatan tambahan kepada guru pengajar..."
-                              class="mt-2 block w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-800 shadow-2xs focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"></textarea>
+                              class="mt-2 block w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-800 shadow-2xs focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"></textarea>
                 </div>
 
                 <!-- Tombol Submit -->
@@ -355,7 +355,7 @@
                         Batal
                     </button>
                     <button type="submit" 
-                            class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2 text-xs font-bold text-white shadow-md shadow-indigo-200 transition hover:bg-indigo-700 dark:shadow-none">
+                            class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-5 py-2 text-xs font-bold text-white shadow-md shadow-blue-200 transition hover:bg-blue-700 dark:shadow-none">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                         Kirim Jawaban
                     </button>

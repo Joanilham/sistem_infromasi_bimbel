@@ -7,7 +7,7 @@
 
     {{-- Header --}}
     <div class="bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-slate-200 dark:border-zinc-800 p-6">
-        <a href="{{ route('guru.ujian.show', $ujian->id) }}" class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 text-sm inline-flex items-center gap-1 mb-3 transition-colors">
+        <a href="{{ route('guru.ujian.show', $ujian->id) }}" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 text-sm inline-flex items-center gap-1 mb-3 transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
             Kembali ke Detail Ujian
         </a>
@@ -16,7 +16,7 @@
                 <h2 class="text-xl font-bold text-slate-800 dark:text-white">Kelola Soal Ujian</h2>
                 <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">{{ $ujian->judul }} — Pilih soal dari bank soal Anda</p>
             </div>
-            <span class="px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-xl text-sm font-bold">
+            <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-xl text-sm font-bold">
                 {{ $ujian->ujianSoals->count() }} soal dipilih
             </span>
         </div>
@@ -58,7 +58,7 @@
                 @empty
                 <div class="p-8 text-center text-slate-400 dark:text-slate-500 text-sm">
                     <p>Semua soal sudah dipilih atau belum ada soal di bank soal.</p>
-                    <a href="{{ route('guru.bank-soal.create') }}" class="text-indigo-600 dark:text-indigo-400 hover:underline mt-1 inline-block">Buat soal baru</a>
+                    <a href="{{ route('guru.bank-soal.create') }}" class="text-blue-600 dark:text-blue-400 hover:underline mt-1 inline-block">Buat soal baru</a>
                 </div>
                 @endforelse
             </div>
@@ -82,7 +82,7 @@
                 @forelse($ujian->ujianSoals as $idx => $us)
                 <div class="p-4 hover:bg-slate-50/50 dark:hover:bg-zinc-800/30 transition-colors group">
                     <div class="flex gap-3 items-start">
-                        <span class="w-7 h-7 bg-indigo-100 dark:bg-indigo-900/40 rounded-lg flex items-center justify-center text-indigo-700 dark:text-indigo-300 text-xs font-bold shrink-0">{{ $idx + 1 }}</span>
+                        <span class="w-7 h-7 bg-blue-100 dark:bg-blue-900/40 rounded-lg flex items-center justify-center text-blue-700 dark:text-blue-300 text-xs font-bold shrink-0">{{ $idx + 1 }}</span>
                         <div class="flex-1 min-w-0">
                             <div class="flex flex-wrap gap-1 mb-1">
                                 @if($us->bankSoal->mapel)
@@ -112,8 +112,8 @@
 
     {{-- Action footer --}}
     <div class="flex justify-between items-center pt-2">
-        <a href="{{ route('guru.ujian.edit', $ujian->id) }}" class="text-sm text-slate-500 dark:text-slate-400 hover:text-indigo-600 font-medium">Edit Info Ujian</a>
-        <a href="{{ route('guru.ujian.peserta', $ujian->id) }}" class="px-6 py-2.5 bg-gradient-to-r from-violet-500 to-purple-600 text-white rounded-xl text-sm font-semibold shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+        <a href="{{ route('guru.ujian.edit', $ujian->id) }}" class="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 font-medium">Edit Info Ujian</a>
+        <a href="{{ route('guru.ujian.peserta', $ujian->id) }}" class="px-6 py-2.5 bg-gradient-to-r from-[#0F2547] to-[#1D4ED8] text-white rounded-xl text-sm font-semibold shadow-md hover:shadow-lg transition-all flex items-center gap-2">
             Atur Peserta
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
         </a>

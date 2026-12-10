@@ -21,7 +21,7 @@
 
     <div class="md:col-span-2">
         <div class="bg-white dark:bg-slate-900 shadow-md shadow-slate-200/50 dark:shadow-none sm:rounded-xl border border-slate-100 dark:border-slate-800 relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500 to-teal-500"></div>
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#1D4ED8] to-[#0EA5E9]"></div>
 
             <div class="px-4 py-6 sm:p-6" x-data="{ preview: null }">
                 <div class="flex items-center gap-6">
@@ -42,7 +42,7 @@
                             @csrf
                             @method('PATCH')
                             <div class="flex flex-wrap items-center gap-3">
-                                <label class="inline-flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl cursor-pointer transition-all hover:-translate-y-0.5 shadow-sm shadow-indigo-500/30">
+                                <label class="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl cursor-pointer transition-all hover:-translate-y-0.5 shadow-sm shadow-blue-500/30">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                                     Pilih Foto
                                     <input type="file" name="photo" accept="image/*" class="hidden" @change="const file = $event.target.files[0]; if(file) { preview = URL.createObjectURL(file); $el.closest('form').submit(); }">
@@ -82,7 +82,7 @@
 
     <div class="md:col-span-2">
         <div class="bg-white dark:bg-slate-900 shadow-md shadow-slate-200/50 dark:shadow-none sm:rounded-xl border border-slate-100 dark:border-slate-800 mb-6 relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-indigo-600"></div>
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-blue-600"></div>
 
             <form action="{{ route('guru.profile.update') }}" method="POST">
                 @csrf
@@ -92,14 +92,14 @@
                     <!-- Nama -->
                     <div>
                         <label for="name" class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Nama Lengkap</label>
-                        <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}" required class="mt-2 block w-full border border-slate-300 dark:border-slate-700 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm px-4 py-2.5 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white transition-colors">
+                        <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}" required class="mt-2 block w-full border border-slate-300 dark:border-slate-700 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm px-4 py-2.5 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white transition-colors">
                         @error('name') <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
                     </div>
 
                     <!-- Email -->
                     <div>
                         <label for="email" class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Alamat Surel (Email)</label>
-                        <input type="email" name="email" id="email" value="{{ old('email', $user->email) }}" required class="mt-2 block w-full border border-slate-300 dark:border-slate-700 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm px-4 py-2.5 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white transition-colors">
+                        <input type="email" name="email" id="email" value="{{ old('email', $user->email) }}" required class="mt-2 block w-full border border-slate-300 dark:border-slate-700 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm px-4 py-2.5 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white transition-colors">
                         @error('email') <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
                     </div>
 
@@ -114,7 +114,7 @@
                 </div>
 
                 <div class="bg-slate-50/80 dark:bg-slate-800/50 px-4 py-4 sm:px-6 flex justify-end flex-row-reverse sm:rounded-b-xl border-t border-slate-200 dark:border-slate-800">
-                    <button type="submit" class="inline-flex items-center justify-center py-2.5 px-5 border border-transparent shadow-sm shadow-indigo-500/30 text-sm font-semibold rounded-xl text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all hover:-translate-y-0.5">
+                    <button type="submit" class="inline-flex items-center justify-center py-2.5 px-5 border border-transparent shadow-sm shadow-blue-500/30 text-sm font-semibold rounded-xl text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all hover:-translate-y-0.5">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                         Simpan Profil
                     </button>

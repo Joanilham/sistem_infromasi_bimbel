@@ -14,7 +14,7 @@
     <nav class="flex" aria-label="Breadcrumb">
         <ol class="inline-flex items-center space-x-1 md:space-x-3">
             <li class="inline-flex items-center">
-                <a href="{{ route('siswa.ujian.index') }}" class="inline-flex items-center text-sm font-medium text-slate-500 hover:text-[#388782] dark:text-slate-400 dark:hover:text-slate-200 transition-colors">
+                <a href="{{ route('siswa.ujian.index') }}" class="inline-flex items-center text-sm font-medium text-slate-500 hover:text-[#1D4ED8] dark:text-slate-400 dark:hover:text-slate-200 transition-colors">
                     <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path></svg>
                     Ujian Online
                 </a>
@@ -22,7 +22,7 @@
             <li aria-current="page">
                 <div class="flex items-center">
                     <svg class="w-6 h-6 text-slate-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg>
-                    <span class="ml-1 text-sm font-bold text-[#388782] md:ml-2">Instruksi</span>
+                    <span class="ml-1 text-sm font-bold text-[#1D4ED8] md:ml-2">Instruksi</span>
                 </div>
             </li>
         </ol>
@@ -30,13 +30,13 @@
 
     <div class="bg-white dark:bg-zinc-900 rounded-[2.5rem] border border-slate-200 dark:border-zinc-800 shadow-2xl shadow-slate-200/50 dark:shadow-none overflow-hidden">
         {{-- Banner Section --}}
-        <div class="relative p-8 md:p-12 bg-gradient-to-br from-[#388782] to-[#206D6C] text-white overflow-hidden">
+        <div class="relative p-8 md:p-12 bg-gradient-to-br from-[#1D4ED8] to-[#16335E] text-white overflow-hidden">
             <div class="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-emerald-400/10 blur-2xl pointer-events-none"></div>
             
             <div class="relative z-10">
                 <div class="flex items-center gap-3 mb-6">
-                    <span class="px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#A2D5CB] text-[10px] font-black uppercase tracking-widest">
+                    <span class="px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#BAE6FD] text-[10px] font-black uppercase tracking-widest">
                         {{ $ujian->mode === 'resmi' ? '📋 Ujian Resmi' : '📝 Latihan Mandiri' }}
                     </span>
                     @if($sudahSelesai)
@@ -47,7 +47,7 @@
                 </div>
                 <h1 class="text-3xl md:text-4xl font-black mb-4 tracking-tight leading-tight">{{ $ujian->judul }}</h1>
                 @if($ujian->deskripsi)
-                    <p class="text-[#A2D5CB] text-lg font-medium opacity-90 max-w-2xl leading-relaxed">{{ $ujian->deskripsi }}</p>
+                    <p class="text-[#BAE6FD] text-lg font-medium opacity-90 max-w-2xl leading-relaxed">{{ $ujian->deskripsi }}</p>
                 @endif
             </div>
         </div>
@@ -57,7 +57,7 @@
             <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
                 <div class="bg-slate-50 dark:bg-zinc-800/50 rounded-[2rem] p-6 text-center transition-transform hover:-translate-y-1">
                     <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Total Soal</p>
-                    <p class="text-3xl font-black text-[#388782]">{{ $ujian->soals_count }}</p>
+                    <p class="text-3xl font-black text-[#1D4ED8]">{{ $ujian->soals_count }}</p>
                     <p class="text-[10px] text-slate-500 font-bold mt-1">Butir Pertanyaan</p>
                 </div>
                 <div class="bg-slate-50 dark:bg-zinc-800/50 rounded-[2rem] p-6 text-center transition-transform hover:-translate-y-1">
@@ -76,7 +76,7 @@
             <div class="grid md:grid-cols-2 gap-10">
                 <div class="space-y-6">
                     <h3 class="text-sm font-black uppercase tracking-widest text-slate-800 dark:text-slate-100 flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-lg bg-[#388782] text-white flex items-center justify-center text-[10px]">1</span>
+                        <span class="w-6 h-6 rounded-lg bg-[#1D4ED8] text-white flex items-center justify-center text-[10px]">1</span>
                         Tata Tertib Penting
                     </h3>
                     <ul class="space-y-4">
@@ -89,13 +89,13 @@
                                 <p class="text-xs text-amber-800 dark:text-amber-500/80 mt-0.5 leading-relaxed">Timer tetap berjalan meskipun tab ditutup. Pastikan internet Anda stabil sebelum mulai.</p>
                             </div>
                         </li>
-                        <li class="flex items-start gap-4 p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-900/10 border border-indigo-100 dark:border-indigo-900/20">
-                            <span class="shrink-0 w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 flex items-center justify-center">
+                        <li class="flex items-start gap-4 p-4 rounded-2xl bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/20">
+                            <span class="shrink-0 w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                             </span>
                             <div>
-                                <p class="text-sm font-bold text-indigo-900 dark:text-indigo-400">Navigasi Bebas</p>
-                                <p class="text-xs text-indigo-800 dark:text-indigo-500/80 mt-0.5 leading-relaxed">Anda dapat melompati soal dan kembali lagi sebelum waktu berakhir atau menekan tombol selesai.</p>
+                                <p class="text-sm font-bold text-blue-900 dark:text-blue-400">Navigasi Bebas</p>
+                                <p class="text-xs text-blue-800 dark:text-blue-500/80 mt-0.5 leading-relaxed">Anda dapat melompati soal dan kembali lagi sebelum waktu berakhir atau menekan tombol selesai.</p>
                             </div>
                         </li>
                         @if($ujian->token)
@@ -114,13 +114,13 @@
 
                 <div class="space-y-6">
                     <h3 class="text-sm font-black uppercase tracking-widest text-slate-800 dark:text-slate-100 flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-lg bg-[#388782] text-white flex items-center justify-center text-[10px]">2</span>
+                        <span class="w-6 h-6 rounded-lg bg-[#1D4ED8] text-white flex items-center justify-center text-[10px]">2</span>
                         Status & Riwayat
                     </h3>
                     
                     @if($sudahSelesai && $attempt)
                     <div class="relative overflow-hidden p-6 rounded-[2rem] bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700">
-                        <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-[#388782]/5 rounded-full blur-2xl"></div>
+                        <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-[#1D4ED8]/5 rounded-full blur-2xl"></div>
                         <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">Hasil Percobaan Terakhir</p>
                         <div class="flex items-end gap-3 mb-6">
                             <span class="text-6xl font-black leading-none {{ $attempt->skor >= 75 ? 'text-emerald-500' : ($attempt->skor >= 50 ? 'text-amber-500' : 'text-red-500') }}">
@@ -130,7 +130,7 @@
                         </div>
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-medium text-slate-500">Selesai pada {{ $attempt->waktu_selesai?->format('d M Y, H:i') }}</span>
-                            <a href="{{ route('siswa.ujian.hasil', $attempt->id) }}" class="text-xs font-black text-[#388782] hover:underline uppercase tracking-widest">Detail Hasil &rarr;</a>
+                            <a href="{{ route('siswa.ujian.hasil', $attempt->id) }}" class="text-xs font-black text-[#1D4ED8] hover:underline uppercase tracking-widest">Detail Hasil &rarr;</a>
                         </div>
                     </div>
                     @else
@@ -166,11 +166,11 @@
                     </div>
                 @else
                     <div x-data="{ setuju: false, token: '' }" class="max-w-xl mx-auto space-y-8">
-                        <label class="group relative flex items-center gap-4 p-5 rounded-3xl bg-slate-50 dark:bg-zinc-800/50 border border-slate-200 dark:border-zinc-800 cursor-pointer transition-all hover:bg-white dark:hover:bg-zinc-800 hover:border-[#388782] hover:shadow-xl hover:shadow-[#388782]/5">
+                        <label class="group relative flex items-center gap-4 p-5 rounded-3xl bg-slate-50 dark:bg-zinc-800/50 border border-slate-200 dark:border-zinc-800 cursor-pointer transition-all hover:bg-white dark:hover:bg-zinc-800 hover:border-[#1D4ED8] hover:shadow-xl hover:shadow-[#1D4ED8]/5">
                             <div class="relative flex items-center">
-                                <input type="checkbox" x-model="setuju" class="w-6 h-6 text-[#388782] rounded-lg border-slate-300 dark:border-zinc-700 focus:ring-[#388782] focus:ring-offset-0 bg-white dark:bg-zinc-900 transition-all cursor-pointer">
+                                <input type="checkbox" x-model="setuju" class="w-6 h-6 text-[#1D4ED8] rounded-lg border-slate-300 dark:border-zinc-700 focus:ring-[#1D4ED8] focus:ring-offset-0 bg-white dark:bg-zinc-900 transition-all cursor-pointer">
                             </div>
-                            <span class="text-sm font-bold text-slate-600 dark:text-slate-300 group-hover:text-[#388782] transition-colors leading-relaxed">
+                            <span class="text-sm font-bold text-slate-600 dark:text-slate-300 group-hover:text-[#1D4ED8] transition-colors leading-relaxed">
                                 Saya telah memahami seluruh tata tertib dan siap menanggung konsekuensi atas pelanggaran yang dilakukan.
                             </span>
                         </label>
@@ -180,7 +180,7 @@
                             <div class="space-y-2">
                                 <label class="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-4">Otentikasi Ujian</label>
                                 <input type="text" name="token" required x-model="token" placeholder="Ketik Token Ujian di Sini..."
-                                    class="w-full bg-white dark:bg-zinc-900 border-2 border-slate-100 dark:border-zinc-800 rounded-3xl px-8 py-5 text-lg font-black tracking-[0.3em] text-[#388782] placeholder:text-slate-300 dark:placeholder:text-zinc-700 focus:border-[#388782] focus:ring-0 outline-none transition-all text-center uppercase">
+                                    class="w-full bg-white dark:bg-zinc-900 border-2 border-slate-100 dark:border-zinc-800 rounded-3xl px-8 py-5 text-lg font-black tracking-[0.3em] text-[#1D4ED8] placeholder:text-slate-300 dark:placeholder:text-zinc-700 focus:border-[#1D4ED8] focus:ring-0 outline-none transition-all text-center uppercase">
                             </div>
                             @endif
 
@@ -189,8 +189,8 @@
                                 @if($ujian->token) <input type="hidden" name="token" x-bind:value="token"> @endif
                                 <button type="submit"
                                     :disabled="!setuju {{ $ujian->token ? '|| token.trim() === \'\'' : '' }}"
-                                    :class="!setuju {{ $ujian->token ? '|| token.trim() === \'\'' : '' }} ? 'opacity-30 cursor-not-allowed grayscale' : 'hover:scale-[1.02] active:scale-95 shadow-2xl shadow-[#388782]/30'"
-                                    class="w-full py-5 rounded-3xl text-lg font-black text-white transition-all bg-gradient-to-r from-[#388782] to-[#206D6C]">
+                                    :class="!setuju {{ $ujian->token ? '|| token.trim() === \'\'' : '' }} ? 'opacity-30 cursor-not-allowed grayscale' : 'hover:scale-[1.02] active:scale-95 shadow-2xl shadow-[#1D4ED8]/30'"
+                                    class="w-full py-5 rounded-3xl text-lg font-black text-white transition-all bg-gradient-to-r from-[#1D4ED8] to-[#16335E]">
                                     🚀 {{ $sudahSelesai ? 'Ulangi Ujian Sekarang' : 'Siap, Mulai Ujian!' }}
                                 </button>
                             </form>

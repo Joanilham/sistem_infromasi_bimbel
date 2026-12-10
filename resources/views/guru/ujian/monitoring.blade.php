@@ -3,7 +3,7 @@
 @section('content')
 <div class="space-y-6" x-data="{ autoRefresh: true }" x-init="setInterval(() => { if(autoRefresh) location.reload() }, 15000)">
     <div class="bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-slate-200 dark:border-zinc-800 p-6">
-        <a href="{{ route('guru.ujian.show', $ujian->id) }}" class="text-indigo-600 text-sm inline-flex items-center gap-1 mb-3">
+        <a href="{{ route('guru.ujian.show', $ujian->id) }}" class="text-blue-600 text-sm inline-flex items-center gap-1 mb-3">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg> Kembali
         </a>
         <div class="flex justify-between items-center">
@@ -30,7 +30,7 @@
     @endphp
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-white dark:bg-zinc-900 rounded-xl border border-slate-200 dark:border-zinc-800 p-4 text-center">
-            <div class="text-2xl font-extrabold text-indigo-600">{{ $total }}</div>
+            <div class="text-2xl font-extrabold text-blue-600">{{ $total }}</div>
             <div class="text-xs text-slate-500 mt-1">Total Peserta</div>
         </div>
         <div class="bg-white dark:bg-zinc-900 rounded-xl border border-slate-200 dark:border-zinc-800 p-4 text-center">
@@ -94,12 +94,12 @@
                             @if($p->belum_dikoreksi_count > 0)
                                 <div class="flex flex-col items-center gap-1">
                                     <span class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded">Menunggu Koreksi</span>
-                                    <a href="{{ route('guru.ujian.koreksi', ['id' => $ujian->id, 'peserta_id' => $p->id]) }}" class="text-[10px] text-white bg-indigo-600 hover:bg-indigo-700 px-3 py-1 rounded-md shadow-sm">Koreksi</a>
+                                    <a href="{{ route('guru.ujian.koreksi', ['id' => $ujian->id, 'peserta_id' => $p->id]) }}" class="text-[10px] text-white bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded-md shadow-sm">Koreksi</a>
                                 </div>
                             @else
                                 <span class="{{ $p->skor >= 70 ? 'text-emerald-600' : 'text-amber-600' }}">{{ number_format($p->skor, 1) }}</span>
                                 <div class="mt-1">
-                                    <a href="{{ route('guru.ujian.koreksi', ['id' => $ujian->id, 'peserta_id' => $p->id]) }}" class="text-[10px] text-indigo-500 hover:text-indigo-700 underline font-normal">Review</a>
+                                    <a href="{{ route('guru.ujian.koreksi', ['id' => $ujian->id, 'peserta_id' => $p->id]) }}" class="text-[10px] text-blue-500 hover:text-blue-700 underline font-normal">Review</a>
                                 </div>
                             @endif
                         @else

@@ -31,12 +31,15 @@ class EnsureCorrectRole
 
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        // Jika belum login, lempar ke login
-        if (!Auth::check()) {
+        $user = $request->user() ?? Auth::user();
+
+        // Jika belum login, kembalikan 401 untuk API/JSON atau redirect ke login untuk web
+        if (!$user) {
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json(['status' => 'error', 'message' => 'Unauthenticated.'], 401);
+            }
             return redirect()->route('login');
         }
-
-        $user = Auth::user();
 
         // Normalisasi allowed roles (case-insensitive)
         $allowedRoles = [];
@@ -49,18 +52,22 @@ class EnsureCorrectRole
             }
         }
 
-        $userRoleLower = strtolower($user->level);
+        $userRoleLower = strtolower((string) $user->level);
 
         // Jika role user tidak ada di daftar yang diizinkan
         if (!in_array($userRoleLower, $allowedRoles, true)) {
-            // Redirect ke dashboard sesuai role mereka
-            $redirectRoute = $this->roleRedirectMap[$userRoleLower] ?? 'dashboard';
-
             \Illuminate\Support\Facades\Log::info('EnsureCorrectRole Blocked:', [
                 'user_role' => $userRoleLower,
                 'allowed' => $allowedRoles,
-                'route' => $request->route()->getName(),
+                'route' => $request->route()?->getName(),
             ]);
+
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json(['status' => 'error', 'message' => 'Akses ditolak.'], 403);
+            }
+
+            // Redirect ke dashboard sesuai role mereka
+            $redirectRoute = $this->roleRedirectMap[$userRoleLower] ?? 'dashboard';
 
             return redirect()
                 ->route($redirectRoute)

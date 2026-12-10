@@ -10,7 +10,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
         :root {
-            --primary: #388782;
+            --primary: #1D4ED8;
             --primary-hover: #2d6e6a;
             --primary-light: #f0fdfa;
             --secondary: #e2e8f0;

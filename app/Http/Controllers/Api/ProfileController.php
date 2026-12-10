@@ -22,9 +22,14 @@ class ProfileController extends Controller
             'name' => 'sometimes|string|max:255',
             'email' => 'sometimes|email|unique:users,email,'.$user->id,
             'no_telp' => 'nullable|string|max:20',
-            'alamat' => 'nullable|string',
-            'password' => 'nullable|string|min:6|confirmed',
+            'alamat' => 'nullable|string|max:500',
+            'current_password' => 'required_with:password|string',
+            'password' => 'nullable|string|min:8|confirmed',
         ]);
+
+        if (! empty($validated['password']) && ! Hash::check($validated['current_password'], $user->password)) {
+            return $this->errorResponse('Password saat ini tidak sesuai.', 422);
+        }
 
         if (isset($validated['name'])) {
             $user->name = $validated['name'];
@@ -38,11 +43,19 @@ class ProfileController extends Controller
         if (isset($validated['alamat'])) {
             $user->alamat = $validated['alamat'];
         }
+        $passwordChanged = false;
         if (! empty($validated['password'])) {
             $user->password = Hash::make($validated['password']);
+            $passwordChanged = true;
         }
 
         $user->save();
+
+        // Cabut semua token perangkat lain setelah password diubah
+        if ($passwordChanged) {
+            $currentTokenId = $user->currentAccessToken()?->id;
+            $user->tokens()->when($currentTokenId, fn ($q) => $q->where('id', '!=', $currentTokenId))->delete();
+        }
 
         // Sinkronisasi dengan tabel PesertaDidik jika user adalah Siswa
         if ($user->level === 'Siswa' && $user->peserta_didik_id) {
