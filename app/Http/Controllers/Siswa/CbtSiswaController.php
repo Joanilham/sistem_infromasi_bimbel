@@ -319,7 +319,31 @@ class CbtSiswaController extends Controller
             abort(403);
         }
 
-        return $this->prosesSubmit($sesi, 'selesai');
+        $response = $this->prosesSubmit($sesi, 'selesai');
+
+        // Kirim notifikasi realtime ke guru pembuat ujian
+        $sesi->loadMissing('ujian');
+        if ($sesi->ujian && $sesi->ujian->created_by) {
+            $guruUser = \App\Models\User::find($sesi->ujian->created_by);
+            if ($guruUser) {
+                $siswaName = Auth::user()?->name ?? 'Siswa';
+                app(\App\Services\RealtimeNotificationService::class)->send(
+                    $guruUser,
+                    new \App\Notifications\SistemNotification(
+                        type: 'ujian_selesai',
+                        title: 'Ujian Selesai: ' . $sesi->ujian->judul,
+                        message: "Siswa {$siswaName} telah menyelesaikan ujian \"{$sesi->ujian->judul}\".",
+                        url: route('guru.ujian.monitoring', $sesi->ujian->id, false),
+                        category: 'ujian',
+                        icon: 'academic-cap',
+                        accent: 'violet',
+                        extra: ['ujian_id' => $sesi->ujian->id, 'sesi_id' => $sesi->id],
+                    )
+                );
+            }
+        }
+
+        return $response;
     }
 
     /**

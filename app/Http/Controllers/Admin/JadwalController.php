@@ -77,7 +77,8 @@ class JadwalController extends Controller
             $validated['periode_id']
         );
 
-        Jadwal::create($validated);
+        $jadwal = Jadwal::create($validated);
+        $this->notifyJadwalChanged($jadwal, false);
 
         $msg = 'Jadwal berhasil ditambahkan.';
         if ($konflik->isNotEmpty()) {
@@ -129,6 +130,7 @@ class JadwalController extends Controller
         );
 
         $jadwal->update($validated);
+        $this->notifyJadwalChanged($jadwal, true);
 
         $msg = 'Jadwal berhasil diperbarui.';
         if ($konflik->isNotEmpty()) {
@@ -270,6 +272,50 @@ class JadwalController extends Controller
                 && $item->jam_mulai < $jadwal->jam_selesai
                 && $item->jam_selesai > $jadwal->jam_mulai;
         })->values();
+    }
+
+    /**
+     * Kirim notifikasi realtime perubahan jadwal ke guru dan siswa rombel terkait.
+     */
+    private function notifyJadwalChanged(Jadwal $jadwal, bool $isUpdate): void
+    {
+        $jadwal->loadMissing(['guru', 'rombel', 'mataPelajaran']);
+        $rtNotif = app(\App\Services\RealtimeNotificationService::class);
+        $aksi    = $isUpdate ? 'Diperbarui' : 'Baru';
+        $mapel   = $jadwal->mataPelajaran?->nama_mapel ?? 'Kelas Bimbel';
+        $rombel  = $jadwal->rombel?->nama_kelompok ?? 'Umum';
+        $jamStr  = substr((string) $jadwal->jam_mulai, 0, 5) . ' - ' . substr((string) $jadwal->jam_selesai, 0, 5);
+        $ruang   = $jadwal->ruangan ? " di {$jadwal->ruangan}" : '';
+
+        if ($jadwal->guru) {
+            $rtNotif->send(
+                $jadwal->guru,
+                new \App\Notifications\SistemNotification(
+                    type: 'jadwal_baru',
+                    title: "Jadwal Mengajar {$aksi}: {$jadwal->hari}",
+                    message: "Jadwal {$mapel} ({$rombel}) hari {$jadwal->hari} pukul {$jamStr} WIB{$ruang}.",
+                    url: route('guru.jadwal.index', [], false),
+                    category: 'jadwal',
+                    icon: 'calendar',
+                    accent: 'indigo',
+                )
+            );
+        }
+
+        if ($jadwal->rombel_id) {
+            $rtNotif->send(
+                $rtNotif->studentsInKelompok((int) $jadwal->rombel_id),
+                new \App\Notifications\SistemNotification(
+                    type: 'jadwal_baru',
+                    title: "Jadwal Belajar {$aksi}: {$jadwal->hari}",
+                    message: "Jadwal {$mapel} hari {$jadwal->hari} pukul {$jamStr} WIB{$ruang}.",
+                    url: route('siswa.jadwal.index', [], false),
+                    category: 'jadwal',
+                    icon: 'calendar',
+                    accent: 'indigo',
+                )
+            );
+        }
     }
 }
 

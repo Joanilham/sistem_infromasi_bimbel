@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Notifikasi;
 
 use App\Http\Controllers\Controller;
+use App\Services\RealtimeNotificationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -12,6 +13,53 @@ use Illuminate\View\View;
 
 class NotifikasiLmsController extends Controller
 {
+    public function __construct(
+        protected RealtimeNotificationService $realtimeService
+    ) {}
+
+    /**
+     * Endpoint Realtime Pulse — O(1) Redis check (~1-2ms, nol query DB jika tidak ada perubahan).
+     * Mengembalikan daftar notifikasi terbaru & unread_count hanya saat versi berubah.
+     */
+    public function pulse(Request $request): JsonResponse
+    {
+        $user = Auth::user();
+        if (!$user || !Schema::hasTable('notifications')) {
+            return response()->json([
+                'changed'      => false,
+                'ver'          => 0,
+                'unread_count' => 0,
+            ]);
+        }
+
+        $clientVer  = $request->query('ver');
+        $currentVer = $this->realtimeService->getVersion((int) $user->id);
+
+        if ($clientVer !== null && is_numeric($clientVer) && $currentVer > 0 && (int) $clientVer >= $currentVer) {
+            return response()->json([
+                'changed' => false,
+                'ver'     => $currentVer,
+            ]);
+        }
+
+        $ver = $this->realtimeService->ensureVersionInitialized((int) $user->id);
+
+        $notifications = $user->notifications()
+            ->latest()
+            ->take(10)
+            ->get()
+            ->map(fn ($notif) => RealtimeNotificationService::formatDatabaseNotification($notif))
+            ->values();
+
+        return response()->json([
+            'changed'       => true,
+            'ver'           => $ver,
+            'unread_count'  => $user->unreadNotifications()->count(),
+            'notifications' => $notifications,
+            'latest_id'     => $notifications->first()['id'] ?? null,
+        ]);
+    }
+
     /**
      * Hitung notifikasi belum dibaca untuk user yang sedang login.
      */
@@ -26,6 +74,7 @@ class NotifikasiLmsController extends Controller
 
         return response()->json([
             'unread_count' => $count,
+            'ver'          => $this->realtimeService->ensureVersionInitialized((int) $user->id),
         ]);
     }
 
@@ -37,33 +86,22 @@ class NotifikasiLmsController extends Controller
         $user = Auth::user();
         if (!$user || !Schema::hasTable('notifications')) {
             return response()->json([
-                'unread_count' => 0,
+                'unread_count'  => 0,
+                'ver'           => 0,
                 'notifications' => [],
             ]);
         }
 
         $notifications = $user->notifications()
             ->latest()
-            ->take(8)
+            ->take(10)
             ->get()
-            ->map(function ($notif) {
-                $data = $notif->data ?? [];
-                return [
-                    'id'          => $notif->id,
-                    'is_read'     => $notif->read_at !== null,
-                    'type'        => $data['type'] ?? 'info',
-                    'title'       => $data['title'] ?? 'Pemberitahuan Baru',
-                    'message'     => $data['message'] ?? '',
-                    'url'         => route('notifikasi.lms.baca', $notif->id, false),
-                    'icon'        => $data['icon'] ?? 'bell',
-                    'accent'      => $data['accent'] ?? 'indigo',
-                    'due_at'      => $data['due_at'] ?? null,
-                    'time_ago'    => $notif->created_at?->diffForHumans() ?? 'Baru saja',
-                ];
-            });
+            ->map(fn ($notif) => RealtimeNotificationService::formatDatabaseNotification($notif))
+            ->values();
 
         return response()->json([
             'unread_count'  => $user->unreadNotifications()->count(),
+            'ver'           => $this->realtimeService->ensureVersionInitialized((int) $user->id),
             'notifications' => $notifications,
         ]);
     }
@@ -80,7 +118,10 @@ class NotifikasiLmsController extends Controller
 
         $notification = $user->notifications()->where('id', $id)->first();
         if ($notification) {
-            $notification->markAsRead();
+            if ($notification->read_at === null) {
+                $notification->markAsRead();
+                $this->realtimeService->touchUser((int) $user->id);
+            }
             $targetUrl = $notification->data['url'] ?? null;
 
             if ($request->wantsJson() || $request->ajax()) {
@@ -107,6 +148,7 @@ class NotifikasiLmsController extends Controller
         $user = Auth::user();
         if ($user && Schema::hasTable('notifications')) {
             $user->unreadNotifications->markAsRead();
+            $this->realtimeService->touchUser((int) $user->id);
         }
 
         if ($request->wantsJson() || $request->ajax()) {
@@ -120,7 +162,7 @@ class NotifikasiLmsController extends Controller
     }
 
     /**
-     * Halaman pusat arsip seluruh notifikasi dengan filter dan pencarian.
+     * Halaman pusat arsip seluruh notifikasi dengan filter kategori lengkap dan pencarian.
      */
     public function index(Request $request): View
     {
@@ -129,36 +171,58 @@ class NotifikasiLmsController extends Controller
         $filter = $request->input('filter', 'all');
         $search = trim((string) $request->input('search', ''));
 
+        $categoryTypes = [
+            'akademik'    => ['materi_baru', 'tugas_baru', 'tugas_dikumpulkan', 'tugas_dinilai'],
+            'pembayaran'  => ['pembayaran_baru', 'pembayaran_dicatat', 'pembayaran_diverifikasi', 'pembayaran_ditolak', 'tagihan_jatuh_tempo'],
+            'absensi'     => ['absensi_masuk', 'absensi_pulang', 'absensi_manual', 'absensi_alpha'],
+            'ujian'       => ['ujian_baru', 'ujian_selesai', 'ujian_dinilai'],
+            'pengumuman'  => ['pengumuman_baru'],
+            'jadwal'      => ['jadwal_baru'],
+            'pendaftaran' => ['pendaftaran_baru', 'pendaftaran_diverifikasi'],
+        ];
+
         $counts = [
-            'all' => 0,
-            'unread' => 0,
-            'tugas_baru' => 0,
-            'tugas_dikumpulkan' => 0,
-            'tugas_dinilai' => 0,
+            'all'         => 0,
+            'unread'      => 0,
+            'akademik'    => 0,
+            'pembayaran'  => 0,
+            'absensi'     => 0,
+            'ujian'       => 0,
+            'pengumuman'  => 0,
+            'jadwal'      => 0,
+            'pendaftaran' => 0,
         ];
 
         if ($user && Schema::hasTable('notifications')) {
             $baseQuery = $user->notifications();
 
-            // Hitung badge counter setiap kategori
             $counts['all'] = (clone $baseQuery)->count();
             $counts['unread'] = (clone $baseQuery)->whereNull('read_at')->count();
-            $counts['tugas_baru'] = (clone $baseQuery)->where('data->type', 'tugas_baru')->count();
-            $counts['tugas_dikumpulkan'] = (clone $baseQuery)->where('data->type', 'tugas_dikumpulkan')->count();
-            $counts['tugas_dinilai'] = (clone $baseQuery)->where('data->type', 'tugas_dinilai')->count();
+
+            foreach ($categoryTypes as $cat => $types) {
+                $counts[$cat] = (clone $baseQuery)
+                    ->where(function ($q) use ($cat, $types) {
+                        $q->where('data->category', $cat)
+                          ->orWhereIn('data->type', $types);
+                    })
+                    ->count();
+            }
 
             $query = (clone $baseQuery)->latest();
 
-            // Filter status / kategori
-            match ($filter) {
-                'unread' => $query->whereNull('read_at'),
-                'tugas_baru' => $query->where('data->type', 'tugas_baru'),
-                'tugas_dikumpulkan' => $query->where('data->type', 'tugas_dikumpulkan'),
-                'tugas_dinilai' => $query->where('data->type', 'tugas_dinilai'),
-                default => null,
-            };
+            if ($filter === 'unread') {
+                $query->whereNull('read_at');
+            } elseif (isset($categoryTypes[$filter])) {
+                $types = $categoryTypes[$filter];
+                $query->where(function ($q) use ($filter, $types) {
+                    $q->where('data->category', $filter)
+                      ->orWhereIn('data->type', $types);
+                });
+            } elseif ($filter !== 'all') {
+                // Backward-compatible untuk filter spesifik tipe lama (tugas_baru, tugas_dikumpulkan, tugas_dinilai)
+                $query->where('data->type', $filter);
+            }
 
-            // Filter pencarian
             if ($search !== '') {
                 $query->where(function ($q) use ($search) {
                     $q->where('data->title', 'like', "%{$search}%")
@@ -167,7 +231,7 @@ class NotifikasiLmsController extends Controller
                 });
             }
 
-            $notifications = $query->paginate(12)->withQueryString();
+            $notifications = $query->paginate(15)->withQueryString();
         }
 
         $level = strtolower($user->level ?? '');

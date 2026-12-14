@@ -137,8 +137,9 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // Notifikasi LMS & Umum (Guru & Siswa)
+    // Notifikasi Realtime & Pusat Notifikasi (Admin, Guru, Siswa)
     Route::prefix('notifikasi-lms')->name('notifikasi.lms.')->group(function () {
+        Route::get('/pulse', [\App\Http\Controllers\Notifikasi\NotifikasiLmsController::class, 'pulse'])->name('pulse');
         Route::get('/unread-count', [\App\Http\Controllers\Notifikasi\NotifikasiLmsController::class, 'unreadCount'])->name('unread_count');
         Route::get('/recent', [\App\Http\Controllers\Notifikasi\NotifikasiLmsController::class, 'recent'])->name('recent');
         Route::get('/baca/{id}', [\App\Http\Controllers\Notifikasi\NotifikasiLmsController::class, 'baca'])->name('baca');

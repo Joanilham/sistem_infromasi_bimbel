@@ -149,6 +149,25 @@ class PembayaranController extends Controller
         // Kirim Notifikasi WA
         $this->kirimBuktiWa($pembayaranSiswa->pesertaDidik, $validated['nominal'], $validated['tanggal'], $noKwitansi, false);
 
+        // Kirim notifikasi realtime ke akun siswa
+        $studentUser = $pembayaranSiswa->pesertaDidik?->user;
+        if ($studentUser) {
+            $nominalRp = number_format((float) $validated['nominal'], 0, ',', '.');
+            app(\App\Services\RealtimeNotificationService::class)->send(
+                $studentUser,
+                new \App\Notifications\SistemNotification(
+                    type: 'pembayaran_dicatat',
+                    title: 'Pembayaran Berhasil Dicatat',
+                    message: "Pembayaran sebesar Rp {$nominalRp} telah dicatat oleh {$user->name} (No. Kwitansi: {$noKwitansi}).",
+                    url: route('siswa.pembayaran.index', [], false),
+                    category: 'pembayaran',
+                    icon: 'badge-check',
+                    accent: 'emerald',
+                    extra: ['transaksi_id' => $transaksi->id, 'no_kwitansi' => $noKwitansi],
+                )
+            );
+        }
+
         // Update batas_waktu otomatis jika masih ada kekurangan (cicilan)
         if ($pembayaranSiswa->kekurangan > 0 && $pembayaranSiswa->batas_waktu) {
             $newBatasWaktu = $pembayaranSiswa->batas_waktu->isPast() 
@@ -236,6 +255,25 @@ class PembayaranController extends Controller
             true
         );
 
+        // Kirim notifikasi realtime ke akun siswa
+        $studentUser = $transaksiPembayaran->pembayaranSiswa?->pesertaDidik?->user;
+        if ($studentUser) {
+            $nominalRp = number_format((float) $validated['nominal'], 0, ',', '.');
+            app(\App\Services\RealtimeNotificationService::class)->send(
+                $studentUser,
+                new \App\Notifications\SistemNotification(
+                    type: 'pembayaran_diverifikasi',
+                    title: 'Pembayaran Transfer Diverifikasi',
+                    message: "Pembayaran transfer sebesar Rp {$nominalRp} telah diverifikasi oleh {$user->name} (No. Kwitansi: {$noKwitansi}).",
+                    url: route('siswa.pembayaran.index', [], false),
+                    category: 'pembayaran',
+                    icon: 'badge-check',
+                    accent: 'emerald',
+                    extra: ['transaksi_id' => $transaksiPembayaran->id, 'no_kwitansi' => $noKwitansi],
+                )
+            );
+        }
+
         $pembayaranSiswa = $transaksiPembayaran->pembayaranSiswa;
         // Update batas_waktu otomatis jika masih ada kekurangan (cicilan)
         if ($pembayaranSiswa->kekurangan > 0 && $pembayaranSiswa->batas_waktu) {
@@ -255,6 +293,27 @@ class PembayaranController extends Controller
             'status' => 'DITOLAK',
             'alasan_penolakan' => $request->catatan_penolakan,
         ]);
+
+        // Kirim notifikasi realtime ke akun siswa
+        $studentUser = $transaksiPembayaran->pembayaranSiswa?->pesertaDidik?->user;
+        if ($studentUser) {
+            $alasan = trim((string) ($request->catatan_penolakan ?? ''));
+            $nominalRp = number_format((float) $transaksiPembayaran->nominal, 0, ',', '.');
+            $pesan = "Pengajuan pembayaran transfer Rp {$nominalRp} ditolak oleh admin." . ($alasan !== '' ? " Alasan: {$alasan}" : ' Silakan unggah ulang bukti transfer yang valid.');
+            app(\App\Services\RealtimeNotificationService::class)->send(
+                $studentUser,
+                new \App\Notifications\SistemNotification(
+                    type: 'pembayaran_ditolak',
+                    title: 'Pembayaran Transfer Ditolak',
+                    message: $pesan,
+                    url: route('siswa.pembayaran.index', [], false),
+                    category: 'pembayaran',
+                    icon: 'x-circle',
+                    accent: 'rose',
+                    extra: ['transaksi_id' => $transaksiPembayaran->id],
+                )
+            );
+        }
 
         return back()->with('success', 'Pengajuan pembayaran berhasil ditolak.');
     }

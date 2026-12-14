@@ -308,6 +308,35 @@ class UjianController extends Controller
             return back()->with('error', 'Waktu mulai dan selesai harus diisi sebelum publish.');
         }
 
+        // Kirim notifikasi realtime ke seluruh siswa yang di-assign ke ujian ini
+        $rtNotif = app(\App\Services\RealtimeNotificationService::class);
+        $targetUsers = collect();
+        foreach ($ujian->assigns()->get() as $assign) {
+            if ($assign->tipe_assign === 'kelas' && $assign->assign_id) {
+                $targetUsers = $targetUsers->merge($rtNotif->studentsInKelompok((int) $assign->assign_id));
+            } elseif ($assign->tipe_assign === 'user' && $assign->assign_id) {
+                $u = \App\Models\User::find($assign->assign_id);
+                if ($u) {
+                    $targetUsers->push($u);
+                }
+            }
+        }
+        $waktuMulaiFmt = $ujian->waktu_mulai?->translatedFormat('d M Y, H:i') . ' WIB';
+        $guruName = Auth::user()?->name ?? 'Guru';
+        $rtNotif->send(
+            $targetUsers,
+            new \App\Notifications\SistemNotification(
+                type: 'ujian_baru',
+                title: 'Ujian Baru: ' . $ujian->judul,
+                message: "Guru {$guruName} telah mempublikasikan ujian \"{$ujian->judul}\" (Mulai: {$waktuMulaiFmt}).",
+                url: route('siswa.ujian.index', [], false),
+                category: 'ujian',
+                icon: 'academic-cap',
+                accent: 'violet',
+                extra: ['ujian_id' => $ujian->id],
+            )
+        );
+
         // Cukup set waktu saja, logika aktif ditentukan dari waktu_mulai <= NOW <= waktu_selesai
         return redirect()->route('guru.ujian.show', $ujian->id)
             ->with('success', 'Ujian berhasil di-publish dan siap diakses siswa.');
@@ -428,6 +457,24 @@ class UjianController extends Controller
 
         // Kalkulasi Ulang Skor Akhir
         app(\App\Services\CbtService::class)->recalculateSkor($sesi);
+
+        // Kirim notifikasi realtime hasil koreksi esai ke siswa
+        $sesi->refresh();
+        if ($sesi->user) {
+            app(\App\Services\RealtimeNotificationService::class)->send(
+                $sesi->user,
+                new \App\Notifications\SistemNotification(
+                    type: 'ujian_dinilai',
+                    title: 'Nilai Ujian Diperbarui: ' . $ujian->judul,
+                    message: "Guru telah mengoreksi jawaban esai ujian \"{$ujian->judul}\". Nilai akhir Anda: " . number_format((float) ($sesi->skor_akhir ?? 0), 1) . ".",
+                    url: route('siswa.ujian.hasil', $sesi->id, false),
+                    category: 'ujian',
+                    icon: 'academic-cap',
+                    accent: 'emerald',
+                    extra: ['ujian_id' => $ujian->id, 'sesi_id' => $sesi->id],
+                )
+            );
+        }
 
         return redirect()->route('guru.ujian.monitoring', $ujian->id)
             ->with('success', 'Nilai essay berhasil disimpan dan skor akhir telah diperbarui.');

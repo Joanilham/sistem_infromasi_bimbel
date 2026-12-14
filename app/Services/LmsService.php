@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
+use App\Notifications\SistemNotification;
 use App\Notifications\TugasBaruNotification;
 use App\Notifications\TugasDikumpulkanNotification;
 use App\Notifications\TugasDinilaiNotification;
@@ -112,6 +113,8 @@ class LmsService
 
         if ($content->type === 'tugas') {
             $this->notifyStudentsNewAssignment($content, $group);
+        } elseif ($content->type === 'materi') {
+            $this->notifyStudentsNewMaterial($content, $group);
         }
 
         return $content;
@@ -528,6 +531,40 @@ class LmsService
     private function contextId(mixed $value, ?int $fallback): ?int
     {
         return is_numeric($value) ? (int) $value : $fallback;
+    }
+
+    private function notifyStudentsNewMaterial(LmsContent $content, KelompokBelajar $group): void
+    {
+        try {
+            if (!Schema::hasTable('notifications')) {
+                return;
+            }
+
+            $content->loadMissing('guru');
+            $guruName = $content->guru?->name ?? 'Guru Pengajar';
+            $subject  = $content->subject ?: 'Umum';
+
+            $students = $group->pesertaDidiks()
+                ->whereIn('status', ['Aktif', 'aktif'])
+                ->with('user')
+                ->get();
+
+            $users = $students->pluck('user')->filter()->unique('id');
+            if ($users->isNotEmpty()) {
+                Notification::send($users, new SistemNotification(
+                    type: 'materi_baru',
+                    title: 'Materi Baru: ' . $content->title,
+                    message: "Guru {$guruName} telah mengunggah materi baru untuk mata pelajaran {$subject}.",
+                    url: route('siswa.lms.show', $content->id, false),
+                    category: 'akademik',
+                    icon: 'book',
+                    accent: 'sky',
+                    extra: ['content_id' => $content->id, 'subject' => $subject],
+                ));
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Gagal mengirim notifikasi materi baru: ' . $e->getMessage());
+        }
     }
 
     private function notifyStudentsNewAssignment(LmsContent $content, KelompokBelajar $group): void

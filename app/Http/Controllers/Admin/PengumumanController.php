@@ -53,7 +53,41 @@ class PengumumanController extends Controller
 
         $validated['is_active'] = $request->boolean('is_active', true);
 
-        Pengumuman::create($validated);
+        $pengumuman = Pengumuman::create($validated);
+
+        // Kirim notifikasi realtime ke seluruh siswa & guru aktif jika pengumuman langsung aktif
+        if ($pengumuman->is_active) {
+            $rtNotif = app(\App\Services\RealtimeNotificationService::class);
+            $excerpt = \Illuminate\Support\Str::limit(strip_tags((string) $pengumuman->isi), 120);
+
+            $rtNotif->send(
+                $rtNotif->allActiveStudents(session('kantor_id'), session('periode_id')),
+                new \App\Notifications\SistemNotification(
+                    type: 'pengumuman_baru',
+                    title: 'Pengumuman: ' . $pengumuman->judul,
+                    message: $excerpt,
+                    url: route('siswa.dashboard', [], false),
+                    category: 'pengumuman',
+                    icon: 'megaphone',
+                    accent: 'teal',
+                    extra: ['pengumuman_id' => $pengumuman->id],
+                )
+            );
+
+            $rtNotif->send(
+                $rtNotif->allActiveTeachers(session('kantor_id')),
+                new \App\Notifications\SistemNotification(
+                    type: 'pengumuman_baru',
+                    title: 'Pengumuman: ' . $pengumuman->judul,
+                    message: $excerpt,
+                    url: route('guru.dashboard', [], false),
+                    category: 'pengumuman',
+                    icon: 'megaphone',
+                    accent: 'teal',
+                    extra: ['pengumuman_id' => $pengumuman->id],
+                )
+            );
+        }
 
         return redirect()->route('admin.pengumuman.index')->with('success', 'Berita & Informasi berhasil ditambahkan.');
     }

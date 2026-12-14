@@ -105,6 +105,23 @@ class AutoAlphaCommand extends Command
                     'keterangan'       => 'Otomatis Alpha oleh Sistem',
                 ]);
                 $jumlahDiAlpha++;
+
+                // Kirim notifikasi realtime ke akun siswa
+                if ($siswa->user) {
+                    $tglFmt = Carbon::parse($tanggalIni)->translatedFormat('d M Y');
+                    app(\App\Services\RealtimeNotificationService::class)->send(
+                        $siswa->user,
+                        new \App\Notifications\SistemNotification(
+                            type: 'absensi_alpha',
+                            title: 'Status Absensi: Alpha',
+                            message: "Anda tercatat tidak hadir (Alpha) secara otomatis oleh sistem pada tanggal {$tglFmt}.",
+                            url: route('siswa.dashboard', [], false),
+                            category: 'absensi',
+                            icon: 'qr-code',
+                            accent: 'rose',
+                        )
+                    );
+                }
             }
         }
 

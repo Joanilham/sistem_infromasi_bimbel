@@ -131,6 +131,25 @@ class AbsensiController extends Controller
             ]
         );
 
+        // Kirim notifikasi realtime ke akun siswa
+        if ($peserta->user) {
+            $tglFmt = \Carbon\Carbon::parse($request->tanggal)->translatedFormat('d M Y');
+            $statusLabel = ucfirst($request->status_masuk);
+            $isAlpha = $request->status_masuk === 'alpha';
+            app(\App\Services\RealtimeNotificationService::class)->send(
+                $peserta->user,
+                new \App\Notifications\SistemNotification(
+                    type: $isAlpha ? 'absensi_alpha' : 'absensi_manual',
+                    title: 'Absensi Diperbarui: ' . $statusLabel,
+                    message: "Status absensi Anda pada {$tglFmt} tercatat sebagai {$statusLabel}." . ($request->keterangan ? " Catatan: {$request->keterangan}" : ''),
+                    url: route('siswa.dashboard', [], false),
+                    category: 'absensi',
+                    icon: 'qr-code',
+                    accent: $isAlpha ? 'rose' : ($request->status_masuk === 'hadir' ? 'emerald' : 'amber'),
+                )
+            );
+        }
+
         return back()->with('success', 'Data absensi tanggal ' . \Carbon\Carbon::parse($request->tanggal)->format('d M Y') . ' berhasil diperbarui.');
     }
 
@@ -232,6 +251,23 @@ class AbsensiController extends Controller
             $absensi->update(['wa_masuk_sent' => true]);
         }
 
+        // Kirim notifikasi realtime absensi masuk ke akun siswa
+        if ($peserta->user) {
+            $jamMasuk = substr((string) $absensi->jam_masuk, 0, 5);
+            app(\App\Services\RealtimeNotificationService::class)->send(
+                $peserta->user,
+                new \App\Notifications\SistemNotification(
+                    type: 'absensi_masuk',
+                    title: 'Absensi Masuk Tercatat',
+                    message: "Kehadiran masuk Anda hari ini berhasil dicatat pada pukul {$jamMasuk} WIB.",
+                    url: route('siswa.dashboard', [], false),
+                    category: 'absensi',
+                    icon: 'qr-code',
+                    accent: 'emerald',
+                )
+            );
+        }
+
         return response()->json([
             'success' => true, 'sudah' => false,
             'message' => '✅ ' . $peserta->nama_lengkap . ' berhasil absen masuk.',
@@ -268,6 +304,23 @@ class AbsensiController extends Controller
         if (!$absensi->wa_pulang_sent) {
             $this->kirimWa($absensi->fresh()->load('pesertaDidik')->pesertaDidik ?? $peserta, $absensi->fresh(), 'pulang');
             $absensi->update(['wa_pulang_sent' => true]);
+        }
+
+        // Kirim notifikasi realtime absensi pulang ke akun siswa
+        if ($peserta->user) {
+            $jamPulang = substr((string) $absensi->jam_pulang, 0, 5);
+            app(\App\Services\RealtimeNotificationService::class)->send(
+                $peserta->user,
+                new \App\Notifications\SistemNotification(
+                    type: 'absensi_pulang',
+                    title: 'Absensi Pulang Tercatat',
+                    message: "Kehadiran pulang Anda hari ini berhasil dicatat pada pukul {$jamPulang} WIB.",
+                    url: route('siswa.dashboard', [], false),
+                    category: 'absensi',
+                    icon: 'qr-code',
+                    accent: 'amber',
+                )
+            );
         }
 
         return response()->json([

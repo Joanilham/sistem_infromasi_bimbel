@@ -12,10 +12,10 @@
                     Sistem Pemberitahuan
                 </span>
                 <span class="text-xs text-slate-400">&bull;</span>
-                <span class="text-xs font-semibold text-slate-500 dark:text-zinc-400">LMS & Aktivitas Belajar</span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-zinc-400">Realtime • Akademik, Pembayaran, Absensi & Sistem</span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1 tracking-tight">Pusat Notifikasi</h1>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-1">Daftar riwayat tugas baru, konfirmasi pengumpulan tugas, dan hasil penilaian.</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-1">Riwayat lengkap pemberitahuan materi, tugas, pembayaran, absensi, ujian CBT, jadwal, dan pengumuman.</p>
         </div>
 
         @if(($counts['unread'] ?? 0) > 0)
@@ -91,35 +91,26 @@
                 </span>
             </a>
 
-            {{-- Tab: Tugas Baru (Siswa & Admin) --}}
-            @if(in_array(strtolower(auth()->user()->level ?? ''), ['siswa', 'admin', 'super admin']))
-                <a href="{{ route('notifikasi.lms.index', ['filter' => 'tugas_baru', 'search' => $search], false) }}"
-                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl transition-all shrink-0 {{ ($filter ?? '') === 'tugas_baru' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 hover:bg-slate-200 dark:hover:bg-zinc-700' }}">
-                    <span>Tugas Baru</span>
-                    <span class="px-1.5 py-0.5 rounded-md text-[10px] {{ ($filter ?? '') === 'tugas_baru' ? 'bg-indigo-700/80 text-white' : 'bg-slate-200 dark:bg-zinc-700 text-slate-700 dark:text-zinc-300' }}">
-                        {{ $counts['tugas_baru'] ?? 0 }}
+            @php
+                $categoryTabs = [
+                    'akademik'    => 'Akademik & LMS',
+                    'pembayaran'  => 'Pembayaran',
+                    'absensi'     => 'Absensi',
+                    'ujian'       => 'Ujian CBT',
+                    'pengumuman'  => 'Pengumuman',
+                    'jadwal'      => 'Jadwal',
+                    'pendaftaran' => 'Pendaftaran',
+                ];
+            @endphp
+            @foreach($categoryTabs as $tabKey => $tabLabel)
+                <a href="{{ route('notifikasi.lms.index', ['filter' => $tabKey, 'search' => $search], false) }}"
+                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl transition-all shrink-0 {{ ($filter ?? '') === $tabKey ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 hover:bg-slate-200 dark:hover:bg-zinc-700' }}">
+                    <span>{{ $tabLabel }}</span>
+                    <span class="px-1.5 py-0.5 rounded-md text-[10px] {{ ($filter ?? '') === $tabKey ? 'bg-indigo-700/80 text-white' : 'bg-slate-200 dark:bg-zinc-700 text-slate-700 dark:text-zinc-300' }}">
+                        {{ $counts[$tabKey] ?? 0 }}
                     </span>
                 </a>
-
-                <a href="{{ route('notifikasi.lms.index', ['filter' => 'tugas_dinilai', 'search' => $search], false) }}"
-                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl transition-all shrink-0 {{ ($filter ?? '') === 'tugas_dinilai' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 hover:bg-slate-200 dark:hover:bg-zinc-700' }}">
-                    <span>Tugas Dinilai</span>
-                    <span class="px-1.5 py-0.5 rounded-md text-[10px] {{ ($filter ?? '') === 'tugas_dinilai' ? 'bg-indigo-700/80 text-white' : 'bg-slate-200 dark:bg-zinc-700 text-slate-700 dark:text-zinc-300' }}">
-                        {{ $counts['tugas_dinilai'] ?? 0 }}
-                    </span>
-                </a>
-            @endif
-
-            {{-- Tab: Pengumpulan Siswa (Guru & Admin) --}}
-            @if(in_array(strtolower(auth()->user()->level ?? ''), ['guru', 'admin', 'super admin']))
-                <a href="{{ route('notifikasi.lms.index', ['filter' => 'tugas_dikumpulkan', 'search' => $search], false) }}"
-                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl transition-all shrink-0 {{ ($filter ?? '') === 'tugas_dikumpulkan' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 hover:bg-slate-200 dark:hover:bg-zinc-700' }}">
-                    <span>Pengumpulan Siswa</span>
-                    <span class="px-1.5 py-0.5 rounded-md text-[10px] {{ ($filter ?? '') === 'tugas_dikumpulkan' ? 'bg-indigo-700/80 text-white' : 'bg-slate-200 dark:bg-zinc-700 text-slate-700 dark:text-zinc-300' }}">
-                        {{ $counts['tugas_dikumpulkan'] ?? 0 }}
-                    </span>
-                </a>
-            @endif
+            @endforeach
         </div>
     </div>
 
@@ -197,19 +188,33 @@
                                     <h2 class="text-sm font-bold text-slate-900 dark:text-white">{{ $data['title'] ?? 'Pemberitahuan' }}</h2>
                                     
                                     {{-- Type Badge --}}
-                                    @if($type === 'tugas_baru')
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200/50 dark:border-indigo-800/40">
-                                            Tugas Baru
-                                        </span>
-                                    @elseif($type === 'tugas_dikumpulkan')
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/40">
-                                            Pengumpulan
-                                        </span>
-                                    @elseif($type === 'tugas_dinilai')
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/40">
-                                            Hasil Nilai
-                                        </span>
-                                    @endif
+                                    @php
+                                        $badgeLabels = [
+                                            'materi_baru'              => ['Materi Baru', 'bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300 border-sky-200/50'],
+                                            'tugas_baru'               => ['Tugas Baru', 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border-indigo-200/50'],
+                                            'tugas_dikumpulkan'        => ['Pengumpulan', 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200/50'],
+                                            'tugas_dinilai'            => ['Hasil Nilai', 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200/50'],
+                                            'pembayaran_baru'          => ['Transfer Baru', 'bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300 border-amber-200/50'],
+                                            'pembayaran_dicatat'       => ['Pembayaran', 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200/50'],
+                                            'pembayaran_diverifikasi'  => ['Terverifikasi', 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200/50'],
+                                            'pembayaran_ditolak'       => ['Ditolak', 'bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300 border-rose-200/50'],
+                                            'absensi_masuk'            => ['Absen Masuk', 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200/50'],
+                                            'absensi_pulang'           => ['Absen Pulang', 'bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300 border-amber-200/50'],
+                                            'absensi_manual'           => ['Absensi', 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border-indigo-200/50'],
+                                            'absensi_alpha'            => ['Alpha', 'bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300 border-rose-200/50'],
+                                            'ujian_baru'               => ['Ujian Baru', 'bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300 border-violet-200/50'],
+                                            'ujian_selesai'            => ['Ujian Selesai', 'bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300 border-violet-200/50'],
+                                            'ujian_dinilai'            => ['Nilai Ujian', 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200/50'],
+                                            'pengumuman_baru'          => ['Pengumuman', 'bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300 border-teal-200/50'],
+                                            'jadwal_baru'              => ['Jadwal', 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border-indigo-200/50'],
+                                            'pendaftaran_baru'         => ['Pendaftaran', 'bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300 border-sky-200/50'],
+                                            'pendaftaran_diverifikasi' => ['Akun Aktif', 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200/50'],
+                                        ];
+                                        $badgeInfo = $badgeLabels[$type] ?? ['Sistem', 'bg-slate-100 text-slate-700 dark:bg-zinc-800 dark:text-zinc-300 border-slate-200/50'];
+                                    @endphp
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border {{ $badgeInfo[1] }}">
+                                        {{ $badgeInfo[0] }}
+                                    </span>
 
                                     {{-- Unread Badge --}}
                                     @if(!$isRead)

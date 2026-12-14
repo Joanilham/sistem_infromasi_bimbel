@@ -57,6 +57,12 @@ class AppServiceProvider extends ServiceProvider
         // Daftarkan listener autentikasi (login/logout audit log)
         \Illuminate\Support\Facades\Event::subscribe(\App\Listeners\LogAuthenticationEvents::class);
 
+        // Daftarkan listener notifikasi realtime (setiap notifikasi database langsung push ke Redis)
+        \Illuminate\Support\Facades\Event::listen(
+            \Illuminate\Notifications\Events\NotificationSent::class,
+            \App\Listeners\BroadcastRealtimeNotification::class
+        );
+
         // Daftarkan Observers untuk Invalidation Otomatis
         \App\Models\Akademik\PesertaDidik::observe(\App\Observers\PesertaDidikObserver::class);
         \App\Models\Akademik\PaketBimbingan::observe(\App\Observers\PaketBimbinganObserver::class);

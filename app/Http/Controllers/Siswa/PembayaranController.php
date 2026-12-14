@@ -93,7 +93,7 @@ class PembayaranController extends Controller
         // Generate temporary receipt number
         $noKwitansi = 'PENDING/' . strtoupper(uniqid());
 
-        $pembayaran->transaksi()->create([
+        $transaksi = $pembayaran->transaksi()->create([
             'nominal' => $validated['nominal'],
             'tanggal' => $validated['tanggal'],
             'bank_tujuan_id' => $validated['bank_tujuan_id'],
@@ -105,6 +105,23 @@ class PembayaranController extends Controller
             'penerima' => '-',
             'user_id' => $user->id,
         ]);
+
+        // Kirim notifikasi realtime ke Admin / Staff untuk verifikasi transfer
+        $rtNotif = app(\App\Services\RealtimeNotificationService::class);
+        $nominalRp = number_format((float) $validated['nominal'], 0, ',', '.');
+        $rtNotif->send(
+            $rtNotif->adminUsers($pesertaDidik->kantor_id),
+            new \App\Notifications\SistemNotification(
+                type: 'pembayaran_baru',
+                title: 'Bukti Transfer Baru: ' . $pesertaDidik->nama_lengkap,
+                message: "Siswa {$pesertaDidik->nama_lengkap} mengirimkan konfirmasi transfer sebesar Rp {$nominalRp} yang menunggu verifikasi.",
+                url: route('keuangan.pembayaran.show', $pesertaDidik->id, false),
+                category: 'pembayaran',
+                icon: 'wallet',
+                accent: 'amber',
+                extra: ['transaksi_id' => $transaksi->id, 'nominal' => $validated['nominal']],
+            )
+        );
 
         return redirect()->route('siswa.pembayaran.index')->with('success', 'Konfirmasi pembayaran berhasil dikirim. Menunggu verifikasi dari admin.');
     }

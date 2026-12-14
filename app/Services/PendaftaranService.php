@@ -111,6 +111,22 @@ class PendaftaranService
                 'status'               => 'menunggu',
             ]);
 
+            // Kirim notifikasi realtime pendaftaran baru ke Admin / Staff
+            $rtNotif = app(\App\Services\RealtimeNotificationService::class);
+            $rtNotif->send(
+                $rtNotif->adminUsers($pendaftaran->kantor_id),
+                new \App\Notifications\SistemNotification(
+                    type: 'pendaftaran_baru',
+                    title: 'Pendaftaran Baru: ' . $pendaftaran->nama_lengkap,
+                    message: "Calon siswa {$pendaftaran->nama_lengkap} telah mendaftar dan menunggu verifikasi admin.",
+                    url: route('notifikasi.index', [], false),
+                    category: 'pendaftaran',
+                    icon: 'user-plus',
+                    accent: 'sky',
+                    extra: ['pendaftaran_id' => $pendaftaran->id],
+                )
+            );
+
             return $pendaftaran;
         });
     }
@@ -174,7 +190,7 @@ class PendaftaranService
                 'peserta_didik_id' => $peserta->id,
             ]);
         } else {
-            User::create([
+            $userSiswa = User::create([
                 'name'             => $pendaftaran->nama_lengkap,
                 'email'            => $pendaftaran->email,
                 'username'         => $pendaftaran->email,
@@ -187,6 +203,20 @@ class PendaftaranService
                 'peserta_didik_id' => $peserta->id,
             ]);
         }
+
+        // Kirim notifikasi realtime akun aktif ke siswa
+        app(\App\Services\RealtimeNotificationService::class)->send(
+            $userSiswa,
+            new \App\Notifications\SistemNotification(
+                type: 'pendaftaran_diverifikasi',
+                title: 'Pendaftaran Diverifikasi!',
+                message: "Selamat bergabung {$pendaftaran->nama_lengkap}! Akun siswa Anda kini telah aktif dan siap digunakan.",
+                url: route('siswa.dashboard', [], false),
+                category: 'pendaftaran',
+                icon: 'user-plus',
+                accent: 'emerald',
+            )
+        );
 
         // Konfirmasi pembayaran
         if ($pendaftaran->pembayaran) {
