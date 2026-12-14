@@ -3,9 +3,9 @@
      x-data="{
          activeSlideTab: 1,
          overlayOpacity: {{ ($master->hero_overlay_opacity ?? 0.5) * 100 }},
-         slide1Src: '{{ $master->hero_image ? asset('storage/' . $master->hero_image) : asset('images/hero-slide-1.png') }}',
-         slide2Src: '{{ $master->hero_image_2 ? asset('storage/' . $master->hero_image_2) : asset('images/hero-slide-2.png') }}',
-         slide3Src: '{{ $master->hero_image_3 ? asset('storage/' . $master->hero_image_3) : asset('images/hero-slide-3.png') }}',
+         slide1Src: '{{ $master->hero_image_url }}',
+         slide2Src: '{{ $master->hero_image_2_url }}',
+         slide3Src: '{{ $master->hero_image_3_url }}',
          previewSlide(e, slideNum) {
              const file = e.target.files && e.target.files[0];
              if(!file) return;
@@ -199,8 +199,8 @@
                                             <span class="w-5 h-5 rounded-md bg-teal-600 text-white font-mono text-[10px] font-bold flex items-center justify-center">1</span>
                                             <span class="text-xs font-bold text-slate-900 dark:text-white">Slide Utama</span>
                                         </div>
-                                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md {{ $master->hero_image ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-zinc-800 dark:text-slate-400' }}">
-                                            {{ $master->hero_image ? 'Kustom' : 'Default' }}
+                                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md {{ (!empty($master->hero_image) && \Illuminate\Support\Facades\Storage::disk('public')->exists($master->hero_image)) ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-zinc-800 dark:text-slate-400' }}">
+                                            {{ (!empty($master->hero_image) && \Illuminate\Support\Facades\Storage::disk('public')->exists($master->hero_image)) ? 'Kustom' : 'Default' }}
                                         </span>
                                     </div>
                                     <div class="aspect-[16/10] rounded-xl overflow-hidden bg-stone-900 border border-slate-200/80 dark:border-zinc-700 relative">
@@ -213,7 +213,7 @@
                                         <span>Ganti Foto 1</span>
                                         <input type="file" name="hero_image" class="hidden" @change="previewSlide($event, 1)">
                                     </label>
-                                    @if($master->hero_image)
+                                    @if(!empty($master->hero_image) && \Illuminate\Support\Facades\Storage::disk('public')->exists($master->hero_image))
                                         <label class="w-full py-1 text-center text-[11px] text-rose-500 hover:text-rose-600 hover:underline cursor-pointer flex items-center justify-center gap-1">
                                             <input type="checkbox" name="delete_hero_image_1" value="1" class="w-3 h-3 text-rose-600 rounded">
                                             Reset ke Foto Default
@@ -232,8 +232,8 @@
                                             <span class="w-5 h-5 rounded-md bg-teal-600 text-white font-mono text-[10px] font-bold flex items-center justify-center">2</span>
                                             <span class="text-xs font-bold text-slate-900 dark:text-white">Slide Fasilitas</span>
                                         </div>
-                                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md {{ $master->hero_image_2 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-zinc-800 dark:text-slate-400' }}">
-                                            {{ $master->hero_image_2 ? 'Kustom' : 'Default' }}
+                                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md {{ (!empty($master->hero_image_2) && \Illuminate\Support\Facades\Storage::disk('public')->exists($master->hero_image_2)) ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-zinc-800 dark:text-slate-400' }}">
+                                            {{ (!empty($master->hero_image_2) && \Illuminate\Support\Facades\Storage::disk('public')->exists($master->hero_image_2)) ? 'Kustom' : 'Default' }}
                                         </span>
                                     </div>
                                     <div class="aspect-[16/10] rounded-xl overflow-hidden bg-stone-900 border border-slate-200/80 dark:border-zinc-700 relative">
@@ -246,7 +246,7 @@
                                         <span>Ganti Foto 2</span>
                                         <input type="file" name="hero_image_2" class="hidden" @change="previewSlide($event, 2)">
                                     </label>
-                                    @if($master->hero_image_2)
+                                    @if(!empty($master->hero_image_2) && \Illuminate\Support\Facades\Storage::disk('public')->exists($master->hero_image_2))
                                         <label class="w-full py-1 text-center text-[11px] text-rose-500 hover:text-rose-600 hover:underline cursor-pointer flex items-center justify-center gap-1">
                                             <input type="checkbox" name="delete_hero_image_2" value="1" class="w-3 h-3 text-rose-600 rounded">
                                             Reset ke Foto Default
@@ -265,8 +265,8 @@
                                             <span class="w-5 h-5 rounded-md bg-teal-600 text-white font-mono text-[10px] font-bold flex items-center justify-center">3</span>
                                             <span class="text-xs font-bold text-slate-900 dark:text-white">Slide Mentor</span>
                                         </div>
-                                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md {{ $master->hero_image_3 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-zinc-800 dark:text-slate-400' }}">
-                                            {{ $master->hero_image_3 ? 'Kustom' : 'Default' }}
+                                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md {{ (!empty($master->hero_image_3) && \Illuminate\Support\Facades\Storage::disk('public')->exists($master->hero_image_3)) ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-zinc-800 dark:text-slate-400' }}">
+                                            {{ (!empty($master->hero_image_3) && \Illuminate\Support\Facades\Storage::disk('public')->exists($master->hero_image_3)) ? 'Kustom' : 'Default' }}
                                         </span>
                                     </div>
                                     <div class="aspect-[16/10] rounded-xl overflow-hidden bg-stone-900 border border-slate-200/80 dark:border-zinc-700 relative">
@@ -279,7 +279,7 @@
                                         <span>Ganti Foto 3</span>
                                         <input type="file" name="hero_image_3" class="hidden" @change="previewSlide($event, 3)">
                                     </label>
-                                    @if($master->hero_image_3)
+                                    @if(!empty($master->hero_image_3) && \Illuminate\Support\Facades\Storage::disk('public')->exists($master->hero_image_3))
                                         <label class="w-full py-1 text-center text-[11px] text-rose-500 hover:text-rose-600 hover:underline cursor-pointer flex items-center justify-center gap-1">
                                             <input type="checkbox" name="delete_hero_image_3" value="1" class="w-3 h-3 text-rose-600 rounded">
                                             Reset ke Foto Default
@@ -327,7 +327,13 @@
                                 <span class="text-xs font-bold text-teal-700 bg-teal-50 dark:bg-teal-950/60 px-2.5 py-0.5 rounded-md border border-teal-200/80 dark:border-teal-800 font-mono" x-text="overlayOpacity + '%'"></span>
                             </div>
                             <input type="range" name="hero_overlay_opacity" min="0" max="90" step="5" x-model="overlayOpacity" class="w-full h-2 bg-slate-200 dark:bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-teal-600">
-                            <p class="text-[11px] text-slate-400 mt-1.5">Tingkat transparansi lapisan gelap di atas foto slide agar teks terbaca jelas.</p>
+                            <p class="text-[11px] text-slate-400 mt-1.5">Mengatur ketebalan lapisan hitam transparan di atas foto slide agar teks/elemen lebih mudah dibaca. <strong>0%</strong> = foto tampil asli (tanpa gelap), makin besar persennya makin gelap (maks. 90%).</p>
+                            <div class="mt-2 px-3 py-2 rounded-lg bg-teal-50/60 dark:bg-teal-950/40 border border-teal-200/80 dark:border-teal-800 flex items-start gap-2">
+                                <svg class="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <p class="text-[11px] text-teal-700 dark:text-teal-300 leading-relaxed">
+                                    <strong>Catatan:</strong> Perubahan slider ini langsung terlihat pada pratinjau di atas, namun di halaman landing page publik hanya diterapkan pada slide yang menggunakan <strong>foto kustom</strong> (bukan foto <strong>Default</strong>). Jangan lupa klik <em>Simpan Semua Perubahan</em> setelah mengatur nilai.
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -409,11 +409,11 @@
              @keydown.escape.window="closeProdiModal()">
             
             <!-- Backdrop (Click untuk close) -->
-            <div class="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity z-50"
+            <div class="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
                  @click="closeProdiModal()"></div>
 
             <!-- Modal Container (Bottom-Sheet di Mobile, Center Popup Elegan di Desktop) -->
-            <div class="flex min-h-full items-end sm:items-center justify-center p-0 sm:p-6 text-center">
+            <div class="relative z-10 flex min-h-full items-end sm:items-center justify-center p-0 sm:p-6 text-center">
                 <div id="modal-prodi-container"
                      class="relative w-full max-w-5xl bg-white rounded-t-3xl sm:rounded-2xl text-left shadow-2xl border border-[#E2E8F0] overflow-hidden transition-all flex flex-col max-h-[92vh] sm:max-h-[88vh] sm:my-6"
                      @click.stop>
