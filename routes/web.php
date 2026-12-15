@@ -320,9 +320,11 @@ Route::middleware('auth')->group(function () {
             });
 
             // ── Rekapitulasi (Admin) ──
-            Route::get('/admin/rekapitulasi', [\App\Http\Controllers\Admin\RekapitulasiController::class, 'index'])->name('admin.rekapitulasi.index');
-                        Route::post('/admin/rekapitulasi/export-kustom', [\App\Http\Controllers\Admin\RekapitulasiController::class, 'exportKustom'])->name('admin.rekapitulasi.export-kustom');
-Route::get('/admin/rekapitulasi/export', [\App\Http\Controllers\Admin\RekapitulasiController::class, 'export'])->name('admin.rekapitulasi.export');
+            Route::middleware('check_permission:manage_rekapitulasi')->group(function () {
+                Route::get('/admin/rekapitulasi', [\App\Http\Controllers\Admin\RekapitulasiController::class, 'index'])->name('admin.rekapitulasi.index');
+                Route::post('/admin/rekapitulasi/export-kustom', [\App\Http\Controllers\Admin\RekapitulasiController::class, 'exportKustom'])->name('admin.rekapitulasi.export-kustom');
+                Route::get('/admin/rekapitulasi/export', [\App\Http\Controllers\Admin\RekapitulasiController::class, 'export'])->name('admin.rekapitulasi.export');
+            });
 
             // ── Keuangan ──────────────────────────────────────────────────
             Route::prefix('keuangan')->name('keuangan.')->group(function () {

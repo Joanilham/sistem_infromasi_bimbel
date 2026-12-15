@@ -47,15 +47,27 @@ class CheckPermission
         $routeName = $request->route() ? $request->route()->getName() : '';
 
         // Deteksi Create (Tambah)
-        if (($method === 'POST' && is_string($routeName) && str_ends_with($routeName, '.store')) || (is_string($routeName) && str_ends_with($routeName, '.create'))) {
+        if (($method === 'POST' && is_string($routeName) && (str_ends_with($routeName, '.store') || str_ends_with($routeName, '.upload'))) || (is_string($routeName) && str_ends_with($routeName, '.create'))) {
             $requiredPermission = 'create_' . $baseModule;
         }
-        // Deteksi Update (Edit)
-        elseif (in_array($method, ['PUT', 'PATCH']) || (is_string($routeName) && str_ends_with($routeName, '.edit'))) {
+        // Deteksi Update (Edit & Aksi Mutasi POST Non-.store)
+        elseif (
+            in_array($method, ['PUT', 'PATCH'])
+            || (is_string($routeName) && str_ends_with($routeName, '.edit'))
+            || ($method === 'POST' && is_string($routeName) && (
+                str_ends_with($routeName, '.verifikasi')
+                || str_ends_with($routeName, '.tolak')
+                || str_ends_with($routeName, '.restore')
+                || str_ends_with($routeName, '.toggle')
+                || str_ends_with($routeName, '.settings')
+                || str_ends_with($routeName, '.run')
+                || str_ends_with($routeName, '.duplikasi')
+            ))
+        ) {
             $requiredPermission = 'update_' . $baseModule;
-        } 
+        }
         // Deteksi Delete (Hapus)
-        elseif ($method === 'DELETE' || (is_string($routeName) && str_ends_with($routeName, '.destroy'))) {
+        elseif ($method === 'DELETE' || (is_string($routeName) && (str_ends_with($routeName, '.destroy') || str_ends_with($routeName, '.bulk_destroy')))) {
             $requiredPermission = 'delete_' . $baseModule;
         }
 

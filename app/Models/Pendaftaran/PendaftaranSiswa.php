@@ -4,7 +4,6 @@ namespace App\Models\Pendaftaran;
 use App\Models\Keuangan\PembayaranPendaftaran;
 use App\Models\MasterData\Periode;
 use App\Models\Akademik\PaketBimbingan;
-use App\Models\Pendaftaran\PendaftaranSiswa;
 use App\Models\Akademik\KelompokBelajar;
 use App\Models\MasterData\Kantor;
 

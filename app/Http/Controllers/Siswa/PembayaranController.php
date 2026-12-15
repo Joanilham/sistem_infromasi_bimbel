@@ -65,14 +65,14 @@ class PembayaranController extends Controller
             'catatan_siswa' => 'nullable|string',
         ], [
             'nominal.required' => 'Jumlah nominal pembayaran harus diisi.',
-            'nominal.integer' => 'Nominal harus berupa angka.',
-            'nominal.min' => 'Nominal pembayaran minimal Rp 1.',
+            'nominal.numeric' => 'Nominal harus berupa angka.',
+            'nominal.min' => 'Nominal pembayaran minimal Rp 10.000.',
             'tanggal.required' => 'Tanggal pembayaran harus diisi.',
             'bank_tujuan_id.required' => 'Bank tujuan harus dipilih.',
             'bukti_pembayaran.required' => 'Bukti pembayaran harus diunggah.',
             'bukti_pembayaran.image' => 'Bukti pembayaran harus berupa gambar.',
             'bukti_pembayaran.mimes' => 'Bukti pembayaran harus berformat JPEG, PNG, atau JPG.',
-            'bukti_pembayaran.max' => 'Ukuran bukti pembayaran maksimal 2 MB.',
+            'bukti_pembayaran.max' => 'Ukuran bukti pembayaran maksimal 5 MB.',
         ]);
 
         // Batasi nominal pembayaran agar tidak melebihi sisa tagihan

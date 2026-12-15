@@ -140,6 +140,10 @@ class AuthController extends Controller
      */
     private function checkSessionLimit(Request $request): ?string
     {
+        if (config('session.driver') !== 'database') {
+            return null;
+        }
+
         $userId                 = Auth::id();
         $currentSessionId       = session()->getId();
         $sessionLifetimeSeconds = config('session.lifetime') * 60;
@@ -169,10 +173,10 @@ class AuthController extends Controller
         $level = strtolower($user->level);
 
         if (in_array($level, ['super admin', 'admin'])) {
-            $kantorId  = $user->kantor_id ?: (\App\Models\MasterData\Kantor::first()->id ?? null);
+            $kantorId  = $user->kantor_id ?: (\App\Models\MasterData\Kantor::first()?->id ?? null);
             $periodeId = $user->periode_id
-                ?: (\App\Models\MasterData\Periode::where('is_active', true)->first()->id
-                    ?? (\App\Models\MasterData\Periode::first()->id ?? null));
+                ?: (\App\Models\MasterData\Periode::where('is_active', true)->first()?->id
+                    ?? (\App\Models\MasterData\Periode::first()?->id ?? null));
 
             if ($kantorId)  $request->session()->put('kantor_id', $kantorId);
             if ($periodeId) $request->session()->put('periode_id', $periodeId);
@@ -181,9 +185,9 @@ class AuthController extends Controller
         }
 
         if ($level === 'guru') {
-            $kantorId = $user->kantor_id ?: ($user->pegawai->kantor_id ?? (\App\Models\MasterData\Kantor::first()->id ?? 1));
+            $kantorId = $user->kantor_id ?: ($user->pegawai?->kantor_id ?? (\App\Models\MasterData\Kantor::first()?->id ?? 1));
             $periodeId = $user->periode_id 
-                ?: (\App\Models\MasterData\Periode::where('is_active', true)->value('id') ?? \App\Models\MasterData\Periode::first()->id ?? 1);
+                ?: (\App\Models\MasterData\Periode::where('is_active', true)->value('id') ?? \App\Models\MasterData\Periode::first()?->id ?? 1);
 
             if ($kantorId)  $request->session()->put('kantor_id', $kantorId);
             if ($periodeId) $request->session()->put('periode_id', $periodeId);
@@ -192,9 +196,9 @@ class AuthController extends Controller
         }
 
         if ($level === 'siswa') {
-            $kantorId = $user->kantor_id ?? $user->pesertaDidik?->kantor_id ?? (\App\Models\MasterData\Kantor::first()->id ?? 1);
+            $kantorId = $user->kantor_id ?? $user->pesertaDidik?->kantor_id ?? (\App\Models\MasterData\Kantor::first()?->id ?? 1);
             $periodeId = $user->periode_id ?? $user->pesertaDidik?->periode_id 
-                ?: (\App\Models\MasterData\Periode::where('is_active', true)->value('id') ?? \App\Models\MasterData\Periode::first()->id ?? 1);
+                ?: (\App\Models\MasterData\Periode::where('is_active', true)->value('id') ?? \App\Models\MasterData\Periode::first()?->id ?? 1);
 
             if ($kantorId)  $request->session()->put('kantor_id', $kantorId);
             if ($periodeId) $request->session()->put('periode_id', $periodeId);

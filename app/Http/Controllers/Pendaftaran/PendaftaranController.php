@@ -107,6 +107,7 @@ class PendaftaranController extends Controller
         
         $data            = Session::get('daftar_data');
         $paketId         = $data['paket_bimbingan_id'] ?? null;
+        $selectedPaketId = old('paket_bimbingan_id', $paketId);
         
         // Gunakan withoutGlobalScopes() juga di sini
         $paket           = $paketId ? PaketBimbingan::find($paketId) : null;
@@ -116,7 +117,7 @@ class PendaftaranController extends Controller
         $dpPersenMinimal = $master?->dp_persen_minimal ?? 10;
         $banks           = \App\Models\MasterData\Bank::where('is_active', true)->get();
         
-        return view('pendaftaran.step3', compact('paket', 'pakets', 'dpPersenMinimal', 'banks'));
+        return view('pendaftaran.step3', compact('paket', 'pakets', 'selectedPaketId', 'dpPersenMinimal', 'banks'));
     }
 
     public function step3Store(PendaftaranStep3Request $request)

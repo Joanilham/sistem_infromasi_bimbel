@@ -278,12 +278,6 @@
                 }
             });
 
-            // Scroll to top of main content area on navigation
-            const mainScrollArea = document.getElementById('main-scroll-area');
-            if (mainScrollArea) {
-                mainScrollArea.scrollTop = 0;
-            }
-
             // Format nilai awal saat halaman dimuat
             document.querySelectorAll('input.nominal-format, input.nominal-input, input[name="nominal"], input[name="biaya_pendaftaran"]').forEach(input => {
                 if(input.type === 'number') {

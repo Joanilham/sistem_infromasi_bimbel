@@ -72,11 +72,10 @@ test('db:auto-backup handles disabled settings', function () {
 });
 
 test('db:auto-backup handles execution in testing environment gracefully', function () {
-    // Force run daily backup. It will attempt SHOW TABLES which fails in SQLite, throwing an exception
-    // The command catches the exception and returns FAILURE (exit code 1)
+    // AutoBackupCommand supports SQLite dumps natively and should complete with exit code 0
     $this->artisan('db:auto-backup', ['--type' => 'daily', '--force' => true])
-        ->expectsOutputToContain('Gagal melakukan backup otomatis')
-        ->assertExitCode(1);
+        ->expectsOutputToContain('Backup DB otomatis (daily) berhasil dibuat')
+        ->assertExitCode(0);
 });
 
 test('restore:kantor-periode restores soft deleted records', function () {

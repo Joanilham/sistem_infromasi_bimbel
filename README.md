@@ -27,7 +27,7 @@ Setiap fitur yang dibangun di sistem ini berangkat dari kendala riil yang kami t
 ### 3. Keamanan Sesi untuk Komputer Bersama (Lab Bimbel)
 * Di bimbel, komputer laboratorium atau laptop kelas sering dipakai bergantian oleh beberapa siswa. Kami menemukan celah di mana siswa yang selesai belajar sudah mengklik *Logout*, namun siswa berikutnya yang duduk di meja tersebut menekan tombol *Back* pada peramban dan masih bisa melihat sisa tampilan dasbor akun sebelumnya karena tersimpan di memori cache.
 * Untuk mengatasinya, sistem menerapkan pembersihan sesi menyeluruh (*Clear-Site-Data*), larangan penyimpanan cache (*no-cache, no-store*), serta perangkap riwayat peramban (*back-history trap*). Jika tombol *Back* ditekan setelah keluar, sistem langsung membatalkan akses dan mengarahkan kembali ke halaman login.
-* **Login Fleksibel:** Pengguna tidak diwajibkan mengingat email; siswa dapat masuk menggunakan NISN dan guru dapat masuk menggunakan NIP.
+* **Login Terstandar:** Pengguna masuk menggunakan alamat email terdaftar dan kata sandi dengan pembatasan percobaan login (*rate limiting*).
 
 ### 4. Manajemen Operasional Bimbel & Administrasi
 * **Pengelolaan Peserta Didik & Kelas:** Pengelompokan rombongan belajar sesuai tingkatan dan paket bimbingan.
@@ -143,10 +143,10 @@ Setelah proses *seeder* selesai, gunakan akun-akun bawaan berikut untuk mencoba 
 | Peran | Kredensial Login (Email / ID) | Kata Sandi | Skenario Pengujian |
 | :--- | :--- | :--- | :--- |
 | **Super Admin** | `superadmin@admin.com` | `password` | Mengelola data master bimbel, staf, paket bimbingan, dan pengaturan sistem. |
-| **Guru (Matematika)** | `guru.matematika@bimbel.com`<br>*(atau NIP: `198503122010011002`)* | `password123` | Mengunggah materi pelajaran, memantau siapa yang membaca modul, dan mengoreksi tugas siswa. |
-| **Guru (Biologi)** | `guru.biologi@bimbel.com`<br>*(atau NIP: `199004152015032004`)* | `password123` | Pengujian pembuatan materi pada mata pelajaran lain. |
-| **Siswa (Reguler)** | `siswa1@example.com`<br>*(atau NISN: `0081234501`)* | `password123` | Membaca modul langsung di peramban dan mengunggah tugas mandiri. |
-| **Siswa (Alternatif)** | `siswa2@example.com`<br>*(atau NISN: `0081234502`)* | `password123` | Memvalidasi persentase keterbacaan kelas di dasbor guru dengan multi-akun siswa. |
+| **Guru (Matematika)** | `guru.matematika@bimbel.com` | `password123` | Mengunggah materi pelajaran, memantau siapa yang membaca modul, dan mengoreksi tugas siswa. |
+| **Guru (Biologi)** | `guru.biologi@bimbel.com` | `password123` | Pengujian pembuatan materi pada mata pelajaran lain. |
+| **Siswa (Reguler)** | `siswa1@example.com` | `password123` | Membaca modul langsung di peramban dan mengunggah tugas mandiri. |
+| **Siswa (Alternatif)** | `siswa2@example.com` | `password123` | Memvalidasi persentase keterbacaan kelas di dasbor guru dengan multi-akun siswa. |
 
 ---
 

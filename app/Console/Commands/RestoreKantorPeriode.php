@@ -27,7 +27,10 @@ class RestoreKantorPeriode extends Command
         // ─── 2. Jika tabel masih kosong, isi ulang dari data bawaan ──────────
         if (Kantor::count() === 0) {
             $this->warn('Tidak ada kantor sama sekali. Mengisi ulang data bawaan...');
-            $this->call('db:seed', ['--class' => 'KantorSeeder']);
+            Kantor::firstOrCreate(
+                ['nama_kantor' => 'Sistem Akademik Pusat'],
+                ['alamat' => 'Cluring, Banyuwangi']
+            );
             $this->info('Data bawaan kantor berhasil diisi ulang.');
         }
 

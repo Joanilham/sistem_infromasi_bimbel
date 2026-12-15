@@ -58,7 +58,7 @@ test('security headers are added and power headers removed', function () {
     $response->assertHeader('X-Frame-Options', 'SAMEORIGIN');
     $response->assertHeader('X-XSS-Protection', '1; mode=block');
     $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-    $response->assertHeader('Permissions-Policy', 'camera=*, microphone=*, geolocation=()');
+    $response->assertHeader('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=()');
     $response->assertHeader('Content-Security-Policy-Report-Only');
     
     // Ensure standard info headers are removed
@@ -141,7 +141,7 @@ test('camera permission headers are set correctly', function () {
     $response = $this->get('/_test/camera-headers');
     
     $response->assertStatus(200);
-    $response->assertHeader('Permissions-Policy', 'camera=*, microphone=*, geolocation=()');
+    $response->assertHeader('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=()');
     $response->assertHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
     $response->assertHeader('Cross-Origin-Embedder-Policy', 'unsafe-none');
     $response->assertHeader('Feature-Policy', "camera 'self'; microphone 'self'");

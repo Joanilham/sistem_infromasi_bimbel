@@ -3,7 +3,6 @@
 namespace App\Models\System;
 use App\Models\User;
 use App\Models\Keuangan\Pemasukan;
-use App\Models\System\AuditLog;
 use App\Models\Akademik\PesertaDidik;
 use App\Models\Keuangan\PembayaranSiswa;
 use App\Models\MasterData\Bank;
