@@ -53,9 +53,9 @@
                 height: 18rem;
             }
         }
-        .blob-1 { background-color: #fed7aa; top: -5%; left: 15%; }
-        .blob-2 { background-color: #e2e8f0; top: 15%; right: 15%; animation-delay: 2s; }
-        .blob-3 { background-color: #fecdd3; bottom: -5%; left: 25%; animation-delay: 4s; }
+        .blob-1 { background-color: #bfdbfe; top: -5%; left: 15%; }
+        .blob-2 { background-color: #c7d2fe; top: 15%; right: 15%; animation-delay: 2s; }
+        .blob-3 { background-color: #bae6fd; bottom: -5%; left: 25%; animation-delay: 4s; }
         .custom-scrollbar::-webkit-scrollbar { width: 5px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
@@ -69,9 +69,9 @@
     </style>
     <link rel="stylesheet" href="{{ asset('css/loading.css') }}">
 </head>
-<body class="min-h-screen bg-slate-50 flex items-center justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 text-slate-900 antialiased selection:bg-orange-100 selection:text-orange-900 overflow-x-hidden relative">
+<body class="min-h-screen bg-slate-50 flex items-center justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden relative">
     
-    <!-- Background Animated Blobs (Warm Palette identical to login) -->
+    <!-- Background Animated Blobs (Blue Palette identical to login) -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none flex items-center justify-center z-0">
         <div class="blob-shape blob-1"></div>
         <div class="blob-shape blob-2"></div>
@@ -83,7 +83,7 @@
         <!-- Brand Header -->
         <div class="flex flex-col items-center mb-6 text-center">
             <a href="{{ url('/') }}" class="group inline-flex items-center gap-3.5 focus:outline-none transition-transform hover:scale-105 duration-200">
-                <div class="h-12 w-12 rounded-2xl overflow-hidden shadow-lg shadow-[#E14D2A]/20 shrink-0">
+                <div class="h-12 w-12 rounded-2xl overflow-hidden shadow-lg shadow-blue-600/20 shrink-0">
                     <img src="{{ $masterData ? $masterData->logo_url : asset('images/sibimbel-logo.png') . '?v=2' }}" 
                          alt="{{ $masterData->nama_lembaga ?? config('app.name', 'SIBIMBEL') }}" 
                          class="h-full w-full object-contain">
@@ -136,7 +136,7 @@
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kantor Cabang</label>
                         <div class="relative">
                             <button type="button" @click="open = !open" @click.away="open = false"
-                                class="relative w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-10 py-3.5 text-left text-sm text-slate-900 shadow-xs focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-500/20 transition-all duration-200 cursor-pointer">
+                                class="relative w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-10 py-3.5 text-left text-sm text-slate-900 shadow-xs focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/20 transition-all duration-200 cursor-pointer">
                                 <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
                                     <svg class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -161,9 +161,9 @@
                                 <div class="max-h-60 overflow-y-auto custom-scrollbar space-y-1">
                                     <div @click="selected = 'all'; selectedLabel = 'Semua Cabang (Akses Global)'; open = false"
                                          class="group flex items-center gap-3.5 px-3.5 py-3 text-sm rounded-xl cursor-pointer transition-all duration-200"
-                                         :class="selected == 'all' ? 'bg-gradient-to-r from-orange-500 to-amber-600 text-white shadow-md shadow-orange-500/20' : 'text-slate-600 hover:bg-orange-50/70 hover:text-slate-900'">
+                                         :class="selected == 'all' ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/20' : 'text-slate-600 hover:bg-blue-50/70 hover:text-slate-900'">
                                          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-100 bg-white/50 shadow-xs transition-all duration-200"
-                                              :class="selected == 'all' ? 'bg-white/20 border-white/20 text-white' : 'group-hover:border-orange-200 group-hover:bg-white text-slate-500'">
+                                              :class="selected == 'all' ? 'bg-white/20 border-white/20 text-white' : 'group-hover:border-blue-200 group-hover:bg-white text-slate-500'">
                                              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                              </svg>
@@ -182,9 +182,9 @@
                                     @foreach($kantors as $kantor)
                                         <div @click="selected = '{{ $kantor->id }}'; selectedLabel = '{{ $kantor->nama_kantor }}'; open = false"
                                              class="group flex items-center gap-3.5 px-3.5 py-3 text-sm rounded-xl cursor-pointer transition-all duration-200"
-                                             :class="selected == '{{ $kantor->id }}' ? 'bg-gradient-to-r from-orange-500 to-amber-600 text-white shadow-md shadow-orange-500/20' : 'text-slate-600 hover:bg-orange-50/70 hover:text-slate-900'">
+                                             :class="selected == '{{ $kantor->id }}' ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/20' : 'text-slate-600 hover:bg-blue-50/70 hover:text-slate-900'">
                                              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-100 bg-white/50 shadow-xs transition-all duration-200"
-                                                  :class="selected == '{{ $kantor->id }}' ? 'bg-white/20 border-white/20 text-white' : 'group-hover:border-orange-200 group-hover:bg-white text-slate-500'">
+                                                  :class="selected == '{{ $kantor->id }}' ? 'bg-white/20 border-white/20 text-white' : 'group-hover:border-blue-200 group-hover:bg-white text-slate-500'">
                                                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                                                  </svg>
@@ -224,7 +224,7 @@
                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tahun Ajaran</label>
                     <div class="relative">
                         <button type="button" @click="open = !open" @click.away="open = false"
-                            class="relative w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-10 py-3.5 text-left text-sm text-slate-900 shadow-xs focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-500/20 transition-all duration-200 cursor-pointer">
+                            class="relative w-full rounded-2xl border border-slate-200 bg-slate-50 pl-11 pr-10 py-3.5 text-left text-sm text-slate-900 shadow-xs focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-500/20 transition-all duration-200 cursor-pointer">
                             <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
                                 <svg class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -250,9 +250,9 @@
                                 @foreach($periodes as $periode)
                                     <div @click="selected = '{{ $periode->id }}'; selectedLabel = '{{ $periode->tahun_periode }} - {{ ucfirst($periode->semester ?? '') }}'; open = false"
                                          class="group flex items-center gap-3.5 px-3.5 py-3 text-sm rounded-xl cursor-pointer transition-all duration-200"
-                                         :class="selected == '{{ $periode->id }}' ? 'bg-gradient-to-r from-orange-500 to-amber-600 text-white shadow-md shadow-orange-500/20' : 'text-slate-600 hover:bg-orange-50/70 hover:text-slate-900'">
+                                         :class="selected == '{{ $periode->id }}' ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/20' : 'text-slate-600 hover:bg-blue-50/70 hover:text-slate-900'">
                                         <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-100 bg-white/50 shadow-xs transition-all duration-200"
-                                             :class="selected == '{{ $periode->id }}' ? 'bg-white/20 border-white/20 text-white' : 'group-hover:border-orange-200 group-hover:bg-white text-slate-500'">
+                                             :class="selected == '{{ $periode->id }}' ? 'bg-white/20 border-white/20 text-white' : 'group-hover:border-blue-200 group-hover:bg-white text-slate-500'">
                                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                             </svg>
@@ -275,7 +275,7 @@
 
                 <div class="space-y-2.5 mt-3">
                     <button type="submit"
-                        class="w-full py-3.5 px-4 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white text-sm font-bold rounded-2xl shadow-lg shadow-orange-500/25 hover:shadow-orange-500/35 active:scale-[0.99] transition-all duration-200 cursor-pointer flex items-center justify-center gap-2">
+                        class="w-full py-3.5 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-sm font-bold rounded-2xl shadow-lg shadow-blue-600/25 hover:shadow-blue-600/35 active:scale-[0.99] transition-all duration-200 cursor-pointer flex items-center justify-center gap-2">
                         <span>Terapkan & Lanjutkan</span>
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
                     </button>

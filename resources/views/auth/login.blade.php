@@ -62,13 +62,13 @@
                 height: 18rem;
             }
         }
-        .blob-1 { background-color: #fed7aa; top: -5%; left: 15%; }
-        .blob-2 { background-color: #e2e8f0; top: 15%; right: 15%; animation-delay: 2s; }
-        .blob-3 { background-color: #fecdd3; bottom: -5%; left: 25%; animation-delay: 4s; }
+        .blob-1 { background-color: #bfdbfe; top: -5%; left: 15%; }
+        .blob-2 { background-color: #c7d2fe; top: 15%; right: 15%; animation-delay: 2s; }
+        .blob-3 { background-color: #bae6fd; bottom: -5%; left: 25%; animation-delay: 4s; }
     </style>
     <link rel="stylesheet" href="{{ asset('css/loading.css') }}">
 </head>
-<body class="min-h-screen bg-slate-50 flex items-center justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 text-slate-900 antialiased selection:bg-orange-100 selection:text-orange-900 overflow-x-hidden relative">
+<body class="min-h-screen bg-slate-50 flex items-center justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden relative">
 
     <!-- Background Animated Blobs (Pure CSS to ensure they always show) -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none flex items-center justify-center z-0">
@@ -82,7 +82,7 @@
         <!-- Brand Header -->
         <div class="flex flex-col items-center mb-6 text-center">
             <a href="{{ url('/') }}" class="group inline-flex items-center gap-3.5 focus:outline-none transition-transform hover:scale-105 duration-200">
-                <div class="h-12 w-12 rounded-2xl overflow-hidden shadow-lg shadow-[#E14D2A]/20 shrink-0">
+                <div class="h-12 w-12 rounded-2xl overflow-hidden shadow-lg shadow-blue-600/20 shrink-0">
                     <img src="{{ $masterData ? $masterData->logo_url : asset('images/sibimbel-logo.png') . '?v=2' }}" 
                          alt="{{ $masterData->nama_lembaga ?? config('app.name', 'SIBIMBEL') }}" 
                          class="h-full w-full object-contain">
@@ -105,9 +105,9 @@
 
             @auth
             <!-- Notifikasi Sesi Aktif -->
-            <div class="mb-6 p-3.5 bg-orange-50/90 border border-orange-200/90 rounded-2xl flex items-center justify-between gap-3 text-sm">
+            <div class="mb-6 p-3.5 bg-blue-50/90 border border-blue-200/90 rounded-2xl flex items-center justify-between gap-3 text-sm">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-8 h-8 rounded-xl bg-orange-500 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
+                    <div class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
                         {{ strtoupper(substr(Auth::user()->name ?? 'U', 0, 1)) }}
                     </div>
                     <div class="truncate text-left">
@@ -115,7 +115,7 @@
                         <p class="text-xs font-bold text-slate-800 truncate">{{ Auth::user()->name }}</p>
                     </div>
                 </div>
-                <a href="{{ url('/dashboard') }}" class="px-3 py-1.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl shadow-sm transition-colors shrink-0 flex items-center gap-1.5">
+                <a href="{{ url('/dashboard') }}" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-sm transition-colors shrink-0 flex items-center gap-1.5">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                     Dashboard
                 </a>
@@ -156,7 +156,7 @@
                             </svg>
                         </div>
                         <input type="email" id="email" name="email" required autofocus autocomplete="email"
-                            class="input-animated block w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 text-sm font-medium placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all"
+                            class="input-animated block w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 text-sm font-medium placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all"
                             placeholder="nama@email.com"
                             value="{{ old('email') }}">
                     </div>
@@ -168,7 +168,7 @@
                         <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-500">
                             Kata Sandi
                         </label>
-                        <a href="{{ route('password.request') }}" class="text-xs font-bold text-orange-600 hover:text-orange-700 transition-colors">
+                        <a href="{{ route('password.request') }}" class="text-xs font-bold text-blue-600 hover:text-blue-700 transition-colors">
                             Lupa sandi?
                         </a>
                     </div>
@@ -179,7 +179,7 @@
                             </svg>
                         </div>
                         <input type="password" :type="showPassword ? 'text' : 'password'" id="password" name="password" required autocomplete="current-password"
-                            class="input-animated block w-full pl-11 pr-11 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 text-sm font-medium placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all"
+                            class="input-animated block w-full pl-11 pr-11 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 text-sm font-medium placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all"
                             placeholder="••••••••">
                         <button type="button" @click="showPassword = !showPassword"
                             class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 transition-colors focus:outline-none cursor-pointer z-10"
@@ -198,14 +198,14 @@
                 <!-- Remember Me & Submit -->
                 <div class="flex items-center justify-between pt-1">
                     <label class="flex items-center cursor-pointer">
-                        <input type="checkbox" name="remember" class="w-4 h-4 rounded border-slate-300 text-orange-600 focus:ring-orange-500/20">
+                        <input type="checkbox" name="remember" class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500/20">
                         <span class="ml-2 text-xs font-medium text-slate-600">Ingat saya</span>
                     </label>
                 </div>
 
                 <div class="space-y-2.5">
                     <button type="submit"
-                        class="w-full py-3.5 px-4 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white text-sm font-bold rounded-2xl shadow-lg shadow-orange-500/25 hover:shadow-orange-500/35 active:scale-[0.99] transition-all duration-200 cursor-pointer">
+                        class="w-full py-3.5 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-sm font-bold rounded-2xl shadow-lg shadow-blue-600/25 hover:shadow-blue-600/35 active:scale-[0.99] transition-all duration-200 cursor-pointer">
                         Masuk ke Sistem
                     </button>
 
@@ -222,7 +222,7 @@
                 <div class="mt-6 pt-5 border-t border-slate-100 text-center space-y-2">
                     <p class="text-sm text-slate-600 font-medium">
                         Belum punya akun? 
-                        <a href="{{ route('daftar.step1') }}" class="font-bold text-orange-600 hover:text-orange-700 hover:underline transition-all inline-flex items-center gap-1 ml-1">
+                        <a href="{{ route('daftar.step1') }}" class="font-bold text-blue-600 hover:text-blue-700 hover:underline transition-all inline-flex items-center gap-1 ml-1">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" /></svg>
                             Daftar Siswa Baru
                         </a>
@@ -230,8 +230,8 @@
 
                     @auth
                     <div class="pt-1">
-                        <a href="{{ url('/dashboard') }}" class="hover:text-orange-600 inline-flex items-center gap-1.5 transition-colors text-xs font-semibold text-slate-500">
-                            <svg class="h-3.5 w-3.5 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <a href="{{ url('/dashboard') }}" class="hover:text-blue-600 inline-flex items-center gap-1.5 transition-colors text-xs font-semibold text-slate-500">
+                            <svg class="h-3.5 w-3.5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                             </svg>
                             Kembali ke Dashboard
