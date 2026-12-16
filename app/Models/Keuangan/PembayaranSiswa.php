@@ -54,7 +54,7 @@ class PembayaranSiswa extends Model
      */
     public function getTotalTerbayarAttribute(): int
     {
-        return (int) $this->transaksi->where('status', 'SUKSES')->sum('nominal');
+        return (int) $this->transaksi->where('status', TransaksiPembayaran::STATUS_SUKSES)->sum('nominal');
     }
 
     /**

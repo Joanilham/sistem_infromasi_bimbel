@@ -5,6 +5,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Session\TokenMismatchException;
@@ -67,6 +68,13 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
 
+        // ── 405 Method Not Allowed pada browser GET/HEAD → 404 ─
+        $exceptions->render(function (MethodNotAllowedHttpException $e, Request $request) {
+            if (!$request->expectsJson() && $request->isMethodSafe()) {
+                return response()->view('errors.404', [], 404);
+            }
+        });
+
         // ── CSRF Token Mismatch (419) ──────────────────────────
         $exceptions->render(function (TokenMismatchException $e, Request $request) {
             if (!$request->expectsJson()) {
@@ -87,10 +95,9 @@ return Application::configure(basePath: dirname(__DIR__))
                 $code = $e->getStatusCode();
                 $viewPath = "errors.{$code}";
 
-                // Fallback ke 500 jika tidak ada view untuk kode tersebut
+                // Fallback view tanpa mengubah status 4xx menjadi 500
                 if (!view()->exists($viewPath)) {
-                    $viewPath = 'errors.500';
-                    $code = 500;
+                    $viewPath = $code >= 500 ? 'errors.500' : 'errors.404';
                 }
 
                 return response()->view($viewPath, [], $code);

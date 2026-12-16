@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Keuangan;
 
+use App\Support\NominalParser;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PemasukanRequest extends FormRequest
@@ -23,9 +24,9 @@ class PemasukanRequest extends FormRequest
      */
     protected function prepareForValidation()
     {
-        if ($this->has('nominal') && is_string($this->nominal)) {
+        if ($this->has('nominal')) {
             $this->merge([
-                'nominal' => preg_replace('/[^0-9]/', '', $this->nominal)
+                'nominal' => NominalParser::parse($this->nominal),
             ]);
         }
     }

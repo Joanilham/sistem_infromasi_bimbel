@@ -44,7 +44,7 @@ Anda dapat menjalankan proyek ini menggunakan salah satu dari dua cara berikut:
 * **Rekomendasi Utama (Paling Praktis):**
   * **Docker** & **Docker Compose** *(atau **Podman** / Podman Desktop)*.
 * **Pilihan Lokal (Manual):**
-  * PHP >= 8.2 (ekstensi: pdo_mysql, mbstring, openssl, tokenizer, xml, ctype, json, bcmath, curl)
+  * PHP >= 8.2 (ekstensi: pdo_mysql, pdo_sqlite, mbstring, openssl, tokenizer, xml, ctype, json, bcmath, curl, sockets, gd, zip, fileinfo)
   * Composer >= 2.5
   * Node.js >= 18 & NPM
   * MySQL >= 8.0

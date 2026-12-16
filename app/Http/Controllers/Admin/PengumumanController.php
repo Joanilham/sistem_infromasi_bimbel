@@ -51,7 +51,7 @@ class PengumumanController extends Controller
             $validated['foto'] = $request->file('foto')->store('pengumuman', 'public');
         }
 
-        $validated['is_active'] = $request->boolean('is_active', true);
+        $validated['is_active'] = $request->boolean('is_active');
 
         $pengumuman = Pengumuman::create($validated);
 
@@ -119,7 +119,7 @@ class PengumumanController extends Controller
             $validated['foto'] = $request->file('foto')->store('pengumuman', 'public');
         }
 
-        $validated['is_active'] = $request->boolean('is_active', true);
+        $validated['is_active'] = $request->boolean('is_active');
 
         $pengumuman->update($validated);
 

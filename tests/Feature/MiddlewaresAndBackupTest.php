@@ -86,13 +86,29 @@ test('telegram webhook rejects invalid or missing secret token', function () {
     ])->postJson('/api/telegram/webhook', []);
     $allowedResponse->assertStatus(200);
 
-    // Fail-closed in production when webhook_secret is blank
+    // Fail-closed in production when webhook_secret is blank (isolated from platform license middleware)
     config()->set('services.telegram.webhook_secret', '');
     $originalEnv = app()['env'];
     app()['env'] = 'production';
     try {
-        $prodUnconfigured = $this->postJson('/api/telegram/webhook', []);
+        $prodUnconfigured = $this->withoutMiddleware(\App\Http\Middleware\EnsurePlatformIntegrity::class)
+            ->postJson('/api/telegram/webhook', []);
         $prodUnconfigured->assertStatus(403);
+    } finally {
+        app()['env'] = $originalEnv;
+    }
+});
+
+test('platform integrity middleware returns 423 in production without active license', function () {
+    $originalEnv = app()['env'];
+    app()['env'] = 'production';
+    try {
+        $response = $this->postJson('/api/telegram/webhook', []);
+        $response->assertStatus(423)
+            ->assertJsonFragment([
+                'status' => 'locked',
+                'error'  => 'Platform License Inactive',
+            ]);
     } finally {
         app()['env'] = $originalEnv;
     }

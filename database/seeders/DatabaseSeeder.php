@@ -73,7 +73,7 @@ class DatabaseSeeder extends Seeder
                     'no_kwitansi'         => 'KW-' . str_pad((string) ($idx + 1), 4, '0', STR_PAD_LEFT),
                     'penerima'            => 'Super Admin',
                     'user_id'             => $admin->id,
-                    'status'              => 'sukses',
+                    'status'              => \App\Models\Keuangan\TransaksiPembayaran::STATUS_SUKSES,
                 ]);
             }
         }

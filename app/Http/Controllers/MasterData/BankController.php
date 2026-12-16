@@ -49,7 +49,7 @@ class BankController extends Controller
         $bank = Bank::findOrFail($id);
 
         $validated = $request->validated();
-        $validated['is_active'] = $request->has('is_active') ? (bool) $request->is_active : true;
+        $validated['is_active'] = $request->boolean('is_active');
 
         $bank->update($validated);
 

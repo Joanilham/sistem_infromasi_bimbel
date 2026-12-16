@@ -141,7 +141,7 @@
             </div>
             @endif
 
-            <form action="{{ route('login') }}" method="POST" class="space-y-5" onsubmit="window.showLoading()">
+            <form action="{{ route('login') }}" method="POST" class="space-y-5" onsubmit="if (window.App && App.Progress) { App.Progress.start(); } const btn = this.querySelector('button[type=submit]'); if (btn) { btn.disabled = true; btn.textContent = 'Memproses...'; }">
                 @csrf
 
                 <!-- Login Input (Email) -->

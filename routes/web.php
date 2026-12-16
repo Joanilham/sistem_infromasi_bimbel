@@ -188,21 +188,21 @@ Route::middleware('auth')->group(function () {
         // ----------------------------------------------------------
         Route::middleware(['ensure_role:Super Admin,Admin'])->group(function () {
             Route::middleware('check_permission:manage_bank')->group(function () {
-                Route::resource('bank', \App\Http\Controllers\MasterData\BankController::class);
+                Route::resource('bank', \App\Http\Controllers\MasterData\BankController::class)->only(['index', 'store', 'update', 'destroy']);
             });
             
             Route::middleware('check_permission:manage_kantor')->group(function () {
-                Route::resource('kantor', \App\Http\Controllers\MasterData\KantorController::class);
+                Route::resource('kantor', \App\Http\Controllers\MasterData\KantorController::class)->only(['index', 'store', 'update', 'destroy']);
                 Route::patch('/kantor/{id}/restore', [\App\Http\Controllers\MasterData\KantorController::class, 'restore'])->name('kantor.restore');
             });
             
             Route::middleware('check_permission:manage_periode')->group(function () {
-                Route::resource('periode', \App\Http\Controllers\MasterData\PeriodeController::class);
+                Route::resource('periode', \App\Http\Controllers\MasterData\PeriodeController::class)->only(['index', 'create', 'store', 'update', 'destroy']);
                 Route::patch('/periode/{id}/restore', [\App\Http\Controllers\MasterData\PeriodeController::class, 'restore'])->name('periode.restore');
             });
             
             Route::middleware('check_permission:manage_pengguna')->group(function () {
-                Route::resource('pengguna', \App\Http\Controllers\Auth\PenggunaController::class);
+                Route::resource('pengguna', \App\Http\Controllers\Auth\PenggunaController::class)->except(['show']);
                 Route::patch('/pengguna/{id}/toggle-active', [\App\Http\Controllers\Auth\PenggunaController::class, 'toggleActive'])->name('pengguna.toggle-active');
             });
             
@@ -249,7 +249,7 @@ Route::middleware('auth')->group(function () {
 
             // Berita & Informasi (Pengumuman)
             Route::middleware('check_permission:manage_pengumuman')->group(function () {
-                Route::resource('admin/pengumuman', \App\Http\Controllers\Admin\PengumumanController::class)->names('admin.pengumuman');
+                Route::resource('admin/pengumuman', \App\Http\Controllers\Admin\PengumumanController::class)->except(['show'])->names('admin.pengumuman');
                 Route::patch('/admin/pengumuman/{pengumuman}/toggle-active', [\App\Http\Controllers\Admin\PengumumanController::class, 'toggleActive'])->name('admin.pengumuman.toggle-active');
             });
 

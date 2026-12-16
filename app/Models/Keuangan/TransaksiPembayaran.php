@@ -16,6 +16,10 @@ class TransaksiPembayaran extends Model
 {
     use SoftDeletes, Auditable;
 
+    public const STATUS_PENDING = 'PENDING';
+    public const STATUS_SUKSES  = 'SUKSES';
+    public const STATUS_BATAL   = 'BATAL';
+
     protected $table = 'transaksi_pembayaran';
 
     protected $fillable = [
