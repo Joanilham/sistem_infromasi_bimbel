@@ -60,7 +60,10 @@ class PembayaranController extends Controller
         $validated = $request->validate([
             'nominal' => 'required|numeric|min:10000',
             'tanggal' => 'required|date',
-            'bank_tujuan_id' => 'required|exists:banks,id',
+            'bank_tujuan_id' => [
+                'required',
+                \Illuminate\Validation\Rule::exists('banks', 'id')->where(fn ($q) => $q->where('is_active', true)),
+            ],
             'bukti_pembayaran' => 'required|image|mimes:jpeg,png,jpg|dimensions:min_width=1,min_height=1|max:5120',
             'catatan_siswa' => 'nullable|string',
         ], [
@@ -69,10 +72,12 @@ class PembayaranController extends Controller
             'nominal.min' => 'Nominal pembayaran minimal Rp 10.000.',
             'tanggal.required' => 'Tanggal pembayaran harus diisi.',
             'bank_tujuan_id.required' => 'Bank tujuan harus dipilih.',
+            'bank_tujuan_id.exists' => 'Rekening tujuan tidak aktif atau tidak tersedia. Silakan pilih rekening lain lalu kirim ulang.',
             'bukti_pembayaran.required' => 'Bukti pembayaran harus diunggah.',
             'bukti_pembayaran.image' => 'Bukti pembayaran harus berupa gambar.',
             'bukti_pembayaran.mimes' => 'Bukti pembayaran harus berformat JPEG, PNG, atau JPG.',
             'bukti_pembayaran.max' => 'Ukuran bukti pembayaran maksimal 5 MB.',
+            'bukti_pembayaran.dimensions' => 'Bukti pembayaran harus berupa gambar yang valid.',
         ]);
 
         // Batasi nominal pembayaran agar tidak melebihi sisa tagihan

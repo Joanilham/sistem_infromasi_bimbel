@@ -54,7 +54,8 @@
                 {{-- Status Aktif --}}
                 <div class="space-y-2">
                     <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800 cursor-pointer transition-colors w-max">
-                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', $pengumuman->is_active) ? 'checked' : '' }} class="w-5 h-5 text-indigo-600 rounded border-slate-300 dark:border-zinc-700 focus:ring-indigo-500">
+                        <input type="hidden" name="is_active" value="0">
+                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', $pengumuman->is_active ? '1' : '0') == '1' ? 'checked' : '' }} class="w-5 h-5 text-indigo-600 rounded border-slate-300 dark:border-zinc-700 focus:ring-indigo-500">
                         <div>
                             <span class="text-sm font-bold text-slate-700 dark:text-slate-300 block">Status Aktif Berita</span>
                             <span class="text-xs text-slate-500 dark:text-slate-400">Centang agar berita tampil di aplikasi mobile.</span>

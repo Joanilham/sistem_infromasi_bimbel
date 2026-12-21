@@ -4,7 +4,44 @@
         document.removeEventListener('DOMContentLoaded', window.renderDashboardCharts);
     }
 
-    window.renderChartFallback = function (container, title, labels, seriesList, valueFormatter) {
+    window.__apexChartsLocalSrc = @json(asset('vendor/apexcharts/apexcharts.min.js'));
+    window.__apexChartsLoadingPromise = null;
+
+    window.ensureApexChartsLoaded = function () {
+        if (typeof window.ApexCharts !== 'undefined') {
+            return Promise.resolve(true);
+        }
+        if (window.__apexChartsLoadingPromise) {
+            return window.__apexChartsLoadingPromise;
+        }
+
+        window.__apexChartsLoadingPromise = new Promise((resolve) => {
+            const existing = document.querySelector('script[data-apexcharts-loader="1"]');
+            if (existing) {
+                existing.addEventListener('load', () => resolve(typeof window.ApexCharts !== 'undefined'), { once: true });
+                existing.addEventListener('error', () => resolve(false), { once: true });
+                return;
+            }
+
+            const script = document.createElement('script');
+            script.src = window.__apexChartsLocalSrc;
+            script.async = true;
+            script.defer = true;
+            script.dataset.apexchartsLoader = '1';
+            script.onload = () => resolve(typeof window.ApexCharts !== 'undefined');
+            script.onerror = () => resolve(false);
+            document.head.appendChild(script);
+        }).finally(() => {
+            // Izinkan percobaan ulang berikutnya jika gagal.
+            if (typeof window.ApexCharts === 'undefined') {
+                window.__apexChartsLoadingPromise = null;
+            }
+        });
+
+        return window.__apexChartsLoadingPromise;
+    };
+
+    window.renderChartFallback = function (container, title, labels, seriesList, valueFormatter, loading) {
         if (!container) return;
 
         const formatVal = valueFormatter || ((v) => String(v));
@@ -14,14 +51,20 @@
             return `<tr class="border-t border-slate-100 dark:border-zinc-800"><td class="px-3 py-1.5 text-slate-600 dark:text-slate-300">${label}</td>${cols}</tr>`;
         }).join('');
 
+        const message = loading
+            ? `Sedang mencoba memuat ulang grafik ${title}...`
+            : `Grafik ${title} tidak dapat dimuat. Menampilkan ringkasan tabel sebagai pengganti.`;
+        const buttonLabel = loading ? 'Memuat...' : 'Coba Muat Ulang Grafik';
+        const disabled = loading ? 'disabled' : '';
+
         container.innerHTML = `
             <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-800/50 dark:bg-amber-950/30">
                 <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <p class="text-xs font-semibold text-amber-800 dark:text-amber-200">
-                        Grafik ${title} tidak dapat dimuat. Menampilkan ringkasan tabel sebagai pengganti.
+                        ${message}
                     </p>
-                    <button type="button" onclick="window.renderDashboardCharts()" class="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-700 transition-colors">
-                        Coba Muat Ulang Grafik
+                    <button type="button" ${disabled} onclick="window.retryDashboardCharts()" class="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
+                        ${buttonLabel}
                     </button>
                 </div>
                 <div class="max-h-56 overflow-auto rounded-lg border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
@@ -37,6 +80,38 @@
                 </div>
             </div>
         `;
+    };
+
+    window.retryDashboardCharts = function () {
+        const chartLabels = @json($chartLabels);
+        const pesertaSeries = [{
+            name: 'Peserta Masuk',
+            data: @json($chartPesertaMasuk)
+        }, {
+            name: 'Peserta Keluar',
+            data: @json($chartPesertaKeluar)
+        }];
+        const keuanganSeries = [{
+            name: 'Uang Masuk',
+            data: @json($chartUangMasuk)
+        }, {
+            name: 'Uang Keluar',
+            data: @json($chartUangKeluar)
+        }];
+        const containerPeserta = document.querySelector("#chart-peserta-didik");
+        const containerKeuangan = document.querySelector("#chart-keuangan");
+
+        window.renderChartFallback(containerPeserta, 'Perkembangan Siswa', chartLabels, pesertaSeries, (v) => `${v} Siswa`, true);
+        window.renderChartFallback(containerKeuangan, 'Arus Kas Bimbel', chartLabels, keuanganSeries, (v) => 'Rp ' + new Intl.NumberFormat('id-ID').format(v), true);
+
+        window.ensureApexChartsLoaded().then((ok) => {
+            if (ok && typeof window.ApexCharts !== 'undefined') {
+                window.renderDashboardCharts();
+            } else {
+                window.renderChartFallback(containerPeserta, 'Perkembangan Siswa', chartLabels, pesertaSeries, (v) => `${v} Siswa`, false);
+                window.renderChartFallback(containerKeuangan, 'Arus Kas Bimbel', chartLabels, keuanganSeries, (v) => 'Rp ' + new Intl.NumberFormat('id-ID').format(v), false);
+            }
+        });
     };
 
     window.renderDashboardCharts = function () {
