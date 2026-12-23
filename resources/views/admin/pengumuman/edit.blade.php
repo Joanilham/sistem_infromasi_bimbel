@@ -41,13 +41,13 @@
 
                 {{-- Foto / Cover --}}
                 <div class="space-y-2">
-                    <label for="foto" class="text-sm font-bold text-slate-700 dark:text-slate-300">Ganti Foto Cover (Opsional)</label>
+                    <label for="foto" class="text-sm font-bold text-slate-700 dark:text-slate-300">Ganti Foto Cover (Opsional, Maks 2 MB, JPG/PNG/GIF)</label>
                     @if($pengumuman->foto)
                         <div class="mb-3 w-32 h-32 rounded-xl border border-slate-200 dark:border-zinc-800 overflow-hidden bg-slate-50 dark:bg-zinc-950">
                             <img src="{{ asset('storage/' . $pengumuman->foto) }}" alt="Foto Lama" class="w-full h-full object-cover">
                         </div>
                     @endif
-                    <input type="file" name="foto" id="foto" accept="image/*"
+                    <input type="file" name="foto" id="foto" accept="image/jpeg,image/png,image/gif,.jpg,.jpeg,.png,.gif"
                            class="w-full bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all dark:text-white file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
                 </div>
 

@@ -58,17 +58,18 @@ class PembayaranController extends Controller
         );
 
         $validated = $request->validate([
-            'nominal' => 'required|numeric|min:10000',
+            'nominal' => 'required|integer|min:10000',
             'tanggal' => 'required|date',
             'bank_tujuan_id' => [
                 'required',
                 \Illuminate\Validation\Rule::exists('banks', 'id')->where(fn ($q) => $q->where('is_active', true)),
             ],
             'bukti_pembayaran' => 'required|image|mimes:jpeg,png,jpg|dimensions:min_width=1,min_height=1|max:5120',
-            'catatan_siswa' => 'nullable|string',
+            'catatan_siswa' => 'nullable|string|max:500',
         ], [
             'nominal.required' => 'Jumlah nominal pembayaran harus diisi.',
             'nominal.numeric' => 'Nominal harus berupa angka.',
+            'nominal.integer' => 'Nominal harus berupa bilangan bulat.',
             'nominal.min' => 'Nominal pembayaran minimal Rp 10.000.',
             'tanggal.required' => 'Tanggal pembayaran harus diisi.',
             'bank_tujuan_id.required' => 'Bank tujuan harus dipilih.',
@@ -135,7 +136,7 @@ class PembayaranController extends Controller
     {
         // Pastikan transaksi milik siswa yang sedang login
         $user = Auth::user();
-        if ($transaksi->pembayaranSiswa->pesertaDidik->user->id !== $user->id) {
+        if ($transaksi->pembayaranSiswa?->pesertaDidik?->user?->id !== $user->id) {
             abort(403, 'Anda tidak berhak mengunduh nota ini.');
         }
 
