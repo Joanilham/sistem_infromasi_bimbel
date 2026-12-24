@@ -1,4 +1,4 @@
-# Sistem Informasi Bimbingan Belajar & LMS Terpadu (Platform Nivora)
+# Sistem Informasi Bimbingan Belajar & LMS Terpadu (Platform SIBIMBEL)
 
 Aplikasi ini saya kembangkan untuk menjawab kebutuhan nyata operasional di tempat bimbingan belajar (bimbel). Masalah umum yang sering terjadi di lapangan adalah pembagian materi dan penugasan yang masih mengandalkan grup WhatsApp, sehingga modul gampang tertimbun chat dan guru kesulitan memantau siapa saja siswa yang benar-benar belajar sebelum kelas tatap muka dimulai. 
 
