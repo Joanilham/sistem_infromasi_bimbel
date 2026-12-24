@@ -69,6 +69,14 @@ class PembayaranSiswa extends Model
     {
         return $this->kekurangan <= 0;
     }
+
+    /**
+     * Rumus tunggal total tagihan siswa (dipakai oleh Seeder dan Controller).
+     */
+    public static function hitungTotalTagihan(int $hargaPaket, int $biayaPendaftaran = 0, int $diskonNominal = 0): int
+    {
+        return max(0, $hargaPaket - $diskonNominal + $biayaPendaftaran);
+    }
 }
 
 

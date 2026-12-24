@@ -109,7 +109,7 @@ class PembayaranController extends Controller
             return back()->with('error', 'Nominal diskon tidak boleh melebihi total tagihan (' . number_format($biaya + $biayaDaftar, 0, ',', '.') . ').');
         }
 
-        $total = $biaya - $diskon + $biayaDaftar;
+        $total = PembayaranSiswa::hitungTotalTagihan($biaya, $biayaDaftar, $diskon);
 
         $updateData = $validated;
         $updateData['diskon_nominal'] = $diskon;
@@ -117,7 +117,7 @@ class PembayaranController extends Controller
         $updateData['dispensasi'] = $request->has('dispensasi') ? (bool) $request->dispensasi : false;
         $updateData['diskon_persen'] = 0; // force default if db requires it or clear it
 
-        $pembayaranSiswa->update(array_merge($updateData, ['total_harus_dibayar' => max(0, $total)]));
+        $pembayaranSiswa->update(array_merge($updateData, ['total_harus_dibayar' => $total]));
 
         return back()->with('success', 'Data pembayaran berhasil diperbarui.');
     }

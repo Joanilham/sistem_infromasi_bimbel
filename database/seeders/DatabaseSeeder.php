@@ -57,10 +57,12 @@ class DatabaseSeeder extends Seeder
             $siswas = \App\Models\Akademik\PesertaDidik::with('paketBimbingan')->get();
             $sampleMonths = ['2025-07-15', '2025-08-12', '2025-09-10', '2025-10-14', '2025-11-18', '2026-01-12', '2026-02-15', '2026-03-10', '2026-04-14', '2026-05-12'];
             foreach ($siswas as $idx => $s) {
-                $total = $s->paketBimbingan->nominal ?? 2500000;
+                $hargaPaket = (int) ($s->paketBimbingan->nominal ?? 2500000);
+                $biayaPendaftaran = 0;
+                $total = \App\Models\Keuangan\PembayaranSiswa::hitungTotalTagihan($hargaPaket, $biayaPendaftaran, 0);
                 $ps = \App\Models\Keuangan\PembayaranSiswa::create([
                     'peserta_didik_id'    => $s->id,
-                    'biaya_pendaftaran'   => 150000,
+                    'biaya_pendaftaran'   => $biayaPendaftaran,
                     'total_harus_dibayar' => $total,
                     'batas_waktu'         => '2026-06-30',
                 ]);
@@ -69,7 +71,7 @@ class DatabaseSeeder extends Seeder
                     'pembayaran_siswa_id' => $ps->id,
                     'nominal'             => $idx % 3 === 0 ? (int) ($total * 0.5) : $total,
                     'tanggal'             => $tgl,
-                    'tipe_pembayaran'     => $idx % 3 === 0 ? 'cicilan' : 'lunas',
+                    'tipe_pembayaran'     => $idx % 3 === 0 ? 'TRANSFER' : 'TUNAI',
                     'no_kwitansi'         => 'KW-' . str_pad((string) ($idx + 1), 4, '0', STR_PAD_LEFT),
                     'penerima'            => 'Super Admin',
                     'user_id'             => $admin->id,
