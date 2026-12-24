@@ -8,6 +8,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Keuangan\PembayaranSiswa;
 use App\Models\Akademik\PesertaDidik;
 use App\Models\Keuangan\TransaksiPembayaran;
+use App\Rules\NominalRupiah;
+use App\Support\NominalParser;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\Keuangan\PembayaranRequest;
@@ -85,36 +87,29 @@ class PembayaranController extends Controller
     // ── Update Diskon & Biaya Pendaftaran ────────────────────────
     public function update(Request $request, PembayaranSiswa $pembayaranSiswa)
     {
-        if ($request->has('diskon_nominal') && is_string($request->diskon_nominal)) {
-            $request->merge([
-                'diskon_nominal' => preg_replace('/[^0-9]/', '', $request->diskon_nominal)
-            ]);
-        }
-        if ($request->has('biaya_pendaftaran') && is_string($request->biaya_pendaftaran)) {
-            $request->merge([
-                'biaya_pendaftaran' => preg_replace('/[^0-9]/', '', $request->biaya_pendaftaran)
-            ]);
-        }
-
         $validated = $request->validate([
-            'diskon_nominal'    => 'nullable|integer|min:0',
+            'diskon_nominal'    => ['nullable', new NominalRupiah(min: 0)],
             'keterangan_diskon' => 'nullable|string|max:255',
-            'biaya_pendaftaran' => 'nullable|integer|min:0',
+            'biaya_pendaftaran' => ['nullable', new NominalRupiah(min: 0)],
             'batas_waktu'       => 'nullable|date',
             'dispensasi'        => 'nullable|boolean',
         ]);
 
-        $biaya   = $pembayaranSiswa->pesertaDidik->paketBimbingan?->nominal ?? 0;
-        
+        $biaya = (int) ($pembayaranSiswa->pesertaDidik->paketBimbingan?->nominal ?? 0);
+
         // Preserve existing values if not provided in the request
-        $diskon  = array_key_exists('diskon_nominal', $validated) ? (int)($validated['diskon_nominal'] ?? 0) : $pembayaranSiswa->diskon_nominal;
-        $biayaDaftar = array_key_exists('biaya_pendaftaran', $validated) ? (int)($validated['biaya_pendaftaran'] ?? 0) : $pembayaranSiswa->biaya_pendaftaran;
-        
-        $total   = $biaya - $diskon + $biayaDaftar;
+        $diskon = array_key_exists('diskon_nominal', $validated) && $validated['diskon_nominal'] !== null
+            ? (int) NominalParser::parse($validated['diskon_nominal'])
+            : (int) $pembayaranSiswa->diskon_nominal;
+        $biayaDaftar = array_key_exists('biaya_pendaftaran', $validated) && $validated['biaya_pendaftaran'] !== null
+            ? (int) NominalParser::parse($validated['biaya_pendaftaran'])
+            : (int) $pembayaranSiswa->biaya_pendaftaran;
 
         if ($diskon > ($biaya + $biayaDaftar)) {
             return back()->with('error', 'Nominal diskon tidak boleh melebihi total tagihan (' . number_format($biaya + $biayaDaftar, 0, ',', '.') . ').');
         }
+
+        $total = $biaya - $diskon + $biayaDaftar;
 
         $updateData = $validated;
         $updateData['diskon_nominal'] = $diskon;
