@@ -1,4 +1,4 @@
-FROM php:8.3-cli
+FROM docker.io/library/php:8.3-cli
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
@@ -16,7 +16,7 @@ COPY docker/php/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
 COPY docker/php/uploads.ini /usr/local/etc/php/conf.d/uploads.ini
 
 # Install Composer
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+COPY --from=docker.io/library/composer:latest /usr/bin/composer /usr/bin/composer
 
 # Install Node.js 20 (for Vite build)
 RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
