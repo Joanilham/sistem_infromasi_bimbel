@@ -187,85 +187,8 @@
     
     @include('components.loading-overlay')
 
+    <script src="{{ asset('js/nominal-formatter.js') }}"></script>
     <script>
-        // Global Format Rupiah (hanya untuk nominal non-negatif yang valid)
-        function formatRupiah(value) {
-            if (value === null || value === undefined) return '';
-            let raw = value.toString().trim();
-            if (!raw) return '';
-
-            // Lepas prefix "Rp" untuk pengecekan, tapi jangan ubah format yang tidak valid
-            let withoutPrefix = raw.replace(/^rp\.?\s*/i, '').trim();
-
-            // Hanya format integer non-negatif murni atau format ribuan Indonesia yang valid.
-            // Nilai seperti "-50000", "12,50", "12.50" dibiarkan apa adanya agar validasi menolaknya.
-            const isPlainInteger = /^\d+$/.test(withoutPrefix);
-            const isThousandGrouped = /^\d{1,3}(\.\d{3})+$/.test(withoutPrefix);
-            if (!isPlainInteger && !isThousandGrouped) {
-                return raw;
-            }
-
-            let number_string = withoutPrefix.replace(/\./g, '');
-            let sisa = number_string.length % 3;
-            let rupiah = number_string.substr(0, sisa);
-            let ribuan = number_string.substr(sisa).match(/\d{3}/gi);
-
-            if (ribuan) {
-                let separator = sisa ? '.' : '';
-                rupiah += separator + ribuan.join('.');
-            }
-
-            return rupiah;
-        }
-
-        function normalizeNominalForSubmit(value) {
-            if (value === null || value === undefined) return '';
-            let raw = value.toString().trim();
-            if (!raw) return raw;
-
-            let withoutPrefix = raw.replace(/^rp\.?\s*/i, '').trim();
-
-            if (/^\d+$/.test(withoutPrefix)) {
-                return withoutPrefix;
-            }
-
-            // Hapus pemisah ribuan hanya jika format ribuan Indonesia valid.
-            if (/^\d{1,3}(\.\d{3})+$/.test(withoutPrefix)) {
-                return withoutPrefix.replace(/\./g, '');
-            }
-
-            // Biarkan nilai tidak valid (minus/desimal/teks) apa adanya agar ditolak server.
-            return raw;
-        }
-
-        // Event delegation untuk format rupiah saat input
-        document.addEventListener('input', function(e) {
-            if (e.target && e.target.matches('input.nominal-format, input.nominal-input, input[name="nominal"], input[name="biaya_pendaftaran"]')) {
-                if (e.target.type === 'number') {
-                    e.target.type = 'text';
-                    e.target.setAttribute('inputmode', 'numeric');
-                }
-                const start = e.target.selectionStart;
-                const oldLength = e.target.value.length;
-                e.target.value = formatRupiah(e.target.value);
-                // Best-effort pertahankan posisi kursor saat mengetik digit biasa.
-                if (start !== null && document.activeElement === e.target) {
-                    const delta = e.target.value.length - oldLength;
-                    const nextPos = Math.max(0, start + delta);
-                    try { e.target.setSelectionRange(nextPos, nextPos); } catch (_) {}
-                }
-            }
-        });
-
-        // Normalisasi nominal sebelum form disubmit (tanpa mengubah nilai yang tidak valid)
-        document.addEventListener('submit', function(e) {
-            if (e.target && e.target.tagName === 'FORM') {
-                e.target.querySelectorAll('input.nominal-format, input.nominal-input, input[name="nominal"], input[name="biaya_pendaftaran"]').forEach(input => {
-                    input.value = normalizeNominalForSubmit(input.value);
-                });
-            }
-        });
-
         document.addEventListener('DOMContentLoaded', function() {
             const mainScrollArea = document.getElementById('main-scroll-area');
             if (mainScrollArea) {
