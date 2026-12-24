@@ -233,18 +233,39 @@ class PembayaranController extends Controller
     public function verifikasiTransaksi(VerifikasiPembayaranRequest $request, TransaksiPembayaran $transaksiPembayaran)
     {
         $validated = $request->validated();
-
         $user = Auth::user();
-        $noKwitansi = TransaksiPembayaran::generateNoKwitansi($user->username ?? substr($user->name, 0, 3));
 
-        $transaksiPembayaran->update([
-            'nominal'         => $validated['nominal'],
-            'tipe_pembayaran' => $validated['tipe_pembayaran'],
-            'status'          => 'SUKSES',
-            'no_kwitansi'     => $noKwitansi,
-            'penerima'        => $user->name,
-            'user_id'         => $user->id,
-        ]);
+        $noKwitansi = null;
+        $updated = DB::transaction(function () use ($transaksiPembayaran, $validated, $user, &$noKwitansi) {
+            $locked = TransaksiPembayaran::where('id', $transaksiPembayaran->id)
+                ->lockForUpdate()
+                ->first();
+
+            if (!$locked || $locked->status !== TransaksiPembayaran::STATUS_PENDING) {
+                return 0;
+            }
+
+            $noKwitansi = TransaksiPembayaran::generateNoKwitansi($user->username ?? substr($user->name, 0, 3));
+
+            return TransaksiPembayaran::where('id', $transaksiPembayaran->id)
+                ->where('status', TransaksiPembayaran::STATUS_PENDING)
+                ->update([
+                    'nominal'         => $validated['nominal'],
+                    'tipe_pembayaran' => $validated['tipe_pembayaran'],
+                    'status'          => TransaksiPembayaran::STATUS_SUKSES,
+                    'no_kwitansi'     => $noKwitansi,
+                    'penerima'        => $user->name,
+                    'user_id'         => $user->id,
+                ]);
+        });
+
+        if ($updated === 0) {
+            return redirect()
+                ->route('keuangan.pembayaran.show', $transaksiPembayaran->pembayaranSiswa->peserta_didik_id)
+                ->with('error', 'Transaksi ini sudah diproses sebelumnya. Silakan muat ulang halaman untuk melihat data terbaru.');
+        }
+
+        $transaksiPembayaran->refresh();
 
         // Kirim Notifikasi WA ke Orang Tua / Siswa
         $this->kirimBuktiWa(
@@ -277,8 +298,8 @@ class PembayaranController extends Controller
         $pembayaranSiswa = $transaksiPembayaran->pembayaranSiswa;
         // Update batas_waktu otomatis jika masih ada kekurangan (cicilan)
         if ($pembayaranSiswa->kekurangan > 0 && $pembayaranSiswa->batas_waktu) {
-            $newBatasWaktu = $pembayaranSiswa->batas_waktu->isPast() 
-                ? now()->addMonth() 
+            $newBatasWaktu = $pembayaranSiswa->batas_waktu->isPast()
+                ? now()->addMonth()
                 : $pembayaranSiswa->batas_waktu->copy()->addMonth();
             $pembayaranSiswa->update(['batas_waktu' => $newBatasWaktu]);
         }
@@ -289,10 +310,22 @@ class PembayaranController extends Controller
     // ── Tolak Transaksi ──────────────────────────────────────────
     public function tolakTransaksi(Request $request, TransaksiPembayaran $transaksiPembayaran)
     {
-        $transaksiPembayaran->update([
-            'status' => 'DITOLAK',
-            'alasan_penolakan' => $request->catatan_penolakan,
-        ]);
+        $updated = DB::transaction(function () use ($transaksiPembayaran, $request) {
+            return TransaksiPembayaran::where('id', $transaksiPembayaran->id)
+                ->where('status', TransaksiPembayaran::STATUS_PENDING)
+                ->update([
+                    'status'           => TransaksiPembayaran::STATUS_DITOLAK,
+                    'alasan_penolakan' => $request->catatan_penolakan,
+                ]);
+        });
+
+        if ($updated === 0) {
+            return redirect()
+                ->route('keuangan.pembayaran.show', $transaksiPembayaran->pembayaranSiswa->peserta_didik_id)
+                ->with('error', 'Transaksi ini sudah diproses sebelumnya. Silakan muat ulang halaman untuk melihat data terbaru.');
+        }
+
+        $transaksiPembayaran->refresh();
 
         // Kirim notifikasi realtime ke akun siswa
         $studentUser = $transaksiPembayaran->pembayaranSiswa?->pesertaDidik?->user;

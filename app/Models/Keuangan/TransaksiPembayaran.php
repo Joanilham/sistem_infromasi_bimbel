@@ -18,6 +18,7 @@ class TransaksiPembayaran extends Model
 
     public const STATUS_PENDING = 'PENDING';
     public const STATUS_SUKSES  = 'SUKSES';
+    public const STATUS_DITOLAK = 'DITOLAK';
     public const STATUS_BATAL   = 'BATAL';
 
     protected $table = 'transaksi_pembayaran';
