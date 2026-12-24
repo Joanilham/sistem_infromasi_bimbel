@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Siswa;
 use App\Models\Akademik\PesertaDidik;
 use App\Models\Keuangan\PembayaranSiswa;
 use App\Models\MasterData\Bank;
+use App\Rules\NominalRupiah;
+use App\Support\NominalParser;
 use App\Models\Akademik\PaketBimbingan;
 use App\Models\MasterData\Master;
 
@@ -58,7 +60,7 @@ class PembayaranController extends Controller
         );
 
         $validated = $request->validate([
-            'nominal' => 'required|integer|min:10000',
+            'nominal' => ['required', new NominalRupiah(min: 10000)],
             'tanggal' => 'required|date',
             'bank_tujuan_id' => [
                 'required',
@@ -68,9 +70,6 @@ class PembayaranController extends Controller
             'catatan_siswa' => 'nullable|string|max:500',
         ], [
             'nominal.required' => 'Jumlah nominal pembayaran harus diisi.',
-            'nominal.numeric' => 'Nominal harus berupa angka.',
-            'nominal.integer' => 'Nominal harus berupa bilangan bulat.',
-            'nominal.min' => 'Nominal pembayaran minimal Rp 10.000.',
             'tanggal.required' => 'Tanggal pembayaran harus diisi.',
             'bank_tujuan_id.required' => 'Bank tujuan harus dipilih.',
             'bank_tujuan_id.exists' => 'Rekening tujuan tidak aktif atau tidak tersedia. Silakan pilih rekening lain lalu kirim ulang.',
@@ -80,6 +79,8 @@ class PembayaranController extends Controller
             'bukti_pembayaran.max' => 'Ukuran bukti pembayaran maksimal 5 MB.',
             'bukti_pembayaran.dimensions' => 'Bukti pembayaran harus berupa gambar yang valid.',
         ]);
+
+        $validated['nominal'] = (int) NominalParser::parse($validated['nominal']);
 
         // Batasi nominal pembayaran agar tidak melebihi sisa tagihan
         $kekurangan = $pembayaran->kekurangan;

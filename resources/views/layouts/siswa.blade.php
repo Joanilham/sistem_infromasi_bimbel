@@ -240,56 +240,9 @@
                 });
             });
 
-            // Global Format Rupiah
-            function formatRupiah(value) {
-                if (!value) return '';
-                let number_string = value.toString().replace(/[^,\d]/g, '').toString(),
-                    split         = number_string.split(','),
-                    sisa          = split[0].length % 3,
-                    rupiah        = split[0].substr(0, sisa),
-                    ribuan        = split[0].substr(sisa).match(/\d{3}/gi);
-
-                if (ribuan) {
-                    let separator = sisa ? '.' : '';
-                    rupiah += separator + ribuan.join('.');
-                }
-
-                rupiah = split[1] != undefined ? rupiah + ',' + split[1] : rupiah;
-                return rupiah;
-            }
-
-            // Event delegation untuk format rupiah saat input
-            document.addEventListener('input', function(e) {
-                if (e.target && e.target.matches('input.nominal-format, input.nominal-input, input[name="nominal"], input[name="biaya_pendaftaran"]')) {
-                    if (e.target.type === 'number') {
-                        e.target.type = 'text';
-                        e.target.setAttribute('inputmode', 'numeric');
-                    }
-                    e.target.value = formatRupiah(e.target.value);
-                }
-            });
-
-            // Hapus titik sebelum form disubmit
-            document.addEventListener('submit', function(e) {
-                if (e.target && e.target.tagName === 'FORM') {
-                    e.target.querySelectorAll('input.nominal-format, input.nominal-input, input[name="nominal"], input[name="biaya_pendaftaran"]').forEach(input => {
-                        input.value = input.value.replace(/\./g, '');
-                    });
-                }
-            });
-
-            // Format nilai awal saat halaman dimuat
-            document.querySelectorAll('input.nominal-format, input.nominal-input, input[name="nominal"], input[name="biaya_pendaftaran"]').forEach(input => {
-                if(input.type === 'number') {
-                    input.type = 'text';
-                    input.setAttribute('inputmode', 'numeric');
-                }
-                if(input.value) {
-                    input.value = formatRupiah(input.value);
-                }
-            });
         });
     </script>
+    <script src="{{ asset('js/nominal-formatter.js') }}"></script>
     @include('components.loading-overlay')
     @include('components.prevent-back-history')
 </body>
