@@ -449,11 +449,8 @@
     // Initialize formatting on load if lunas is checked
     document.addEventListener('DOMContentLoaded', function() {
         const inputNominal = document.getElementById('catat-nominal');
-        if(inputNominal && inputNominal.value && inputNominal.readOnly) {
-            let val = inputNominal.value.replace(/\D/g, '');
-            if(val !== '') {
-                inputNominal.value = new Intl.NumberFormat('id-ID').format(val);
-            }
+        if (inputNominal && inputNominal.value && inputNominal.readOnly && window.SIBIMBEL_NOMINAL) {
+            inputNominal.value = window.SIBIMBEL_NOMINAL.formatRupiah(inputNominal.value);
         }
     });
 </script>
