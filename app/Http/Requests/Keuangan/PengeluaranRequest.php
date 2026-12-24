@@ -2,47 +2,33 @@
 
 namespace App\Http\Requests\Keuangan;
 
+use App\Rules\NominalRupiah;
 use App\Support\NominalParser;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PengeluaranRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
-     */
     public function authorize()
     {
         return true;
     }
 
-    /**
-     * Prepare the data for validation.
-     *
-     * @return void
-     */
-    protected function prepareForValidation()
-    {
-        if ($this->has('nominal')) {
-            $this->merge([
-                'nominal' => NominalParser::parse($this->nominal),
-            ]);
-        }
-    }
-
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array
-     */
     public function rules()
     {
         return [
             'tanggal'     => 'required|date',
             'kategori_id' => 'required|exists:kategori_pengeluaran,id',
-            'nominal'     => 'required|integer|min:1',
+            'nominal'     => ['required', new NominalRupiah(min: 1)],
             'keterangan'  => 'nullable|string|max:255',
         ];
+    }
+
+    public function validated($key = null, $default = null)
+    {
+        $data = parent::validated($key, $default);
+        if (is_array($data) && array_key_exists('nominal', $data)) {
+            $data['nominal'] = NominalParser::parse($data['nominal']);
+        }
+        return $data;
     }
 }
