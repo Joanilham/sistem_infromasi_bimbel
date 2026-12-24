@@ -25,7 +25,8 @@ class CbtUjianResource extends JsonResource
             'skor_peserta'  => $this->skor_peserta ?? null,
             'attempt_ke'    => $this->attempt_ke ?? 0,
             'mode'          => $this->mode,
-            'token'         => $this->token,
+            // Nilai token tidak boleh dikirim ke siswa; cukup beri tahu apakah diperlukan
+            'butuh_token'   => ! empty($this->token),
             'tampilkan_hasil'=> $this->tampilkan_hasil,
         ];
     }

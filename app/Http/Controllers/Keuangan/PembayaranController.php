@@ -134,12 +134,24 @@ class PembayaranController extends Controller
         $user = Auth::user();
         $noKwitansi = TransaksiPembayaran::generateNoKwitansi($user->username ?? substr($user->name, 0, 3));
 
-        $transaksi = $pembayaranSiswa->transaksi()->create(array_merge($validated, [
-            'no_kwitansi' => $noKwitansi,
-            'penerima'    => $user->name,
-            'user_id'     => $user->id,
-            'status'      => 'SUKSES', // Transaksi yang diinput admin langsung dianggap sukses
-        ]));
+        // Kunci baris tagihan agar dua input bersamaan tidak sama-sama lolos cek sisa
+        $transaksi = DB::transaction(function () use ($pembayaranSiswa, $validated, $noKwitansi, $user) {
+            $sisa = $this->sisaDapatDibayar($pembayaranSiswa->id);
+            if ($validated['nominal'] > $sisa) {
+                return $sisa;
+            }
+
+            return $pembayaranSiswa->transaksi()->create(array_merge($validated, [
+                'no_kwitansi' => $noKwitansi,
+                'penerima'    => $user->name,
+                'user_id'     => $user->id,
+                'status'      => 'SUKSES', // Transaksi yang diinput admin langsung dianggap sukses
+            ]));
+        });
+
+        if (is_int($transaksi)) {
+            return back()->withInput()->with('error', $this->pesanMelebihiSisa($transaksi));
+        }
 
         // Kirim Notifikasi WA
         $this->kirimBuktiWa($pembayaranSiswa->pesertaDidik, $validated['nominal'], $validated['tanggal'], $noKwitansi, false);
@@ -218,7 +230,21 @@ class PembayaranController extends Controller
     {
         $validated = $request->validated();
 
-        $transaksiPembayaran->update($validated);
+        $sisa = DB::transaction(function () use ($transaksiPembayaran, $validated) {
+            if ($transaksiPembayaran->status === TransaksiPembayaran::STATUS_SUKSES) {
+                $sisa = $this->sisaDapatDibayar($transaksiPembayaran->pembayaran_siswa_id, $transaksiPembayaran->id);
+                if ($validated['nominal'] > $sisa) {
+                    return $sisa;
+                }
+            }
+            $transaksiPembayaran->update($validated);
+
+            return null;
+        });
+
+        if ($sisa !== null) {
+            return back()->withInput()->with('error', $this->pesanMelebihiSisa($sisa));
+        }
 
         return redirect()->route('keuangan.pembayaran.show', $transaksiPembayaran->pembayaranSiswa->peserta_didik_id)
             ->with('success', 'Transaksi pembayaran berhasil diperbarui.');
@@ -231,12 +257,19 @@ class PembayaranController extends Controller
         $user = Auth::user();
 
         $noKwitansi = null;
-        $updated = DB::transaction(function () use ($transaksiPembayaran, $validated, $user, &$noKwitansi) {
+        $melebihiSisa = null;
+        $updated = DB::transaction(function () use ($transaksiPembayaran, $validated, $user, &$noKwitansi, &$melebihiSisa) {
             $locked = TransaksiPembayaran::where('id', $transaksiPembayaran->id)
                 ->lockForUpdate()
                 ->first();
 
             if (!$locked || $locked->status !== TransaksiPembayaran::STATUS_PENDING) {
+                return 0;
+            }
+
+            $sisa = $this->sisaDapatDibayar($locked->pembayaran_siswa_id);
+            if ($validated['nominal'] > $sisa) {
+                $melebihiSisa = $sisa;
                 return 0;
             }
 
@@ -253,6 +286,10 @@ class PembayaranController extends Controller
                     'user_id'         => $user->id,
                 ]);
         });
+
+        if ($melebihiSisa !== null) {
+            return back()->with('error', $this->pesanMelebihiSisa($melebihiSisa));
+        }
 
         if ($updated === 0) {
             return redirect()
@@ -349,6 +386,26 @@ class PembayaranController extends Controller
     // ═══════════════════════════════════════════════════════
     // PRIVATE HELPERS
     // ═══════════════════════════════════════════════════════
+
+    /**
+     * Sisa tagihan yang masih boleh dibayar. Harus dipanggil di dalam DB::transaction.
+     */
+    private function sisaDapatDibayar(int $pembayaranId, ?int $kecualiTransaksiId = null): int
+    {
+        $tagihan = PembayaranSiswa::whereKey($pembayaranId)->lockForUpdate()->firstOrFail();
+
+        $terbayar = $tagihan->transaksi()
+            ->where('status', TransaksiPembayaran::STATUS_SUKSES)
+            ->when($kecualiTransaksiId, fn ($q) => $q->whereKeyNot($kecualiTransaksiId))
+            ->sum('nominal');
+
+        return max(0, $tagihan->total_harus_dibayar - (int) $terbayar);
+    }
+
+    private function pesanMelebihiSisa(int $sisa): string
+    {
+        return 'Nominal tidak boleh melebihi sisa tagihan (Rp ' . number_format($sisa, 0, ',', '.') . ').';
+    }
 
     /**
      * Kirim notifikasi WA bukti pembayaran.

@@ -83,10 +83,11 @@ class PembayaranController extends Controller
         $validated['nominal'] = (int) NominalParser::parse($validated['nominal']);
 
         // Batasi nominal pembayaran agar tidak melebihi sisa tagihan
-        $kekurangan = $pembayaran->kekurangan;
-        if ($validated['nominal'] > $kekurangan) {
+        $menunggu = (int) $pembayaran->transaksi()->where('status', 'PENDING')->sum('nominal');
+        $sisa = max(0, $pembayaran->kekurangan - $menunggu);
+        if ($validated['nominal'] > $sisa) {
             return back()->withInput()->withErrors([
-                'nominal' => 'Nominal pembayaran tidak boleh melebihi sisa tagihan Anda (Rp ' . number_format($kekurangan, 0, ',', '.') . ').'
+                'nominal' => 'Nominal pembayaran tidak boleh melebihi sisa tagihan dikurangi pembayaran yang menunggu verifikasi (Rp ' . number_format($sisa, 0, ',', '.') . ').'
             ]);
         }
 

@@ -100,17 +100,34 @@ test('telegram webhook rejects invalid or missing secret token', function () {
 });
 
 test('platform integrity middleware returns 423 in production without active license', function () {
+    // Paksa status "tidak berlisensi" di memori, agar hasil tes tidak bergantung pada
+    // lisensi komputer yang menjalankan, tanpa menyentuh berkas lisensi atau server lisensi.
+    $class = new ReflectionClass(\App\Support\Security\PlatformIntegrity::class);
+    $verification = $class->getProperty('cachedVerification');
+    $checkedAt = $class->getProperty('lastCheckedAt');
+    $original = [$verification->getValue(), $checkedAt->getValue()];
+
+    $verification->setValue(null, [
+        'valid' => false,
+        'reason' => 'Tidak berlisensi (tes)',
+        'installation_id' => 'TEST-ID',
+        'data' => null,
+    ]);
+    $checkedAt->setValue(null, time());
+
     $originalEnv = app()['env'];
     app()['env'] = 'production';
     try {
-        $response = $this->postJson('/api/telegram/webhook', []);
-        $response->assertStatus(423)
+        $this->postJson('/api/telegram/webhook', [])
+            ->assertStatus(423)
             ->assertJsonFragment([
                 'status' => 'locked',
                 'error'  => 'Platform License Inactive',
             ]);
     } finally {
         app()['env'] = $originalEnv;
+        $verification->setValue(null, $original[0]);
+        $checkedAt->setValue(null, $original[1]);
     }
 });
 

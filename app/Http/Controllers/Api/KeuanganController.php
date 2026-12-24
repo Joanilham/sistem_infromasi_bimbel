@@ -98,10 +98,12 @@ class KeuanganController extends Controller
         }
 
         $request->validate([
-            'nominal' => 'required|numeric|min:10000',
-            'bank_id' => 'required|exists:banks,id',
+            'nominal' => ['required', new \App\Rules\NominalRupiah(min: 10000)],
+            'bank_id' => ['required', \Illuminate\Validation\Rule::exists('banks', 'id')->where('is_active', true)],
             'bukti_pembayaran' => 'required|image|mimes:jpeg,png,jpg|dimensions:min_width=1,min_height=1|max:5120',
         ]);
+
+        $nominal = (int) \App\Support\NominalParser::parse($request->input('nominal'));
 
         $kekurangan = $pembayaran->kekurangan;
         $total_pending = $pembayaran->transaksi()->where('status', 'PENDING')->sum('nominal');
@@ -111,7 +113,7 @@ class KeuanganController extends Controller
             return $this->errorResponse('Tagihan Anda sudah lunas atau semua pembayaran sedang menunggu konfirmasi.', 422);
         }
 
-        if ($request->nominal > $sisa_boleh_dibayar) {
+        if ($nominal > $sisa_boleh_dibayar) {
             return $this->errorResponse('Nominal tidak boleh melebihi sisa tagihan dikurangi pembayaran yang menunggu konfirmasi (Maks: Rp '.number_format($sisa_boleh_dibayar, 0, ',', '.').').', 422);
         }
 
@@ -125,7 +127,7 @@ class KeuanganController extends Controller
         }
 
         $transaksi = $pembayaran->transaksi()->create([
-            'nominal' => $request->nominal,
+            'nominal' => $nominal,
             'tanggal' => now(),
             'tipe_pembayaran' => 'TRANSFER',
             'bank_tujuan_id' => $request->bank_id,

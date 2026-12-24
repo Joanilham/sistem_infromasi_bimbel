@@ -33,11 +33,15 @@ class CbtPesertaJawabanResource extends JsonResource
 
                 if ($this->bankSoal->relationLoaded('opsiJawabans')) {
                     $data['opsi_jawabans'] = $this->bankSoal->opsiJawabans->map(function ($opsi) {
-                        return [
+                        $item = [
                             'id'        => $opsi->id,
                             'teks_opsi' => $opsi->teks_opsi,
-                            'is_benar'  => $opsi->is_benar, // May be hidden in frontend if testing
                         ];
+                        // Kunci hanya dikirim bila query memang memuatnya (halaman hasil)
+                        if (array_key_exists('is_benar', $opsi->getAttributes())) {
+                            $item['is_benar'] = $opsi->is_benar;
+                        }
+                        return $item;
                     });
                 }
 

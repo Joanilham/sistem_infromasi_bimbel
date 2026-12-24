@@ -107,6 +107,10 @@ class CbtApiController extends Controller
             ->first();
 
         if (! $peserta) {
+            if ($ujian->token && $request->input('token') !== $ujian->token) {
+                return $this->errorResponse('Token ujian tidak valid.', 403);
+            }
+
             try {
                 $peserta = $this->cbtService->initiateSesi($ujian, $user->id, [
                     'session_token' => Str::random(40),
@@ -121,7 +125,7 @@ class CbtApiController extends Controller
             // Tidak include pembahasan di sini — hanya saat mengerjakan
             $q->select('id', 'pertanyaan', 'tipe_soal');
         }, 'bankSoal.opsiJawabans' => function ($q) {
-            $q->select('id', 'cbt_bank_soal_id', 'teks_opsi', 'is_benar');
+            $q->select('id', 'cbt_bank_soal_id', 'teks_opsi');
         }])->where('cbt_peserta_id', $peserta->id)->orderBy('urutan')->get();
 
         return $this->successResponse([
