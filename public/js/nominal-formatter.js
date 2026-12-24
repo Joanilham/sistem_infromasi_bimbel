@@ -118,7 +118,7 @@
         return formatDigits(withoutPrefix.replace(/\./g, ''));
     }
 
-    function handleInput(input) {
+    function handleInput(input, event) {
         if (input.type === 'number') {
             input.type = 'text';
             input.setAttribute('inputmode', 'numeric');
@@ -140,7 +140,12 @@
         const lastFormatted = input.dataset.lastFormatted || '';
         const onlyDigitsAndDots = /^[\d.]+$/.test(withoutPrefix);
         const looksLikePaste = Math.abs(raw.length - lastFormatted.length) > 1;
-        const isTypingReformat = onlyDigitsAndDots && !looksLikePaste && lastFormatted.includes('.') && input.dataset.nominalInvalid !== 'true';
+        // Reformat only after a deletion or after inserting plain digits. A typed or
+        // pasted "." must never be silently removed (e.g. 50000.5 -> 500005).
+        const inputType = (event && event.inputType) || '';
+        const digitEdit = inputType.startsWith('delete')
+            || (inputType.startsWith('insert') && /^\d+$/.test(event.data || ''));
+        const isTypingReformat = onlyDigitsAndDots && !looksLikePaste && digitEdit && lastFormatted.includes('.') && input.dataset.nominalInvalid !== 'true';
         const isValidNow = VALID_PATTERN.test(withoutPrefix);
 
         if (!isValidNow && !isTypingReformat) {
@@ -207,7 +212,7 @@
 
     document.addEventListener('input', function (e) {
         if (e.target && e.target.matches(SELECTOR)) {
-            handleInput(e.target);
+            handleInput(e.target, e);
         }
     });
 
