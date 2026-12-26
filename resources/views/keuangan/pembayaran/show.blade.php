@@ -279,6 +279,7 @@
                         <input type="text" inputmode="numeric" name="biaya_pendaftaran" value="{{ old('biaya_pendaftaran', $pembayaran->biaya_pendaftaran) }}" class="w-full rounded-lg border border-slate-200 dark:border-zinc-700 dark:bg-zinc-950 text-xs px-3 py-2 nominal-format">
                     </div>
                 </div>
+                <p class="-mt-2 text-[9px] text-slate-400 font-medium">Kosongkan atau isi 0 untuk menghapus diskon atau biaya daftar.</p>
                 <div>
                     <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Keterangan Diskon</label>
                     <input type="text" name="keterangan_diskon" value="{{ old('keterangan_diskon', $pembayaran->keterangan_diskon) }}" placeholder="Ketik keterangan diskon..." class="w-full rounded-lg border border-slate-200 dark:border-zinc-700 dark:bg-zinc-950 text-xs px-3 py-2">

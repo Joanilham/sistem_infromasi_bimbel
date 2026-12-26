@@ -97,13 +97,12 @@ class PembayaranController extends Controller
 
         $biaya = (int) ($pembayaranSiswa->pesertaDidik->paketBimbingan?->nominal ?? 0);
 
-        // Preserve existing values if not provided in the request
-        $diskon = array_key_exists('diskon_nominal', $validated) && $validated['diskon_nominal'] !== null
-            ? (int) NominalParser::parse($validated['diskon_nominal'])
-            : (int) $pembayaranSiswa->diskon_nominal;
-        $biayaDaftar = array_key_exists('biaya_pendaftaran', $validated) && $validated['biaya_pendaftaran'] !== null
-            ? (int) NominalParser::parse($validated['biaya_pendaftaran'])
-            : (int) $pembayaranSiswa->biaya_pendaftaran;
+        // Field tidak dikirim = pertahankan nilai lama. Field dikirim kosong = 0 (dihapus).
+        $nominal = fn (string $field) => array_key_exists($field, $validated)
+            ? (int) NominalParser::parse($validated[$field] ?? '0')
+            : (int) $pembayaranSiswa->{$field};
+        $diskon = $nominal('diskon_nominal');
+        $biayaDaftar = $nominal('biaya_pendaftaran');
 
         if ($diskon > ($biaya + $biayaDaftar)) {
             return back()->with('error', 'Nominal diskon tidak boleh melebihi total tagihan (' . number_format($biaya + $biayaDaftar, 0, ',', '.') . ').');

@@ -28,11 +28,20 @@
             <div class="bg-amber-50 border border-amber-100 text-amber-800 dark:bg-amber-900/20 dark:border-amber-800/30 dark:text-amber-400 p-4 rounded-xl text-base font-medium flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     Anda memiliki tagihan sebesar <strong class="text-amber-900 dark:text-amber-300">Rp {{ number_format($kekurangan, 0, ',', '.') }},-</strong> yang belum terbayar. Silakan lakukan pembayaran ke bagian administrasi.
+                    @if($menunggu > 0)
+                        <span class="block mt-1 text-sm">Menunggu verifikasi: <strong>Rp {{ number_format($menunggu, 0, ',', '.') }},-</strong>. Batas pengajuan baru: <strong>Rp {{ number_format($batasPengajuan, 0, ',', '.') }},-</strong>.</span>
+                    @endif
                 </div>
+                @if($batasPengajuan > 0)
                 <button type="button" onclick="document.getElementById('modal-bayar').classList.add('aktif')" class="whitespace-nowrap inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#1D4ED8] text-white rounded-xl font-bold text-sm shadow-md hover:bg-[#16335E] hover:shadow-lg transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
                     Bayar Sekarang
                 </button>
+                @else
+                <button type="button" disabled class="whitespace-nowrap px-5 py-2.5 bg-slate-300 dark:bg-zinc-700 text-slate-600 dark:text-slate-300 rounded-xl font-bold text-sm cursor-not-allowed">
+                    Menunggu Verifikasi
+                </button>
+                @endif
             </div>
         @endif
     </div>
@@ -280,6 +289,12 @@
             Pilih rekening tujuan, isi nominal pembayaran, dan unggah foto bukti transfer Anda.
         </p>
 
+        @if($menunggu > 0)
+            <div class="mb-3 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                Menunggu verifikasi Rp {{ number_format($menunggu, 0, ',', '.') }}. Batas pengajuan baru <strong>Rp {{ number_format($batasPengajuan, 0, ',', '.') }}</strong>.
+            </div>
+        @endif
+
         {{-- Sisa Tagihan Info --}}
         <div class="mb-4 bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition duration-300">
             <span class="text-xs font-black text-amber-800 dark:text-amber-400 uppercase tracking-wider">Jumlah Harus Dibayar (Sisa)</span>
@@ -303,17 +318,17 @@
 
             <div>
                 <label for="nominal" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Nominal Pembayaran (Rp)</label>
-                <input type="text" name="nominal" id="nominal" required inputmode="numeric" value="{{ $kekurangan }}" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:border-transparent text-sm">
+                <input type="text" name="nominal" id="nominal" required inputmode="numeric" value="{{ $batasPengajuan }}" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:border-transparent text-sm">
                 
                 {{-- Dynamic Sisa Tagihan Feedback --}}
                 <div id="nominal-feedback" class="mt-2 text-xs font-semibold text-slate-550 dark:text-slate-400 flex flex-col gap-1 transition-all duration-300">
                     <div id="feedback-sisa" class="flex justify-between items-center bg-slate-50 dark:bg-zinc-800/40 p-2.5 rounded-xl border border-slate-100 dark:border-zinc-800/50">
-                        <span>Sisa kekurangan setelah pembayaran:</span>
+                        <span>{{ $menunggu > 0 ? 'Sisa yang belum diajukan setelah ini:' : 'Sisa kekurangan setelah pembayaran:' }}</span>
                         <span id="sisa-kekurangan-text" class="font-extrabold text-[#1D4ED8] dark:text-[#BAE6FD]">Rp 0</span>
                     </div>
                     <div id="feedback-warning" class="hidden text-rose-600 dark:text-rose-450 font-bold flex items-center gap-1.5 mt-1 bg-rose-50 dark:bg-rose-950/20 p-2.5 rounded-xl border border-rose-100 dark:border-rose-900/30">
                         <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                        <span>Nominal tidak boleh melebihi sisa tagihan! Maksimal Rp {{ number_format($kekurangan, 0, ',', '.') }}</span>
+                        <span>Nominal tidak boleh melebihi batas pengajuan! Maksimal Rp {{ number_format($batasPengajuan, 0, ',', '.') }}</span>
                     </div>
                 </div>
             </div>
@@ -379,7 +394,7 @@
 
     // Event listener feedback sisa tagihan & proteksi submit menggunakan formatter tunggal
     const nominalInput = document.getElementById('nominal');
-    const maxKekurangan = parseInt("{{ $kekurangan }}") || 0;
+    const maxPengajuan = parseInt("{{ $batasPengajuan }}") || 0;
     const btnSubmit = document.getElementById('btn-submit-payment');
     const feedbackSisa = document.getElementById('feedback-sisa');
     const sisaText = document.getElementById('sisa-kekurangan-text');
@@ -401,9 +416,9 @@
 
         const normalized = window.SIBIMBEL_NOMINAL.normalizeForSubmit(nominalInput.value);
         const inputVal = parseInt(normalized, 10) || 0;
-        const remaining = maxKekurangan - inputVal;
+        const remaining = maxPengajuan - inputVal;
 
-        if (inputVal > maxKekurangan) {
+        if (inputVal > maxPengajuan) {
             feedbackWarning.classList.remove('hidden');
             feedbackSisa.classList.add('hidden');
             if (btnSubmit) {
@@ -426,10 +441,12 @@
     }
 
     if (nominalInput) {
-        nominalInput.addEventListener('input', function () {
-            updatePaymentFeedback();
-        });
+        // Daftarkan setelah DOMContentLoaded agar berjalan sesudah nominal-formatter.js
+        // selesai memformat, sehingga tombol menilai nilai akhir ("50.000", bukan "5.0000").
         document.addEventListener('DOMContentLoaded', function () {
+            document.addEventListener('input', function (e) {
+                if (e.target === nominalInput) updatePaymentFeedback();
+            });
             updatePaymentFeedback();
         });
     }

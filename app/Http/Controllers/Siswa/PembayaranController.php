@@ -31,13 +31,17 @@ class PembayaranController extends Controller
 
         $kekurangan = $pembayaran ? $pembayaran->kekurangan : ($pesertaDidik->paketBimbingan?->nominal ?? 0);
 
+        // Batas pengajuan baru = sisa tagihan dikurangi transfer yang masih menunggu verifikasi
+        $menunggu = $this->totalMenunggu($pembayaran);
+        $batasPengajuan = max(0, $kekurangan - $menunggu);
+
         // Ambil data master untuk nomor WA
         $master = \App\Models\MasterData\Master::first();
 
         // Ambil rekening bank aktif
         $banks = \App\Models\MasterData\Bank::where('is_active', true)->get();
 
-        return view('siswa.pembayaran.index', compact('pesertaDidik', 'pembayaran', 'master', 'banks', 'kekurangan'));
+        return view('siswa.pembayaran.index', compact('pesertaDidik', 'pembayaran', 'master', 'banks', 'kekurangan', 'menunggu', 'batasPengajuan'));
     }
 
     public function confirmPayment(Request $request)
@@ -83,7 +87,7 @@ class PembayaranController extends Controller
         $validated['nominal'] = (int) NominalParser::parse($validated['nominal']);
 
         // Batasi nominal pembayaran agar tidak melebihi sisa tagihan
-        $menunggu = (int) $pembayaran->transaksi()->where('status', 'PENDING')->sum('nominal');
+        $menunggu = $this->totalMenunggu($pembayaran);
         $sisa = max(0, $pembayaran->kekurangan - $menunggu);
         if ($validated['nominal'] > $sisa) {
             return back()->withInput()->withErrors([
@@ -132,6 +136,11 @@ class PembayaranController extends Controller
         );
 
         return redirect()->route('siswa.pembayaran.index')->with('success', 'Konfirmasi pembayaran berhasil dikirim. Menunggu verifikasi dari admin.');
+    }
+
+    private function totalMenunggu(?PembayaranSiswa $pembayaran): int
+    {
+        return (int) ($pembayaran?->transaksi()->where('status', 'PENDING')->sum('nominal') ?? 0);
     }
 
     public function downloadNota(\App\Models\Keuangan\TransaksiPembayaran $transaksi)
